@@ -7,7 +7,7 @@
 // Global Application State
 const state = {
   lang: localStorage.getItem('rotam_lang') || 'tr',
-  currentVehicle: localStorage.getItem('rotam_vehicle') || 'motorcycle', // 'motorcycle' | 'car' | 'camper' | 'bicycle' | 'walk'
+  currentVehicle: (localStorage.getItem('rotam_vehicle') === 'walk' ? 'motorcycle' : (localStorage.getItem('rotam_vehicle') || 'motorcycle')), // 'motorcycle' | 'car' | 'camper' | 'bicycle'
   selectedPreferences: new Set(['fastest']), // 'fastest', 'scenic', 'historic', 'nature', 'photo', 'beach', 'gastro', 'twisty', 'discovery', 'best'
   waypoints: [
     { id: 'start', type: 'start', name: '', lat: null, lon: null, marker: null },
@@ -1651,8 +1651,9 @@ function handleMobileNavRideStart() {
 }
 window.handleMobileNavRideStart = handleMobileNavRideStart;
 
-// Vehicle Selection (Car, Moto, Camper, Bicycle, Walk)
+// Vehicle Selection (Car, Moto, Camper, Bicycle)
 function selectVehicle(vehicle) {
+  if (vehicle === 'walk') vehicle = 'car';
   state.currentVehicle = vehicle;
   try {
     localStorage.setItem('rotam_vehicle', vehicle);
@@ -1672,8 +1673,7 @@ function selectVehicle(vehicle) {
     car: (typeof t === 'function') ? t('veh_car', 'Otomobil') : 'Otomobil',
     motorcycle: (typeof t === 'function') ? t('veh_moto', 'Motosiklet') : 'Motosiklet',
     camper: (typeof t === 'function') ? t('veh_camper', 'Karavan') : 'Karavan',
-    bicycle: (typeof t === 'function') ? t('veh_bicycle', 'Bisiklet') : 'Bisiklet',
-    walk: (typeof t === 'function') ? t('veh_walk', 'Yaya') : 'Yaya'
+    bicycle: (typeof t === 'function') ? t('veh_bicycle', 'Bisiklet') : 'Bisiklet'
   };
   if (badge) badge.textContent = labels[vehicle] || vehicle;
   if (scoreLabel) {
@@ -1681,7 +1681,7 @@ function selectVehicle(vehicle) {
     else if (vehicle === 'car') scoreLabel.textContent = (typeof t === 'function') ? t('score_comfort', 'Konfor Skoru') : 'Konfor Skoru';
     else if (vehicle === 'camper') scoreLabel.textContent = (typeof t === 'function') ? t('score_camper', 'Karavan Uyumu') : 'Karavan Uyumu';
     else if (vehicle === 'bicycle') scoreLabel.textContent = (typeof t === 'function') ? t('score_bicycle', 'Bisiklet Uyumu') : 'Bisiklet Uyumu';
-    else scoreLabel.textContent = (typeof t === 'function') ? t('score_walk', 'Yürüyüş Uyumu') : 'Yürüyüş Uyumu';
+    else scoreLabel.textContent = (typeof t === 'function') ? t('score_comfort', 'Konfor Skoru') : 'Konfor Skoru';
   }
 
   // Also sync hero selector if present
@@ -1692,8 +1692,8 @@ function selectVehicle(vehicle) {
   // Sync Google Maps Top Bar vehicle badge
   const gmapsEmoji = document.getElementById('gmaps-vehicle-emoji');
   const gmapsLabel = document.getElementById('gmaps-vehicle-label');
-  const gmapsEmojis = { motorcycle: '🏍️', car: '🚗', camper: '🚐', bicycle: '🚲', walk: '🚶' };
-  const gmapsShortLabels = { motorcycle: 'Moto', car: 'Oto', camper: 'Karavan', bicycle: 'Bisiklet', walk: 'Yaya' };
+  const gmapsEmojis = { motorcycle: '🏍️', car: '🚗', camper: '🚐', bicycle: '🚲' };
+  const gmapsShortLabels = { motorcycle: 'Moto', car: 'Oto', camper: 'Karavan', bicycle: 'Bisiklet' };
   if (gmapsEmoji) gmapsEmoji.textContent = gmapsEmojis[vehicle] || '🏍️';
   if (gmapsLabel) gmapsLabel.textContent = gmapsShortLabels[vehicle] || 'Moto';
 
@@ -3976,7 +3976,7 @@ function showGmapsPlaceSheet(place) {
     const roadDistKm = Math.max(0.5, (rawDistM * 1.25) / 1000);
 
     // Approximate speed by vehicle
-    const vehicleSpeeds = { motorcycle: 70, car: 70, camper: 60, bicycle: 18, walk: 5 };
+    const vehicleSpeeds = { motorcycle: 70, car: 70, camper: 60, bicycle: 18 };
     const avgSpeed = vehicleSpeeds[state.currentVehicle] || 70;
     const timeMinutes = Math.max(1, Math.round((roadDistKm / avgSpeed) * 60));
 
@@ -3999,7 +3999,7 @@ function showGmapsPlaceSheet(place) {
       if (activeGmapsSheetTarget === place && distEl && timeEl) {
         const rawDistM = haversineMeters(loc.lat, loc.lon, place.lat, place.lon);
         const roadDistKm = Math.max(0.5, (rawDistM * 1.25) / 1000);
-        const vehicleSpeeds = { motorcycle: 70, car: 70, camper: 60, bicycle: 18, walk: 5 };
+        const vehicleSpeeds = { motorcycle: 70, car: 70, camper: 60, bicycle: 18 };
         const avgSpeed = vehicleSpeeds[state.currentVehicle] || 70;
         const timeMinutes = Math.max(1, Math.round((roadDistKm / avgSpeed) * 60));
         distEl.textContent = roadDistKm < 10 ? `${roadDistKm.toFixed(1)} km` : `${Math.round(roadDistKm)} km`;
@@ -5279,14 +5279,16 @@ function startGmapsVoiceSearch() {
 
 // Vehicle Quick Profile Switcher
 function cycleVehicleProfile() {
-  const list = ['motorcycle', 'car', 'camper', 'bicycle', 'walk'];
+  const list = ['motorcycle', 'car', 'camper', 'bicycle'];
   const cur = state.currentVehicle || 'motorcycle';
   const nextIdx = (list.indexOf(cur) + 1) % list.length;
   const nextVeh = list[nextIdx];
   selectVehicle(nextVeh);
 
-  const labels = { motorcycle: '🏍️ Motosiklet', car: '🚗 Otomobil', camper: '🚐 Karavan', bicycle: '🚲 Bisiklet', walk: '🚶 Yaya' };
-  showToast(`${labels[nextVeh]} modu seçildi.`, 'info');
+  const isEn = (window.state && window.state.lang === 'en');
+  const labels = { motorcycle: '🏍️ Motosiklet', car: '🚗 Otomobil', camper: '🚐 Karavan', bicycle: '🚲 Bisiklet' };
+  const labelsEn = { motorcycle: '🏍️ Motorcycle', car: '🚗 Automobile', camper: '🚐 Campervan', bicycle: '🚲 Bicycle' };
+  showToast(isEn ? `${labelsEn[nextVeh]} mode selected.` : `${labels[nextVeh]} modu seçildi.`, 'info');
 }
 
 // Category Chips Filtering Google Maps Style & Accordion
@@ -5679,8 +5681,7 @@ async function fetchValhallaRoute(points, profile) {
     car: 'auto',
     motorcycle: 'motorcycle',
     camper: 'truck',
-    bicycle: 'bicycle',
-    walk: 'pedestrian'
+    bicycle: 'bicycle'
   };
 
   let costing = costingMap[state.currentVehicle] || 'auto';
@@ -11226,8 +11227,7 @@ function openInGoogleMaps() {
     car: 'driving',
     motorcycle: 'driving',
     camper: 'driving',
-    bicycle: 'bicycling',
-    walk: 'walking'
+    bicycle: 'bicycling'
   };
   url += `&travelmode=${travelModes[state.currentVehicle] || 'driving'}`;
 
@@ -13098,10 +13098,6 @@ const LiveNavigation = {
       if (isSchoolZone) return 20;
       if (isUrban) return 30;
       return 45;
-    }
-
-    if (vehicle === 'walk') {
-      return 5;
     }
 
     // Genel Güvenli Varsayılan

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Rotam V3 | Profesyonel Seyahat, Rota ve Keşif Platformu</title>
-  <meta name="description" content="Otomobil, motosiklet, karavan, bisiklet ve yaya için manzaralı, tarihi ve tematik rota planlayıcı. Rota üzerindeki gizli koyları, antik kentleri ve lezzet duraklarını keşfet.">
+  <meta name="description" content="Otomobil, motosiklet, karavan ve bisiklet için manzaralı, tarihi ve tematik rota planlayıcı. Rota üzerindeki gizli koyları, antik kentleri ve lezzet duraklarını keşfet.">
   
   <!-- Open Graph & Social Meta -->
   <link rel="canonical" href="https://ylcnkaya89-commits.github.io/rotam/">
@@ -263,7 +263,7 @@
               Otomobil
             </span>
           </div>
-          <div class="grid grid-cols-5 gap-1 text-[11px]">
+          <div class="grid grid-cols-4 gap-1.5 text-[11px]">
             <button class="vehicle-btn active flex flex-col items-center justify-center p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white" data-vehicle="car" onclick="selectVehicle('car')" title="Otomobil">
               <span class="text-base mb-0.5">🚗</span>
               <span class="text-[10px] font-semibold" data-i18n="veh_car_short">Oto</span>
@@ -279,10 +279,6 @@
             <button class="vehicle-btn flex flex-col items-center justify-center p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white" data-vehicle="bicycle" onclick="selectVehicle('bicycle')" title="Bisiklet">
               <span class="text-base mb-0.5">🚲</span>
               <span class="text-[10px] font-semibold" data-i18n="veh_bicycle">Bisiklet</span>
-            </button>
-            <button class="vehicle-btn flex flex-col items-center justify-center p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white" data-vehicle="walk" onclick="selectVehicle('walk')" title="Yaya / Yürüyüş">
-              <span class="text-base mb-0.5">🚶</span>
-              <span class="text-[10px] font-semibold" data-i18n="veh_walk">Yaya</span>
             </button>
           </div>
         </div>
@@ -1721,7 +1717,7 @@
             <!-- Yolculuk Türü (Vehicle Selector) -->
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-2">Yolculuk Türü</label>
-              <div class="grid grid-cols-5 gap-2 text-xs">
+              <div class="grid grid-cols-4 gap-2 text-xs">
                 <button type="button" onclick="selectHeroVehicle('car')" class="hero-vehicle-btn active p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center space-y-1 hover:border-brand-500/50 transition-all" data-v="car">
                   <span class="text-xl">🚗</span>
                   <span class="text-[11px] font-semibold text-white">Otomobil</span>
@@ -1737,10 +1733,6 @@
                 <button type="button" onclick="selectHeroVehicle('bicycle')" class="hero-vehicle-btn p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center space-y-1 hover:border-brand-500/50 transition-all" data-v="bicycle">
                   <span class="text-xl">🚲</span>
                   <span class="text-[11px] font-semibold text-slate-300">Bisiklet</span>
-                </button>
-                <button type="button" onclick="selectHeroVehicle('walk')" class="hero-vehicle-btn p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center space-y-1 hover:border-brand-500/50 transition-all" data-v="walk">
-                  <span class="text-xl">🚶</span>
-                  <span class="text-[11px] font-semibold text-slate-300">Yaya</span>
                 </button>
               </div>
             </div>

@@ -1,5 +1,5 @@
 // Rotam PWA Service Worker - v109 (Universal Modal Close Buttons, Backdrop Dismiss, Cascade Escape Handler)
-const CACHE_NAME = 'rotam-cache-v111';
+const CACHE_NAME = 'rotam-cache-v112';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 
