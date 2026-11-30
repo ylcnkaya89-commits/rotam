@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v109 (Universal Modal Close Buttons, Backdrop Dismiss, Cascade Escape Handler)
-const CACHE_NAME = 'rotam-cache-v112';
+// Rotam PWA Service Worker - v113 (Camper Narrow Street Avoidance & Wide Boulevard Routing)
+const CACHE_NAME = 'rotam-cache-v113';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 

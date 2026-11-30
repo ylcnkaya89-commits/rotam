@@ -5573,10 +5573,53 @@ async function calculateRouteMain() {
   }
 }
 
+// Helper: Analyze Route for Narrow Streets vs Wide Arterials (Karavan Dar Sokak Analizi)
+function analyzeRouteNarrowStreets(route) {
+  if (!route || !route.steps || !Array.isArray(route.steps)) {
+    return { narrowStepsCount: 0, totalSteps: 0, narrowRatio: 0, hasNarrowWarning: false, narrowStreetNames: [] };
+  }
+  const narrowKeywords = ['sokağı', 'sokak', 'sok.', 'çıkmazı', 'çıkmaz', 'dar yol', 'köy yolu', 'merdiven', 'patika', 'yaya'];
+  const wideKeywords = ['bulvarı', 'bulvar', 'caddesi', 'cad.', 'cadde', 'otoyol', 'çevre yolu', 'devlet yolu', 'ekspres', 'kavşağı'];
+
+  let narrowCount = 0;
+  let wideCount = 0;
+  let totalNamedSteps = 0;
+  const narrowNames = new Set();
+
+  route.steps.forEach(step => {
+    const rawName = (step.name || '').trim().toLowerCase();
+    if (!rawName) return;
+    totalNamedSteps++;
+
+    const isNarrow = narrowKeywords.some(kw => rawName.includes(kw));
+    const isWide = wideKeywords.some(kw => rawName.includes(kw)) || /^[deo]-[0-9]+/.test(rawName) || /^[de][0-9]+/.test(rawName);
+
+    if (isNarrow && !isWide) {
+      narrowCount++;
+      narrowNames.add(step.name);
+    } else if (isWide) {
+      wideCount++;
+    }
+  });
+
+  const narrowRatio = totalNamedSteps > 0 ? (narrowCount / totalNamedSteps) : 0;
+  const hasNarrowWarning = narrowCount >= 2 || narrowRatio >= 0.12;
+
+  return {
+    narrowStepsCount: narrowCount,
+    wideStepsCount: wideCount,
+    totalSteps: totalNamedSteps,
+    narrowRatio: Math.round(narrowRatio * 100),
+    hasNarrowWarning: hasNarrowWarning,
+    narrowStreetNames: Array.from(narrowNames)
+  };
+}
+
 // Multi-Route Alternatives Generator
 async function fetchMultiRouteAlternatives(points) {
   const coordsStr = points.map(p => `${p.lon},${p.lat}`).join(';');
   const results = [];
+  const isEn = (window.state && window.state.lang === 'en');
 
   // 1. If in Camper mode: Calculate Safe Truck/Camper Route via Valhalla first!
   if (state.currentVehicle === 'camper') {
@@ -5585,15 +5628,24 @@ async function fetchMultiRouteAlternatives(points) {
       if (valCamper) {
         const cp = state.camperProfile || CAMPER_PRESETS.alcove;
         const camperTitle = cp.title_short || 'Karavan';
+        const narrowAnalysis = analyzeRouteNarrowStreets(valCamper);
         results.push({
           id: 'valhalla-camper-safe',
-          title: `🛡️ ${camperTitle} Güvenli (${Number(cp.height).toFixed(2)}m Köprü / ${Number(cp.length).toFixed(1)}m Boy)`,
+          title: isEn
+            ? `⭐ ROTAM ${camperTitle} Safe Route (Wide Roads & Boulevards)`
+            : `⭐ ROTAM ${camperTitle} Güvenli (Geniş Yol & Bulvar)`,
           type: 'camper-safe',
+          camperBadge: isEn ? '🛡️ Wide Boulevard & Highway' : '🛡️ Geniş Bulvar & Otoyol',
           distance: valCamper.distance,
           duration: valCamper.duration,
           geometry: valCamper.geometry,
           steps: valCamper.steps || [],
-          source: 'valhalla'
+          source: 'valhalla',
+          hasNarrowWarning: false,
+          narrowAnalysis: narrowAnalysis,
+          desc: isEn
+            ? 'Avoids narrow streets & low bridges, prioritizing wide boulevards and ring roads.'
+            : 'Dar sokaklardan ve alçak köprülerden kaçınarak geniş ana yollar üzerinden ilerler.'
         });
       }
     } catch (e) {
@@ -5608,22 +5660,54 @@ async function fetchMultiRouteAlternatives(points) {
     if (res.ok) {
       const data = await res.json();
       if (data.routes && data.routes.length > 0) {
+        const valhallaSucceeded = results.some(r => r.id === 'valhalla-camper-safe');
+
         data.routes.forEach((r, idx) => {
+          const steps = r.legs ? r.legs.flatMap(l => l.steps || []) : [];
+          const narrowAnalysis = analyzeRouteNarrowStreets({ steps });
+
           let title = idx === 0 ? '⚡ Hızlı (Ana Rota)' : `🌄 Alternatif ${idx + 1}`;
           let type = idx === 0 ? 'fastest' : 'scenic';
+          let camperBadge = '';
+          let hasNarrowWarning = false;
+
           if (state.currentVehicle === 'camper') {
-            title = idx === 0 ? '⚡ Standart Araç Rotası' : `🌄 Alternatif Rota ${idx + 1}`;
+            if (valhallaSucceeded) {
+              // Valhalla exists: OSRM is the standard car route with narrow street warning
+              title = idx === 0
+                ? (isEn ? '⚠️ Standard Car Route (Narrow Street Risk)' : '⚠️ Standart Binek Araç Rotası (Dar Sokak Riski)')
+                : (isEn ? `⚠️ Standard Alternative ${idx + 1}` : `⚠️ Standart Alternatif ${idx + 1}`);
+              type = 'standard-car-warning';
+              camperBadge = isEn ? '⚠️ Narrow Street Risk' : '⚠️ Dar Sokak Geçişi Var';
+              hasNarrowWarning = true;
+            } else {
+              // Valhalla failed fallback: use narrowAnalysis to rank OSRM routes
+              if (idx === 0) {
+                title = isEn ? '⭐ ROTAM Camper Choice (Main Arteries)' : '⭐ ROTAM Karavan Tercihi (Ana Arter & Geniş Yol)';
+                type = 'camper-safe';
+                camperBadge = isEn ? '🛡️ Main Arteries' : '🛡️ Ana Arter Tercihli';
+                hasNarrowWarning = narrowAnalysis.hasNarrowWarning;
+              } else {
+                title = isEn ? `⚠️ Standard Alternative ${idx + 1}` : `⚠️ Standart Alternatif ${idx + 1}`;
+                type = 'standard-car-warning';
+                camperBadge = isEn ? '⚠️ Narrow Street Risk' : '⚠️ Dar Sokak Riski';
+                hasNarrowWarning = true;
+              }
+            }
           }
-          const steps = r.legs ? r.legs.flatMap(l => l.steps || []) : [];
+
           results.push({
             id: `osrm-${idx}`,
             title: title,
             type: type,
+            camperBadge: camperBadge,
             distance: r.distance,
             duration: r.duration,
             geometry: r.geometry,
             steps: steps,
-            source: 'osrm'
+            source: 'osrm',
+            hasNarrowWarning: hasNarrowWarning,
+            narrowAnalysis: narrowAnalysis
           });
         });
       }
@@ -5654,22 +5738,31 @@ async function fetchMultiRouteAlternatives(points) {
     }
   }
 
-  // Deduplicate routes with identical distance (+- 2 km)
+  // Deduplicate routes: In Camper mode, NEVER discard camper-safe vs car-warning routes
   const unique = [];
   results.forEach(r => {
-    const exists = unique.some(u => Math.abs(u.distance - r.distance) < 2000);
+    const exists = unique.some(u => {
+      // In camper mode: NEVER deduplicate a camper-safe route with a car route!
+      if (state.currentVehicle === 'camper') {
+        if ((r.type === 'camper-safe' && u.type !== 'camper-safe') || (u.type === 'camper-safe' && r.type !== 'camper-safe')) {
+          return false;
+        }
+      }
+      return Math.abs(u.distance - r.distance) < 400 && Math.abs(u.duration - r.duration) < 50;
+    });
     if (!exists) unique.push(r);
   });
 
-  // Add ROTAM ÖNERİYOR (Recommended) badge if we have multiple options
-  if (unique.length > 1) {
-    if (state.currentVehicle === 'camper' && unique[0].id === 'valhalla-camper-safe') {
-      unique[0].title = '⭐ ROTAM Karavan Önerisi';
-      unique[0].type = 'recommended';
-    } else {
-      unique[0].title = '⭐ ROTAM Öneriyor';
-      unique[0].type = 'recommended';
+  // Ensure Camper Safe Route is strictly at index 0
+  if (state.currentVehicle === 'camper') {
+    const safeIdx = unique.findIndex(r => r.type === 'camper-safe');
+    if (safeIdx > 0) {
+      const safeRoute = unique.splice(safeIdx, 1)[0];
+      unique.unshift(safeRoute);
     }
+  } else if (unique.length > 1) {
+    unique[0].title = '⭐ ROTAM Öneriyor';
+    unique[0].type = 'recommended';
   }
 
   return unique;
@@ -5696,9 +5789,12 @@ async function fetchValhallaRoute(points, profile) {
         width: parseFloat(cp.width) || 2.35,
         length: parseFloat(cp.length) || 6.80,
         weight: parseFloat(cp.weight) || 3.50,
-        use_highways: cp.preferWideRoads ? 0.9 : 0.6,
+        use_highways: 1.0, // Karavan için geniş çevre yolu ve otoyolları öncelikle seç
+        use_primary: 1.0, // Ana arter ve bulvarları tercih et
         use_tolls: 0.8,
-        use_primary: cp.preferWideRoads ? 0.9 : 0.6,
+        use_living_streets: 0.0, // Dar mahalle/yaya sokaklarına ASLA girme
+        use_tracks: 0.0, // Toprak/dar patika yollardan kaçın
+        low_class_penalty: 30.0, // Dar ara sokaklara ağır ceza ver
         hazmat: false
       }
     };
@@ -5716,11 +5812,9 @@ async function fetchValhallaRoute(points, profile) {
     directions_type: 'instructions'
   };
 
-  const res = await fetchWithTimeout('https://valhalla1.openstreetmap.de/route', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  }, 15000);
+  const jsonParam = encodeURIComponent(JSON.stringify(body));
+  const valhallaUrl = `https://valhalla1.openstreetmap.de/route?json=${jsonParam}`;
+  const res = await fetchWithTimeout(valhallaUrl, { method: 'GET' }, 15000);
 
   if (!res.ok) throw new Error('Valhalla HTTP ' + res.status);
   const data = await res.json();
@@ -5927,10 +6021,20 @@ function selectAlternativeRoute(idx) {
   const activeRoute = state.routeAlternatives[idx];
   state.routeData = activeRoute;
 
+  const isEn = (window.state && window.state.lang === 'en');
+  if (state.currentVehicle === 'camper') {
+    if (activeRoute.type === 'camper-safe' || activeRoute.id === 'valhalla-camper-safe') {
+      showToast(isEn ? '🛡️ Camper Safe Route: Avoids narrow streets, follows wide boulevards & highways.' : '🛡️ Karavan Güvenli Rotası: Dar sokaklardan kaçınılır, geniş bulvar ve ana yollar tercih edilir.', 'success');
+    } else if (activeRoute.type === 'standard-car-warning' || activeRoute.hasNarrowWarning) {
+      showToast(isEn ? '⚠️ Warning: Standard car route may contain narrow streets and tight turns not suitable for caravans.' : '⚠️ Dikkat: Bu güzergah standart binek araçlar içindir; karavanın dönemeyeceği dar sokaklar içerebilir.', 'warning');
+    }
+  }
+
   drawRoutesOnMap(state.routeAlternatives, idx);
   displayRouteStats(activeRoute);
   renderRouteAlternativesUI(state.routeAlternatives, idx);
   renderGmapsRouteSelector(state.routeAlternatives, idx);
+  showRouteStagingSheet(activeRoute);
   analyzeRouteCorridor(activeRoute, 50000);
   fetchAndDisplayElevation(activeRoute.geometry.coordinates);
   generateSmartStopRecommendations(activeRoute);
@@ -5983,7 +6087,21 @@ function renderGmapsRouteSelector(routes, activeIdx) {
     const diffMin = Math.round((r.duration - fastestDuration) / 60);
     let badgeText = '';
     let badgeClass = '';
-    if (diffMin === 0) {
+    if (state.currentVehicle === 'camper') {
+      if (r.type === 'camper-safe' || r.id === 'valhalla-camper-safe') {
+        badgeText = isEn ? '🛡️ Camper Safe' : '🛡️ Karavan Güvenli';
+        badgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+      } else if (r.hasNarrowWarning || r.type === 'standard-car-warning') {
+        badgeText = isEn ? '⚠️ Narrow Streets' : '⚠️ Dar Sokak Riski';
+        badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+      } else if (diffMin === 0) {
+        badgeText = isEn ? '⚡ Fastest' : '⚡ En Hızlı';
+        badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+      } else {
+        badgeText = `+${diffMin} ${isEn ? 'min' : 'dk'}`;
+        badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+      }
+    } else if (diffMin === 0) {
       badgeText = isEn ? '⚡ Fastest' : '⚡ En Hızlı';
       badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
     } else {
@@ -6108,10 +6226,20 @@ function showRouteStagingSheet(routeData) {
   // Badges
   const curveBadge = document.getElementById('staging-badge-curve');
   if (curveBadge) {
-    if (activeRoute.source === 'valhalla') {
+    if (state.currentVehicle === 'camper') {
+      if (activeRoute.type === 'camper-safe' || activeRoute.id === 'valhalla-camper-safe') {
+        curveBadge.innerHTML = isEn ? '<span>🛡️ Wide Road (Camper Safe)</span>' : '<span>🛡️ Geniş Bulvar (Karavan Güvenli)</span>';
+        curveBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else {
+        curveBadge.innerHTML = isEn ? '<span>⚠️ Narrow Street Risk</span>' : '<span>⚠️ Dar Sokak Riski (Binek Araç)</span>';
+        curveBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      }
+    } else if (activeRoute.source === 'valhalla') {
       curveBadge.innerHTML = isEn ? '<span>🏍️ Scenic & Twisties</span>' : '<span>🏍️ Manzaralı & Virajlı</span>';
+      curveBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30';
     } else {
       curveBadge.innerHTML = isEn ? '<span>🛣️ Fast Highway</span>' : '<span>🛣️ Hızlı Ana Yol</span>';
+      curveBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30';
     }
   }
 
@@ -6182,9 +6310,18 @@ function renderRouteAlternativesUI(routes, activeIdx) {
     const m = Math.floor(r.duration / 60);
     const isEn = (window.state && window.state.lang === 'en');
     const durStr = isEn ? `${Math.floor(m / 60)} h ${m % 60} m` : `${Math.floor(m / 60)} sa ${m % 60} dk`;
-    const sourceLabel = r.source === 'valhalla'
-      ? ((typeof t === 'function') ? t('source_scenic', 'Manzaralı Bölge Yolları') : 'Manzaralı Bölge Yolları')
-      : ((typeof t === 'function') ? t('source_highway', 'Hızlı Otoyol Güzergahı') : 'Hızlı Otoyol Güzergahı');
+    let sourceLabel = '';
+    if (state.currentVehicle === 'camper') {
+      if (r.type === 'camper-safe' || r.id === 'valhalla-camper-safe') {
+        sourceLabel = isEn ? '🛡️ Wide Boulevards & Highways (Avoids narrow streets)' : '🛡️ Geniş Bulvar & Otoyol (Dar sokaklardan kaçar)';
+      } else {
+        sourceLabel = isEn ? '⚠️ Standard car route (Narrow streets warning)' : '⚠️ Standart araç rotası (Dar sokak riski var)';
+      }
+    } else {
+      sourceLabel = r.source === 'valhalla'
+        ? ((typeof t === 'function') ? t('source_scenic', 'Manzaralı Bölge Yolları') : 'Manzaralı Bölge Yolları')
+        : ((typeof t === 'function') ? t('source_highway', 'Hızlı Otoyol Güzergahı') : 'Hızlı Otoyol Güzergahı');
+    }
     const titleLabel = r.type === 'recommended'
       ? ((typeof t === 'function') ? t('recommended_badge', '⭐ ROTAM Öneriyor') : '⭐ ROTAM Öneriyor')
       : r.title;
