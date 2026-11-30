@@ -224,9 +224,8 @@
           <i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i>
           <span class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="sidebar_mobile_title">Rota ve Duraklar</span>
         </div>
-        <button onclick="closeMobileSidebar()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-semibold flex items-center space-x-1.5 border border-slate-700 active:scale-95 transition-all" title="Haritayı Gör">
-          <span data-i18n="sidebar_see_map">Haritayı Gör</span>
-          <i data-lucide="x" class="w-3.5 h-3.5 text-brand-400"></i>
+        <button onclick="closeMobileSidebar()" class="modal-close-btn !w-8 !h-8 !min-w-[32px] !min-h-[32px]" title="Kapat / Haritayı Gör">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 
@@ -1050,8 +1049,8 @@
                 Türkiye
               </span>
             </div>
-            <button onclick="closeGmapsPlaceSheet()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors shrink-0 ml-2" title="Kapat">
-              <i data-lucide="x" class="w-4 h-4"></i>
+            <button onclick="closeGmapsPlaceSheet()" class="modal-close-btn ml-2" title="Kapat">
+              <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
             </button>
           </div>
 
@@ -1160,8 +1159,8 @@
               <h3 id="staging-route-title" class="text-sm sm:text-base font-extrabold text-white truncate">Hedefe Rota Hazır</h3>
               <span id="staging-vehicle-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">🏍️ Moto</span>
             </div>
-            <button onclick="dismissStagingSheet()" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors shrink-0" title="Kapat">
-              <i data-lucide="x" class="w-4 h-4"></i>
+            <button onclick="dismissStagingSheet()" class="modal-close-btn" title="Kapat">
+              <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
             </button>
           </div>
 
@@ -1456,8 +1455,8 @@
                   <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
                   <span data-i18n="live_nav_tools_menu">Sürüş Araçları</span>
                 </div>
-                <button onclick="LiveNavigation.toggleToolsPopover(false)" class="p-1 text-slate-400 hover:text-white rounded-lg active:scale-95 cursor-pointer" title="Kapat">
-                  <i data-lucide="x" class="w-4 h-4"></i>
+                <button onclick="LiveNavigation.toggleToolsPopover(false)" class="modal-close-btn !w-7 !h-7 !min-w-[28px] !min-h-[28px]" title="Kapat">
+                  <i data-lucide="x" class="w-3.5 h-3.5 stroke-[2.5]"></i>
                 </button>
               </div>
 
@@ -1644,12 +1643,12 @@
       </div>
 
       <!-- HOMEPAGE HERO / QUICK PLANNER OVERLAY (İSTEĞE BAĞLI SİHİRBAZ MODAL) -->
-      <div id="homepage-hero-overlay" class="hidden fixed inset-0 z-[500] bg-slate-950/85 backdrop-blur-md items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      <div id="homepage-hero-overlay" onclick="if(event.target===this) dismissHomepagePlanner()" class="hidden fixed inset-0 z-[500] bg-slate-950/85 backdrop-blur-md items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div class="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-5 sm:p-8 flex flex-col space-y-6 relative my-auto animate-fade-in">
           
           <!-- Kapat & Haritaya Geç Butonu -->
-          <button onclick="dismissHomepagePlanner()" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" title="Haritaya Doğrudan Geç">
-            <i data-lucide="x" class="w-5 h-5"></i>
+          <button onclick="dismissHomepagePlanner()" class="modal-close-btn absolute top-4 right-4" title="Haritaya Doğrudan Geç / Kapat">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
           </button>
 
           <!-- Hero Başlık & Slogan -->
@@ -1849,8 +1848,8 @@
               <i data-lucide="sliders" class="w-3.5 h-3.5 text-amber-400"></i>
               <span class="text-[11px] font-bold text-slate-200 uppercase tracking-wider">Harita & Katman Ayarları</span>
             </div>
-            <button onclick="closeDesktopLayersAccordion()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors" title="Kapat">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            <button onclick="closeDesktopLayersAccordion()" class="modal-close-btn !w-6 !h-6 !min-w-[24px] !min-h-[24px]" title="Kapat">
+              <i data-lucide="x" class="w-3.5 h-3.5 stroke-[2.5]"></i>
             </button>
           </div>
 
@@ -1977,8 +1976,13 @@
           </button>
 
           <!-- Popover Menüsü -->
-          <div id="mobile-layers-popover" class="hidden absolute bottom-12 right-0 z-30 w-48 glass-panel p-2 rounded-2xl shadow-2xl border border-slate-700/80 space-y-1 animate-slide-in">
-            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 pt-0.5">Harita Modu</p>
+          <div id="mobile-layers-popover" class="hidden absolute bottom-12 right-0 z-30 w-52 glass-panel p-2.5 rounded-2xl shadow-2xl border border-slate-700/80 space-y-1 animate-slide-in">
+            <div class="flex items-center justify-between px-1.5 py-1 border-b border-slate-800 pb-1.5 mb-1">
+              <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Harita Katmanları</span>
+              <button onclick="toggleMobileLayersPopover()" class="modal-close-btn !w-6 !h-6 !min-w-[24px] !min-h-[24px]" title="Kapat">
+                <i data-lucide="x" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+              </button>
+            </div>
             <button onclick="RotamAutoTheme.toggle(); toggleMobileLayersPopover()" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-bold text-amber-400 hover:bg-amber-500/10 flex items-center justify-between">
               <span class="flex items-center space-x-1.5">
                 <span>🌓</span> <span>Otomatik (Güneş)</span>
@@ -2054,8 +2058,8 @@
               Yolculuk Akışı
             </button>
           </div>
-          <button onclick="closeRightPanel()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors" title="Paneli Kapat">
-            <i data-lucide="x" class="w-4 h-4"></i>
+          <button onclick="closeRightPanel()" class="modal-close-btn ml-2" title="Paneli Kapat">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
           </button>
         </div>
 
@@ -2224,8 +2228,8 @@
           <div class="flex items-center space-x-2 sm:space-x-3 text-[11px] text-slate-400">
             <span>Zirve: <strong id="elevation-max" class="text-white">-</strong></span>
             <span>Taban: <strong id="elevation-min" class="text-white">-</strong></span>
-            <button id="btn-toggle-elevation" onclick="toggleElevationPanelVisibility()" class="text-slate-400 hover:text-white ml-2 p-1" title="Kapat / Küçült">
-              <i data-lucide="x" class="w-4 h-4"></i>
+            <button id="btn-toggle-elevation" onclick="toggleElevationPanelVisibility()" class="modal-close-btn !w-7 !h-7 !min-w-[28px] !min-h-[28px] ml-2" title="Kapat / Küçült">
+              <i data-lucide="x" class="w-3.5 h-3.5 stroke-[2.5]"></i>
             </button>
           </div>
         </div>
@@ -2239,7 +2243,7 @@
   </div>
 
   <!-- MODAL: SÜRÜCÜ & KEŞİF MERKEZİ (UNIFIED DRIVER HUB) -->
-  <div id="modal-driver-hub" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-driver-hub" onclick="if(event.target===this) closeDriverHubModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
       <!-- Hub Header -->
       <div class="p-4 sm:p-5 border-b border-slate-800/90 flex items-center justify-between bg-slate-950/60 shrink-0">
@@ -2255,8 +2259,8 @@
             <p class="text-xs text-slate-400">Rotanızı zenginleştirin, ikonik güzergahları keşfedin ve sürüş araçlarını yönetin.</p>
           </div>
         </div>
-        <button onclick="closeDriverHubModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors" title="Kapat">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button onclick="closeDriverHubModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 
@@ -2488,7 +2492,7 @@
   </div>
 
   <!-- MODAL: KONUMUMU BELİRLE & DÜZELT (LOCATION ACCURACY & PICKER) -->
-  <div id="modal-location-picker" class="hidden fixed inset-0 z-[1100] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-location-picker" onclick="if(event.target===this) closeLocationPickerModal()" class="hidden fixed inset-0 z-[1100] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
     <div class="bg-slate-900 border border-slate-700/80 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-fade-in">
       <!-- Modal Header -->
       <div class="p-4 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
@@ -2501,8 +2505,8 @@
             <p class="text-[11px] text-slate-400">GPS veya Wi-Fi yanlışsa yerinizi anında sabitleyin</p>
           </div>
         </div>
-        <button onclick="closeLocationPickerModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button onclick="closeLocationPickerModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 
@@ -2607,7 +2611,7 @@
   </div>
 
   <!-- MODAL: KAYITLI ROTALARIM -->
-  <div id="modal-saved-routes" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-saved-routes" onclick="if(event.target===this) closeSavedRoutesModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
@@ -2619,8 +2623,8 @@
             <p class="text-xs text-slate-400">Cihazınıza veya buluta kaydettiğiniz kişisel seyahat rotalarınız</p>
           </div>
         </div>
-        <button onclick="closeSavedRoutesModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button onclick="closeSavedRoutesModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 
@@ -2632,15 +2636,15 @@
   </div>
 
   <!-- MODAL: ROTAYI KAYDET -->
-  <div id="modal-save-route" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-save-route" onclick="if(event.target===this) closeSaveRouteModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-2">
           <i data-lucide="bookmark-plus" class="w-5 h-5 text-brand-400"></i>
           <h3 class="text-base font-bold text-white" data-i18n="modal_save_title">Rotayı Kaydet</h3>
         </div>
-        <button onclick="closeSaveRouteModal()" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="closeSaveRouteModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 
@@ -2666,7 +2670,7 @@
   </div>
 
   <!-- MODAL: CANLI GRUP SÜRÜŞÜ & KONVOY TAKİP SİSTEMİ -->
-  <div id="modal-convoy" class="hidden fixed inset-0 z-[1050] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-convoy" onclick="if(event.target===this) RotamConvoy.closeModal()" class="hidden fixed inset-0 z-[1050] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col relative animate-fade-in text-white">
       
       <!-- Başlık & Çıkış -->
@@ -2680,8 +2684,8 @@
             <p class="text-[11px] text-slate-400">Grup arkadaşlarınızın anlık GPS konumlarını ve hızlarını takip edin</p>
           </div>
         </div>
-        <button onclick="RotamConvoy.closeModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="RotamConvoy.closeModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 
@@ -2811,7 +2815,7 @@
   </div>
 
   <!-- MODAL: SÜRÜŞ SONU RAPORU & ÖZETİ (POST-RIDE SUMMARY CARD) -->
-  <div id="modal-ride-summary" class="hidden fixed inset-0 z-[1100] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-ride-summary" onclick="if(event.target===this) closeRideSummaryModal()" class="hidden fixed inset-0 z-[1100] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col relative animate-fade-in">
       
       <!-- Başlık & Çıkış -->
@@ -2825,8 +2829,8 @@
             <p class="text-xs text-slate-400" data-i18n="live_nav_summary_subtitle">Tebrikler! Sürüşünüz başarıyla tamamlandı.</p>
           </div>
         </div>
-        <button onclick="closeRideSummaryModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="closeRideSummaryModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 
@@ -2914,7 +2918,7 @@
   </div>
 
   <!-- MODAL: OLAY & YOL DURUMU BİLDİRİMİ (GOOGLE MAPS INCIDENT REPORT) -->
-  <div id="modal-incident-report" class="hidden fixed inset-0 z-[2100] bg-slate-950/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4">
+  <div id="modal-incident-report" onclick="if(event.target===this) LiveNavigation.closeIncidentReportModal()" class="hidden fixed inset-0 z-[2100] bg-slate-950/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col relative animate-fade-in text-white">
       <!-- Header -->
       <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
@@ -2927,8 +2931,8 @@
             <p class="text-[11px] text-slate-400">Diğer sürücüleri ve rota kullanıcılarını uyarın</p>
           </div>
         </div>
-        <button onclick="LiveNavigation.closeIncidentReportModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="LiveNavigation.closeIncidentReportModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 
@@ -2992,12 +2996,12 @@
   </div>
 
   <!-- MODAL: KULLANICI BULUT HESABI & FIREBASE ENTEGRASYONU -->
-  <div id="modal-user-auth" class="hidden fixed inset-0 z-[1100] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+  <div id="modal-user-auth" onclick="if(event.target===this) closeUserAuthModal()" class="hidden fixed inset-0 z-[1100] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl p-5 sm:p-6 flex flex-col space-y-4 relative animate-fade-in">
       
       <!-- Kapat Butonu -->
-      <button onclick="closeUserAuthModal()" class="absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-        <i data-lucide="x" class="w-4 h-4"></i>
+      <button onclick="closeUserAuthModal()" class="modal-close-btn absolute top-4 right-4" title="Kapat">
+        <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
       </button>
 
       <!-- Üst Başlık & İkon -->
@@ -3111,10 +3115,10 @@
   </div>
 
   <!-- MODAL: YÖNETİCİ KİMLİK DOĞRULAMA (ADMIN LOGIN PIN / PASSCODE) -->
-  <div id="modal-admin-auth" class="hidden fixed inset-0 z-[1600] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-admin-auth" onclick="if(event.target===this) closeAdminAuthModal()" class="hidden fixed inset-0 z-[1600] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 relative animate-fade-in">
-      <button onclick="closeAdminAuthModal()" class="absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-        <i data-lucide="x" class="w-4 h-4"></i>
+      <button onclick="closeAdminAuthModal()" class="modal-close-btn absolute top-4 right-4" title="Kapat">
+        <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
       </button>
 
       <div class="flex items-center space-x-3">
@@ -3170,9 +3174,8 @@
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
             <span class="hidden sm:inline" data-i18n="admin_auth_logout">Çıkış</span>
           </button>
-          <button onclick="closeAdminModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white text-xs font-bold flex items-center space-x-1.5 transition-colors shadow-sm active:scale-95" title="Kapat">
-            <i data-lucide="x" class="w-4 h-4"></i>
-            <span>Kapat</span>
+          <button onclick="closeAdminModal()" class="modal-close-btn ml-1" title="Kapat">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
           </button>
         </div>
       </div>
@@ -4143,10 +4146,10 @@ service cloud.firestore {
   </div>
 
   <!-- MODAL: YÖNETİCİ ŞİFRE DEĞİŞTİRME -->
-  <div id="modal-admin-change-pass" class="hidden fixed inset-0 z-[1600] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-admin-change-pass" onclick="if(event.target===this) closeChangeAdminPasswordModal()" class="hidden fixed inset-0 z-[1600] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 relative animate-fade-in">
-      <button onclick="closeChangeAdminPasswordModal()" class="absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-        <i data-lucide="x" class="w-4 h-4"></i>
+      <button onclick="closeChangeAdminPasswordModal()" class="modal-close-btn absolute top-4 right-4" title="Kapat">
+        <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
       </button>
       <div class="flex items-center space-x-3">
         <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
@@ -4183,7 +4186,7 @@ service cloud.firestore {
   </div>
 
   <!-- MODAL: MEKAN DETAY PENCERESİ (DESTINATION DETAIL) -->
-  <div id="modal-place-detail" class="hidden fixed inset-0 z-[1100] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-place-detail" onclick="if(event.target===this) closePlaceDetailModal()" class="hidden fixed inset-0 z-[1100] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       
       <!-- HERO RESİM / KAPAK ALANI -->
@@ -4210,8 +4213,8 @@ service cloud.firestore {
           <span id="place-detail-cat-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-950/80 backdrop-blur-md text-amber-400 border border-amber-500/30 shadow-md">
             Tarih & Antik Kent
           </span>
-          <button onclick="closePlaceDetailModal()" class="p-1.5 rounded-full bg-slate-950/80 backdrop-blur-md text-slate-300 hover:text-white hover:bg-slate-800 transition-colors shadow-md" title="Kapat">
-            <i data-lucide="x" class="w-4 h-4"></i>
+          <button onclick="closePlaceDetailModal()" class="modal-close-btn" title="Kapat">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
           </button>
         </div>
 
@@ -4309,15 +4312,15 @@ service cloud.firestore {
   </div>
 
   <!-- MODAL: GPX DOSYASI YÜKLEME (IMPORT GPX) -->
-  <div id="modal-gpx-import" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-gpx-import" onclick="if(event.target===this) closeGpxImportModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center space-x-2">
           <i data-lucide="upload-cloud" class="w-5 h-5 text-emerald-400"></i>
           <h3 class="text-base font-bold text-white" data-i18n="modal_gpx_title">GPX Rotası Yükle</h3>
         </div>
-        <button onclick="closeGpxImportModal()" class="p-1 rounded-lg text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="closeGpxImportModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 
@@ -4335,15 +4338,15 @@ service cloud.firestore {
   </div>
 
   <!-- MODAL: SÜRÜŞ BAŞLATMA SEÇİCİ (QUICK RIDE LAUNCHER) -->
-  <div id="modal-start-ride-choice" class="hidden fixed inset-0 z-[1000] bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
+  <div id="modal-start-ride-choice" onclick="if(event.target===this) closeStartRideChoiceModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
     <div class="bg-slate-900 border border-slate-800 w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center space-x-2">
           <i data-lucide="play-circle" class="w-5 h-5 text-cyan-400"></i>
           <h3 class="text-sm font-bold text-white" data-i18n="modal_ride_choice_title">Sürüş Modunu Seçin</h3>
         </div>
-        <button onclick="closeStartRideChoiceModal()" class="p-1 rounded-lg text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="closeStartRideChoiceModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 
@@ -4372,15 +4375,15 @@ service cloud.firestore {
   </div>
 
   <!-- EV / İŞ KONUMU BELİRLEME MODALI (#rotam-set-special-modal) -->
-  <div id="rotam-set-special-modal" class="hidden fixed inset-0 z-[2100] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
+  <div id="rotam-set-special-modal" onclick="if(event.target===this) RotamFavorites.closeSpecialModal()" class="hidden fixed inset-0 z-[2100] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
     <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-5 w-full max-w-sm shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
           <span id="set-special-emoji" class="text-2xl">🏠</span>
           <h3 id="set-special-title" class="text-base font-black text-white">Ev Konumunu Belirle</h3>
         </div>
-        <button onclick="RotamFavorites.closeSpecialModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button onclick="RotamFavorites.closeSpecialModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
       <p id="set-special-desc" class="text-xs text-slate-400 leading-relaxed">
@@ -4400,7 +4403,7 @@ service cloud.firestore {
   </div>
 
   <!-- MANUEL DURAK EKLEME MODALI (#rotam-manual-waypoint-modal) -->
-  <div id="rotam-manual-waypoint-modal" class="hidden fixed inset-0 z-[2100] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
+  <div id="rotam-manual-waypoint-modal" onclick="if(event.target===this) closeManualWaypointModal()" class="hidden fixed inset-0 z-[2100] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
     <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-5 w-full max-w-sm shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
@@ -4412,8 +4415,8 @@ service cloud.firestore {
             <p class="text-[10px] text-slate-400">Haritada nokta seçin veya koordinat girin</p>
           </div>
         </div>
-        <button onclick="closeManualWaypointModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button onclick="closeManualWaypointModal()" class="modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
         </button>
       </div>
 

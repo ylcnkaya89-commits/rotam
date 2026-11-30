@@ -7424,12 +7424,46 @@ function switchRightTab(tab) {
   }
 }
 
-// ESC tuşu ile açık olan sağ paneli kapatma
+// ESC tuşu ile en üstteki açık modal, alt çekmece veya panelleri hiyerarşik kapatma
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    const rightPanel = document.getElementById('right-panel');
-    if (rightPanel && !rightPanel.classList.contains('hidden')) {
-      closeRightPanel();
+    const isVisible = (id) => {
+      const el = document.getElementById(id);
+      return el && !el.classList.contains('hidden') && el.style.display !== 'none';
+    };
+
+    // 1. En üst z-index'li modallar
+    if (isVisible('modal-admin-change-pass') && typeof closeChangeAdminPasswordModal === 'function') return closeChangeAdminPasswordModal();
+    if (isVisible('rotam-set-special-modal') && window.RotamFavorites?.closeSpecialModal) return window.RotamFavorites.closeSpecialModal();
+    if (isVisible('rotam-manual-waypoint-modal') && typeof closeManualWaypointModal === 'function') return closeManualWaypointModal();
+    if (isVisible('modal-incident-report') && window.LiveNavigation?.closeIncidentReportModal) return window.LiveNavigation.closeIncidentReportModal();
+    if (isVisible('modal-admin-auth') && typeof closeAdminAuthModal === 'function') return closeAdminAuthModal();
+    if (isVisible('modal-admin') && typeof closeAdminModal === 'function') return closeAdminModal();
+    if (isVisible('modal-user-auth') && typeof closeUserAuthModal === 'function') return closeUserAuthModal();
+    if (isVisible('modal-location-picker') && typeof closeLocationPickerModal === 'function') return closeLocationPickerModal();
+    if (isVisible('modal-place-detail') && typeof closePlaceDetailModal === 'function') return closePlaceDetailModal();
+    if (isVisible('modal-ride-summary') && typeof closeRideSummaryModal === 'function') return closeRideSummaryModal();
+    if (isVisible('modal-convoy') && window.RotamConvoy?.closeModal) return window.RotamConvoy.closeModal();
+    if (isVisible('modal-gpx-import') && typeof closeGpxImportModal === 'function') return closeGpxImportModal();
+    if (isVisible('modal-start-ride-choice') && typeof closeStartRideChoiceModal === 'function') return closeStartRideChoiceModal();
+    if (isVisible('modal-save-route') && typeof closeSaveRouteModal === 'function') return closeSaveRouteModal();
+    if (isVisible('modal-saved-routes') && typeof closeSavedRoutesModal === 'function') return closeSavedRoutesModal();
+    if (isVisible('modal-driver-hub') && typeof closeDriverHubModal === 'function') return closeDriverHubModal();
+    if (isVisible('homepage-hero-overlay') && typeof dismissHomepagePlanner === 'function') return dismissHomepagePlanner();
+
+    // 2. Açılır Popover ve Alt Çekmeceler
+    if (isVisible('live-nav-tools-popover') && window.LiveNavigation?.toggleToolsPopover) return window.LiveNavigation.toggleToolsPopover(false);
+    if (isVisible('mobile-layers-popover') && typeof toggleMobileLayersPopover === 'function') return toggleMobileLayersPopover();
+    if (isVisible('desktop-layers-accordion') && typeof closeDesktopLayersAccordion === 'function') return closeDesktopLayersAccordion();
+    if (isVisible('gmaps-place-sheet') && typeof closeGmapsPlaceSheet === 'function') return closeGmapsPlaceSheet();
+    if (isVisible('rotam-staging-sheet') && typeof dismissStagingSheet === 'function') return dismissStagingSheet();
+    if (isVisible('elevation-panel') && typeof toggleElevationPanelVisibility === 'function') return toggleElevationPanelVisibility();
+
+    // 3. Yan Paneller
+    if (isVisible('right-panel') && typeof closeRightPanel === 'function') return closeRightPanel();
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar && !sidebar.classList.contains('-translate-x-full') && typeof closeMobileSidebar === 'function') {
+      return closeMobileSidebar();
     }
   }
 });

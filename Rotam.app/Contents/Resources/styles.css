@@ -351,6 +351,37 @@ body.sunlight-mode .leaflet-container {
   border-radius: 8px;
 }
 
+/* Rotam Universal Ergonomic Modal & Drawer Close Button */
+.modal-close-btn {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 9999px !important;
+  background: rgba(30, 41, 59, 0.95) !important;
+  border: 1.5px solid rgba(71, 85, 105, 0.8) !important;
+  color: #f1f5f9 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: transparent !important;
+  flex-shrink: 0 !important;
+}
+.modal-close-btn:hover {
+  background: #e11d48 !important; /* Rose-600 */
+  border-color: #f43f5e !important;
+  color: #ffffff !important;
+  transform: scale(1.06);
+  box-shadow: 0 4px 18px rgba(225, 29, 72, 0.4) !important;
+}
+.modal-close-btn:active {
+  transform: scale(0.92);
+}
+
 /* Animations */
 @keyframes slideIn {
   from { opacity: 0; transform: translateY(12px); }

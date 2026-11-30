@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v108 (Clean 2D Map Experience, 3D and Gestures Removed)
-const CACHE_NAME = 'rotam-cache-v108';
+// Rotam PWA Service Worker - v109 (Universal Modal Close Buttons, Backdrop Dismiss, Cascade Escape Handler)
+const CACHE_NAME = 'rotam-cache-v109';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 
