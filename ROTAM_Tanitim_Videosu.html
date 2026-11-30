@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROTAM - Seslendirmeli Tanıtım Videosu & Teaser</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes waveBar {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .wave-anim-1 { animation: waveBar 0.6s infinite ease-in-out; }
+    .wave-anim-2 { animation: waveBar 0.4s infinite ease-in-out 0.15s; }
+    .wave-anim-3 { animation: waveBar 0.7s infinite ease-in-out 0.3s; }
+    .wave-anim-4 { animation: waveBar 0.5s infinite ease-in-out 0.2s; }
+    .glow-orange { box-shadow: 0 0 35px rgba(249, 115, 22, 0.45); }
+    .glow-cyan { box-shadow: 0 0 35px rgba(6, 182, 212, 0.45); }
+    .glow-emerald { box-shadow: 0 0 35px rgba(16, 185, 129, 0.45); }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans p-2 sm:p-4 min-h-screen flex flex-col items-center justify-center select-none">
+
+  <!-- Container -->
+  <div class="w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+    
+    <!-- Header Bar -->
+    <div class="px-5 py-3.5 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-600 to-orange-500 flex items-center justify-center font-black text-white text-lg shadow-md shadow-orange-500/20">
+          R
+        </div>
+        <div>
+          <h1 class="text-sm font-bold text-white tracking-wide flex items-center gap-2">
+            ROTAM <span class="text-[10px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-400 border border-orange-500/30">🎙️ Seslendirmeli Lansman</span>
+          </h1>
+          <p class="text-[11px] text-slate-400">Türkçe Sesli Anlatım & Hareketli Grafik Oynatıcı</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <!-- Voiceover Master Toggle -->
+        <button id="btn-voice" onclick="toggleVoiceover()" class="px-3 py-1.5 text-xs rounded-xl bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 font-bold border border-orange-500/40 transition flex items-center gap-1.5 shadow-sm shadow-orange-500/10">
+          <span id="voice-icon">🎙️</span>
+          <span id="voice-label">Seslendirme Açık</span>
+          <!-- Audio Wave Indicator -->
+          <div id="voice-wave" class="flex items-center gap-0.5 ml-1 h-4">
+            <span class="w-1 bg-orange-400 rounded-full wave-anim-1"></span>
+            <span class="w-1 bg-orange-400 rounded-full wave-anim-2"></span>
+            <span class="w-1 bg-orange-400 rounded-full wave-anim-3"></span>
+            <span class="w-1 bg-orange-400 rounded-full wave-anim-4"></span>
+          </div>
+        </button>
+
+        <!-- Aspect Ratio Switcher -->
+        <button id="btn-format" onclick="toggleFormat()" class="px-2.5 py-1.5 text-xs rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium border border-slate-700 transition">
+          💻 16:9 Yatay
+        </button>
+      </div>
+    </div>
+
+    <!-- Video Stage Canvas / Viewport -->
+    <div id="video-wrapper" class="relative w-full aspect-video bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 overflow-hidden flex items-center justify-center transition-all duration-300">
+      
+      <!-- Background Animated Canvas (curving roads & glowing particles) -->
+      <canvas id="bg-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-45"></canvas>
+
+      <!-- SCENE 1: Problem (0 - 7s) -->
+      <div id="scene-1" class="scene absolute inset-0 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none transition-opacity duration-700">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold mb-3 animate-pulse">
+          ⚠️ STANDART NAVİGASYON ÇIKMAZI
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white max-w-xl leading-tight">
+          Sıkıcı Otoyollara ve <span class="text-rose-400 underline decoration-rose-500/50">Dar Sokaklara</span> Mahkum Musunuz?
+        </h2>
+        <p class="text-slate-400 text-xs sm:text-sm max-w-md mt-3">
+          Standart navigasyonlar aracınızı tanımaz; bir karavanın dönemeyeceği sokağı da, motosikletin aradığı virajı da göremez.
+        </p>
+
+        <!-- Dynamic Visual Comparison -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 mt-5 max-w-md w-full">
+          <div class="p-3 rounded-2xl bg-slate-900/80 border border-rose-500/20 text-left">
+            <span class="text-xs text-rose-400 font-bold block mb-1">❌ Klasik Harita</span>
+            <div class="text-[11px] text-slate-300 leading-snug">
+              Düz asfalt, kör noktalar, karavanın sıkıştığı dar mahalle çıkmazları...
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-900/80 border border-orange-500/30 text-left glow-orange">
+            <span class="text-xs text-orange-400 font-bold block mb-1">✨ Artık ROTAM Var</span>
+            <div class="text-[11px] text-slate-300 leading-snug">
+              Aracın karakterine ve sürücünün tutkusuna özel akıllı rotalar.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 2: The Hero - ROTAM Giriş (7 - 14s) -->
+      <div id="scene-2" class="scene absolute inset-0 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none transition-opacity duration-700">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-500 flex items-center justify-center text-white text-5xl font-black shadow-2xl shadow-orange-500/40 mb-4 glow-orange">
+          R
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-300 to-rose-400 tracking-tight">
+          ROTAM V3
+        </h2>
+        <p class="text-orange-400 font-semibold text-sm sm:text-base mt-1 tracking-wider uppercase">
+          Yolun Keyfini ve Güvenliğini Keşfet
+        </p>
+        <p class="text-slate-400 text-xs sm:text-sm max-w-md mt-2">
+          Motosiklet, Karavan, Otomobil ve Bisiklet için özel olarak baştan tasarlanan akıllı rota asistanı.
+        </p>
+        <div class="mt-4 flex gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold border border-slate-700">🏍️ Motosiklet</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold border border-slate-700">🚐 Karavan</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold border border-slate-700">🚗 Otomobil</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold border border-slate-700">🚴 Bisiklet</span>
+        </div>
+      </div>
+
+      <!-- SCENE 3: Motosiklet & Viraj Modu (14 - 23s) -->
+      <div id="scene-3" class="scene absolute inset-0 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none transition-opacity duration-700">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold mb-3">
+          🏍️ MOTOSİKLET & VİRAJ TUTKUSU
+        </div>
+        <h3 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+          Viraj Puanı ve <span class="text-cyan-400">Efsane Manzaralar</span>
+        </h3>
+        
+        <!-- Live Route HUD Simulation -->
+        <div class="mt-4 w-full max-w-lg bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-3.5 text-left glow-cyan">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2">
+            <span class="text-xs font-bold text-slate-200">Kaş - Kalkan Sahil Yolu (D400)</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">%88 Viraj Puanı</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-slate-900 p-2 rounded-xl border border-slate-800">
+              <span class="text-[9px] text-slate-400 block">Mesafe</span>
+              <span class="font-bold text-white text-xs">106 km</span>
+            </div>
+            <div class="bg-slate-900 p-2 rounded-xl border border-slate-800">
+              <span class="text-[9px] text-slate-400 block">Süre</span>
+              <span class="font-bold text-cyan-400 text-xs">2 sa 15 dk</span>
+            </div>
+            <div class="bg-slate-900 p-2 rounded-xl border border-slate-800">
+              <span class="text-[9px] text-slate-400 block">Dışa Aktarma</span>
+              <span class="font-bold text-amber-400 text-xs">GPX / KML</span>
+            </div>
+          </div>
+          <div class="mt-2 text-[10px] text-slate-400 flex items-center justify-between">
+            <span>⛰️ Rakım Profili: Denizden Sakar Geçidi'ne (670m)</span>
+            <span class="text-emerald-400 font-bold">Teknik Virajlar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 4: Karavan & Dar Sokak Koruması (23 - 32s) -->
+      <div id="scene-4" class="scene absolute inset-0 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none transition-opacity duration-700">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold mb-3">
+          🚐 KARAVAN & GABARİ GÜVENLİĞİ
+        </div>
+        <h3 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+          Dar Sokaklara ve <span class="text-emerald-400">Alçak Köprülere</span> Son!
+        </h3>
+
+        <!-- Comparison Cards -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg w-full text-left">
+          <div class="p-3 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 glow-emerald">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-emerald-300">🛡️ Karavan Güvenli Rota</span>
+              <span class="text-[9px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-500/30">ROTAM</span>
+            </div>
+            <p class="text-[11px] text-slate-300">
+              Geniş bulvarlar, otoyollar ve 3.10m gabari koruması. Dönüşü imkansız dar sokakları eler.
+            </p>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-950/20 border border-rose-500/30">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-rose-300">⚠️ Standart Binek Araç</span>
+              <span class="text-[9px] bg-rose-500/20 text-rose-300 px-1.5 py-0.5 rounded border border-rose-500/30">Riskli</span>
+            </div>
+            <p class="text-[11px] text-slate-400">
+              Kestirme mahalle aralarına sokup karavanı çıkmaz sokaklarda zor durumda bırakabilir.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 5: Canlı Konvoy & Akıllı Duraklar (32 - 38s) -->
+      <div id="scene-5" class="scene absolute inset-0 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none transition-opacity duration-700">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold mb-3">
+          👥 CANLI KONVOY & KEŞİF
+        </div>
+        <h3 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+          Birlikte Sürün, <span class="text-amber-400">Yolu Paylaşın</span>
+        </h3>
+        <p class="text-slate-400 text-xs sm:text-sm max-w-md mt-2">
+          Grup sürüşlerinde arkadaşlarınızın canlı konumunu izleyin; rota üzerindeki mola, benzin ve tarihi durakları kaçırmayın.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-[11px]">
+          <span class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700 text-slate-200">⛽ İndirimli Benzinlikler</span>
+          <span class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700 text-slate-200">☕ Manzaralı Mola Yerleri</span>
+          <span class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700 text-slate-200">🔧 7/24 Servis & Tamir</span>
+        </div>
+      </div>
+
+      <!-- SCENE 6: CTA / Slogan (38 - 42s) -->
+      <div id="scene-6" class="scene absolute inset-0 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none transition-opacity duration-700">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white text-3xl font-black shadow-lg shadow-orange-500/30 mb-3 glow-orange">
+          R
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black text-white">
+          Yola Çıkmaya Hazır Mısınız?
+        </h2>
+        <p class="text-orange-400 font-bold text-sm sm:text-lg mt-1">
+          "Yolu sadece gitme, yolu hisset."
+        </p>
+        <p class="text-slate-400 text-[11px] sm:text-xs mt-2">
+          Web • PWA • macOS & Windows Masaüstü • Mobil Uyumlu
+        </p>
+        <div class="mt-4 flex gap-2">
+          <button onclick="restartVideo()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-extrabold text-xs shadow-lg shadow-orange-500/30 transition transform hover:scale-105">
+            🔄 Baştan Oynat
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtitle / Karaoke Voiceover Box (Bottom Center) -->
+      <div class="absolute bottom-4 inset-x-4 sm:inset-x-10 z-10 pointer-events-none flex justify-center">
+        <div class="bg-slate-950/85 backdrop-blur-md border border-slate-700/80 px-4 py-2 rounded-2xl text-center max-w-xl shadow-xl flex items-center gap-2.5">
+          <span class="text-orange-400 text-sm animate-pulse">🎙️</span>
+          <p id="live-subtitle" class="text-xs sm:text-sm font-semibold text-slate-100 tracking-wide transition-all duration-300">
+            "Standart navigasyonlar sizi sadece A'dan B'ye götürür..."
+          </p>
+        </div>
+      </div>
+
+      <!-- Play Overlay Button (Initial) -->
+      <div id="overlay-play" onclick="playVideo()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center cursor-pointer z-20 transition-opacity duration-300">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center text-white shadow-2xl shadow-orange-500/50 hover:scale-110 transition-transform">
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 ml-1" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+        <span class="mt-4 font-black text-white text-sm sm:text-base tracking-wide flex items-center gap-2">
+          🎙️ Seslendirmeli Başlat (42 sn)
+        </span>
+        <span class="text-xs text-orange-300 mt-1">Türkçe sesli anlatım ve müzikli rota tanıtımı</span>
+      </div>
+    </div>
+
+    <!-- Video Controls & Timeline Bar -->
+    <div class="p-4 bg-slate-950 border-t border-slate-800/80 flex flex-col space-y-3">
+      
+      <!-- Progress Bar (Scrubbable) -->
+      <div class="relative w-full h-2.5 bg-slate-800 rounded-full cursor-pointer overflow-hidden group" onclick="seekVideo(event)">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 w-0 transition-all duration-100"></div>
+      </div>
+
+      <!-- Controls Row -->
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        
+        <!-- Left: Play/Pause & Reset -->
+        <div class="flex items-center space-x-2">
+          <button id="btn-play-pause" onclick="togglePlay()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white transition">
+            <svg id="icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <button onclick="restartVideo()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Başa Dön">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+          </button>
+          <span id="time-display" class="text-xs font-mono text-slate-400 ml-1">00:00 / 00:42</span>
+        </div>
+
+        <!-- Center: Scene Quick Jump Pills -->
+        <div class="hidden sm:flex items-center space-x-1.5 text-[11px]">
+          <button onclick="jumpTo(0)" class="px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300">1. Problem</button>
+          <button onclick="jumpTo(7)" class="px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300">2. ROTAM</button>
+          <button onclick="jumpTo(14)" class="px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300">3. Viraj</button>
+          <button onclick="jumpTo(23)" class="px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300">4. Karavan</button>
+          <button onclick="jumpTo(32)" class="px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300">5. Konvoy</button>
+          <button onclick="jumpTo(38)" class="px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300">6. Başla</button>
+        </div>
+
+        <!-- Right: Speed -->
+        <div class="flex items-center space-x-2">
+          <select id="speed-select" onchange="changeSpeed(this.value)" class="bg-slate-800 text-slate-300 text-xs px-2 py-1 rounded-lg border border-slate-700">
+            <option value="1">1.0x Normal</option>
+            <option value="1.15">1.15x Tempolu</option>
+            <option value="0.85">0.85x Yavaş</option>
+          </select>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // Video Controller & State
+    const TOTAL_DURATION = 42; // seconds
+    let currentTime = 0;
+    let isPlaying = false;
+    let playbackRate = 1.0;
+    let isVoiceEnabled = true;
+    let audioCtx = null;
+    let animationFrameId = null;
+    let lastTimestamp = null;
+    let isVertical = false;
+    let lastSceneIndex = -1;
+
+    // Timeline Scenes Definition with Voiceover texts
+    const scenes = [
+      {
+        id: 'scene-1',
+        start: 0,
+        end: 7,
+        title: '1. Problem: Standart Haritalar',
+        voiceText: 'Standart navigasyonlar sizi sadece A noktasından B noktasına götürür. Ama ne aracınızı tanır, ne de yolculuktan ne beklediğinizi bilir!'
+      },
+      {
+        id: 'scene-2',
+        start: 7,
+        end: 14,
+        title: '2. Çözüm: ROTAM Geldi',
+        voiceText: 'İşte karşınızda ROTAM! Her aracın karakterine ve sürücüsünün tutkusuna göre sıfırdan geliştirilen yeni nesil akıllı rota asistanı.'
+      },
+      {
+        id: 'scene-3',
+        start: 14,
+        end: 23,
+        title: '3. Motosiklet & Viraj Skoru',
+        voiceText: 'Motosikletinizle düz otobanlardan kaçın. Viraj yüzdesi yüksek, rakım grafiği çıkarılmış efsane rotaları tek tıkla yükleyin veya GPX olarak aktarın.'
+      },
+      {
+        id: 'scene-4',
+        start: 23,
+        end: 32,
+        title: '4. Karavan & Dar Sokak Koruması',
+        voiceText: 'Karavanınız mı var? Dar mahalle sokaklarına ve alçak köprülere veda edin. ROTAM, karavanınıza uygun geniş bulvarları otomatik seçer.'
+      },
+      {
+        id: 'scene-5',
+        start: 32,
+        end: 38,
+        title: '5. Canlı Konvoy & Akıllı Molalar',
+        voiceText: 'Arkadaşlarınızla canlı konvoy yapın. Rotanız üzerindeki en iyi mola yerlerini, ucuz benzinlikleri ve servisleri anında görün.'
+      },
+      {
+        id: 'scene-6',
+        start: 38,
+        end: 42,
+        title: '6. Yolun Keyfini Çıkar',
+        voiceText: 'Yolu sadece gitmeyin, yolu hissedin! ROTAM ile kendi rotanızı hemen keşfedin.'
+      }
+    ];
+
+    // Background Canvas Visualizer
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 45; i++) {
+      particles.push({
+        x: Math.random() * 800,
+        y: Math.random() * 500,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: (Math.random() - 0.5) * 0.8,
+        r: Math.random() * 2 + 1,
+        color: Math.random() > 0.5 ? '#f97316' : '#06b6d4'
+      });
+    }
+
+    function renderBackground(time) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Winding road curve
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(249, 115, 22, 0.16)';
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.moveTo(0, canvas.height * 0.8);
+      ctx.bezierCurveTo(
+        canvas.width * 0.3, canvas.height * 0.2 + Math.sin(time * 0.5) * 30,
+        canvas.width * 0.7, canvas.height * 0.9 + Math.cos(time * 0.5) * 30,
+        canvas.width, canvas.height * 0.3
+      );
+      ctx.stroke();
+
+      // Active moving dash
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.45)';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([12, 12]);
+      ctx.lineDashOffset = -time * 35;
+      ctx.moveTo(0, canvas.height * 0.8);
+      ctx.bezierCurveTo(
+        canvas.width * 0.3, canvas.height * 0.2 + Math.sin(time * 0.5) * 30,
+        canvas.width * 0.7, canvas.height * 0.9 + Math.cos(time * 0.5) * 30,
+        canvas.width, canvas.height * 0.3
+      );
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Floating particles
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // TTS Voiceover Engine (Web Speech API)
+    let synthVoices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        synthVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+      if (!isVoiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel(); // Stop any pending speech
+
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'tr-TR';
+      utt.rate = 1.05 * playbackRate; // Lively and professional pacing
+      utt.pitch = 1.0;
+
+      if (!synthVoices || synthVoices.length === 0) {
+        synthVoices = window.speechSynthesis.getVoices();
+      }
+      const trVoice = synthVoices.find(v => v.lang.startsWith('tr') || v.lang.includes('TR'));
+      if (trVoice) {
+        utt.voice = trVoice;
+      }
+
+      window.speechSynthesis.speak(utt);
+    }
+
+    // Web Audio Background Musical Bed & Chimes
+    function playAudioTone(sceneIndex) {
+      if (!isVoiceEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (sceneIndex === 1) { // Hero reveal
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(261.63, now); // C4
+          osc.frequency.exponentialRampToValueAtTime(523.25, now + 0.35); // C5
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        } else if (sceneIndex === 2) { // Motorcycle curve
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(330, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.25);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        } else if (sceneIndex === 3) { // Camper safe confirmation
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(392, now); // G4
+          osc.frequency.setValueAtTime(587.33, now + 0.15); // D5
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        }
+      } catch (e) {
+        console.warn('Audio tone error:', e);
+      }
+    }
+
+    // Main Update Loop
+    function update(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const delta = (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
+
+      if (isPlaying) {
+        currentTime += delta * playbackRate;
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = TOTAL_DURATION;
+          pauseVideo();
+        }
+      }
+
+      renderUI();
+      renderBackground(currentTime);
+
+      if (isPlaying) {
+        animationFrameId = requestAnimationFrame(update);
+      }
+    }
+
+    function renderUI() {
+      const m = Math.floor(currentTime / 60);
+      const s = Math.floor(currentTime % 60);
+      const str = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const totalStr = `00:${TOTAL_DURATION}`;
+
+      document.getElementById('time-display').textContent = `${str} / ${totalStr}`;
+
+      const pct = (currentTime / TOTAL_DURATION) * 100;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      // Determine active scene
+      let activeSceneIndex = -1;
+      scenes.forEach((sc, idx) => {
+        const el = document.getElementById(sc.id);
+        if (currentTime >= sc.start && currentTime < sc.end) {
+          activeSceneIndex = idx;
+          el.style.opacity = '1';
+          el.style.pointerEvents = 'auto';
+          document.getElementById('live-subtitle').textContent = `"${sc.voiceText}"`;
+        } else {
+          el.style.opacity = '0';
+          el.style.pointerEvents = 'none';
+        }
+      });
+
+      if (activeSceneIndex !== lastSceneIndex && activeSceneIndex !== -1) {
+        if (isPlaying) {
+          speakText(scenes[activeSceneIndex].voiceText);
+          playAudioTone(activeSceneIndex);
+        }
+        lastSceneIndex = activeSceneIndex;
+      }
+    }
+
+    // Controls
+    function playVideo() {
+      document.getElementById('overlay-play').classList.add('opacity-0', 'pointer-events-none');
+      isPlaying = true;
+      lastTimestamp = null;
+      document.getElementById('icon-play').classList.add('hidden');
+      document.getElementById('icon-pause').classList.remove('hidden');
+
+      if (currentTime >= TOTAL_DURATION) {
+        currentTime = 0;
+        lastSceneIndex = -1;
+      }
+
+      // Resume speech synthesis & audio context on user gesture
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+
+      // Speak active scene
+      scenes.forEach((sc, idx) => {
+        if (currentTime >= sc.start && currentTime < sc.end) {
+          speakText(sc.voiceText);
+          lastSceneIndex = idx;
+        }
+      });
+
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = requestAnimationFrame(update);
+    }
+
+    function pauseVideo() {
+      isPlaying = false;
+      document.getElementById('icon-play').classList.remove('hidden');
+      document.getElementById('icon-pause').classList.add('hidden');
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        pauseVideo();
+      } else {
+        playVideo();
+      }
+    }
+
+    function restartVideo() {
+      currentTime = 0;
+      lastSceneIndex = -1;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      playVideo();
+    }
+
+    function jumpTo(sec) {
+      currentTime = sec;
+      lastSceneIndex = -1;
+      renderUI();
+      if (!isPlaying) {
+        playVideo();
+      } else {
+        scenes.forEach((sc, idx) => {
+          if (currentTime >= sc.start && currentTime < sc.end) {
+            speakText(sc.voiceText);
+            lastSceneIndex = idx;
+          }
+        });
+      }
+    }
+
+    function seekVideo(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = Math.max(0, Math.min(1, clickX / rect.width));
+      currentTime = pct * TOTAL_DURATION;
+      lastSceneIndex = -1;
+      renderUI();
+      if (isPlaying) {
+        scenes.forEach((sc, idx) => {
+          if (currentTime >= sc.start && currentTime < sc.end) {
+            speakText(sc.voiceText);
+            lastSceneIndex = idx;
+          }
+        });
+      }
+    }
+
+    function changeSpeed(rate) {
+      playbackRate = parseFloat(rate);
+    }
+
+    function toggleVoiceover() {
+      isVoiceEnabled = !isVoiceEnabled;
+      const icon = document.getElementById('voice-icon');
+      const label = document.getElementById('voice-label');
+      const wave = document.getElementById('voice-wave');
+      const btn = document.getElementById('btn-voice');
+
+      if (isVoiceEnabled) {
+        icon.textContent = '🎙️';
+        label.textContent = 'Seslendirme Açık';
+        wave.classList.remove('hidden');
+        btn.classList.add('border-orange-500/40', 'bg-orange-500/20', 'text-orange-300');
+        btn.classList.remove('border-slate-700', 'bg-slate-800', 'text-slate-400');
+        if (isPlaying && lastSceneIndex >= 0) {
+          speakText(scenes[lastSceneIndex].voiceText);
+        }
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Seslendirme Kapalı';
+        wave.classList.add('hidden');
+        btn.classList.remove('border-orange-500/40', 'bg-orange-500/20', 'text-orange-300');
+        btn.classList.add('border-slate-700', 'bg-slate-800', 'text-slate-400');
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+    }
+
+    function toggleFormat() {
+      const wrapper = document.getElementById('video-wrapper');
+      const btn = document.getElementById('btn-format');
+      isVertical = !isVertical;
+      if (isVertical) {
+        wrapper.classList.remove('aspect-video');
+        wrapper.style.height = '520px';
+        wrapper.style.width = '320px';
+        wrapper.style.margin = '0 auto';
+        btn.textContent = '📱 9:16 Dikey';
+      } else {
+        wrapper.classList.add('aspect-video');
+        wrapper.style.height = '';
+        wrapper.style.width = '';
+        wrapper.style.margin = '';
+        btn.textContent = '💻 16:9 Yatay';
+      }
+      setTimeout(resizeCanvas, 350);
+    }
+
+    // Initial render
+    renderUI();
+  </script>
+</body>
+</html>
