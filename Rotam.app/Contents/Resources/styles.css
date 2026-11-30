@@ -567,7 +567,15 @@ body.sunlight-mode .leaflet-container {
   z-index: 1;
 }
 
-/* Responsive Modals on Mobile */
+/* Responsive Modals Base & Desktop */
+.responsive-modal-card {
+  max-height: calc(100dvh - 2.5rem);
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 /* Responsive Native-Grade Mobile Pages Optimization */
 @media (max-width: 640px) {
   /* Modals as Fullscreen App Views on Phones */
@@ -577,8 +585,11 @@ body.sunlight-mode .leaflet-container {
 
   .responsive-modal-card {
     height: 100% !important;
-    height: var(--app-height, 100%) !important;
-    max-height: var(--app-height, 100%) !important;
+    height: 100dvh !important;
+    height: var(--app-height, 100dvh) !important;
+    max-height: 100% !important;
+    max-height: 100dvh !important;
+    max-height: var(--app-height, 100dvh) !important;
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
@@ -586,6 +597,7 @@ body.sunlight-mode .leaflet-container {
     border: none !important;
     display: flex !important;
     flex-direction: column !important;
+    overflow: hidden !important;
   }
 
   .responsive-modal-card > div:first-child:not(#place-detail-hero) {

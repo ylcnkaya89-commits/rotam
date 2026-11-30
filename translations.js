@@ -526,6 +526,9 @@ window.TRANSLATIONS = {
     loc_btn_clear_saved: "Kayıtlı Konumu Sıfırla",
     hub_tab_nearby: "Yakınımda Ne Var",
     hub_tab_community: "Topluluk & Canlı Sürüş",
+    hub_language_title: "Uygulama Dili / Language",
+    hub_language_sub: "Türkçe ve İngilizce arasında geçiş yapın",
+    mobile_layer_lang: "Dil / Language",
     btn_close: "Kapat"
   },
 
@@ -1052,6 +1055,9 @@ window.TRANSLATIONS = {
     loc_btn_clear_saved: "Reset Saved Location",
     hub_tab_nearby: "What's Nearby",
     hub_tab_community: "Community & Live Ride",
+    hub_language_title: "App Language / Dil",
+    hub_language_sub: "Switch between Turkish and English",
+    mobile_layer_lang: "Language / Dil",
     btn_close: "Close"
   }
 };
@@ -1142,6 +1148,26 @@ function applyTranslations() {
   const sidebarCode = document.getElementById('sidebar-lang-code');
   if (sidebarFlag) sidebarFlag.textContent = lang === 'en' ? '🇬🇧' : '🇹🇷';
   if (sidebarCode) sidebarCode.textContent = lang === 'en' ? 'EN' : 'TR';
+
+  const hubFlag = document.getElementById('hub-lang-flag');
+  const hubCode = document.getElementById('hub-lang-code');
+  if (hubFlag) hubFlag.textContent = lang === 'en' ? '🇬🇧' : '🇹🇷';
+  if (hubCode) hubCode.textContent = lang === 'en' ? 'EN' : 'TR';
+
+  const popoverLang = document.getElementById('popover-lang-code');
+  if (popoverLang) popoverLang.textContent = lang === 'en' ? '🇬🇧 EN' : '🇹🇷 TR';
+
+  const hubBtnTr = document.getElementById('hub-lang-btn-tr');
+  const hubBtnEn = document.getElementById('hub-lang-btn-en');
+  if (hubBtnTr && hubBtnEn) {
+    if (lang === 'tr') {
+      hubBtnTr.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-amber-500 text-slate-950 shadow-sm';
+      hubBtnEn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white';
+    } else {
+      hubBtnEn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-amber-500 text-slate-950 shadow-sm';
+      hubBtnTr.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white';
+    }
+  }
 
   const langSelectRadios = document.querySelectorAll('input[name="app_lang_choice"]');
   langSelectRadios.forEach(radio => {

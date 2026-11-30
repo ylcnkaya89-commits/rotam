@@ -177,8 +177,8 @@
           <span class="hidden md:inline text-xs" data-i18n="nav_driver_hub_btn">Keşif & Menü</span>
         </button>
 
-        <!-- Dil Değiştirici (TR / EN) -->
-        <button id="btn-toggle-lang" onclick="toggleLanguage()" class="hidden sm:flex items-center space-x-1 bg-slate-800/90 hover:bg-slate-750 text-slate-200 px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-700/80 active:scale-95 transition-all shadow-sm" title="Dili Değiştir / Change Language">
+        <!-- Dil Değiştirici (TR / EN) - Mobil & Masaüstü Her Zaman Görünür -->
+        <button id="btn-toggle-lang" onclick="toggleLanguage()" class="flex items-center space-x-1 bg-slate-800/90 hover:bg-slate-750 text-slate-200 px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-700/80 active:scale-95 transition-all shadow-sm shrink-0" title="Dili Değiştir / Change Language">
           <span id="lang-flag" class="text-sm">🇹🇷</span>
           <span id="lang-code" class="text-[10px] sm:text-[11px] font-bold tracking-wider">TR</span>
         </button>
@@ -224,9 +224,15 @@
           <i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i>
           <span class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="sidebar_mobile_title">Rota ve Duraklar</span>
         </div>
-        <button onclick="closeMobileSidebar()" class="modal-close-btn !w-8 !h-8 !min-w-[32px] !min-h-[32px]" title="Kapat / Haritayı Gör">
-          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
-        </button>
+        <div class="flex items-center space-x-2">
+          <button id="btn-sidebar-lang-toggle" onclick="toggleLanguage()" class="flex items-center space-x-1 bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 sm:px-2.5 py-1 rounded-xl text-xs font-semibold border border-slate-700 active:scale-95 transition-all" title="Dili Değiştir / Change Language">
+            <span id="sidebar-lang-flag">🇹🇷</span>
+            <span id="sidebar-lang-code" class="text-[10px] font-bold text-amber-300">TR</span>
+          </button>
+          <button onclick="closeMobileSidebar()" class="modal-close-btn !w-8 !h-8 !min-w-[32px] !min-h-[32px]" title="Kapat / Haritayı Gör">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
+          </button>
+        </div>
       </div>
 
       <!-- Scrollable Sidebar İçeriği -->
@@ -1643,7 +1649,7 @@
       </div>
 
       <!-- HOMEPAGE HERO / QUICK PLANNER OVERLAY (İSTEĞE BAĞLI SİHİRBAZ MODAL) -->
-      <div id="homepage-hero-overlay" onclick="if(event.target===this) dismissHomepagePlanner()" class="hidden fixed inset-0 z-[500] bg-slate-950/85 backdrop-blur-md items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      <div id="homepage-hero-overlay" onclick="if(event.target===this) dismissHomepagePlanner()" class="hidden fixed inset-0 z-[3000] bg-slate-950/85 backdrop-blur-md items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div class="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-5 sm:p-8 flex flex-col space-y-6 relative my-auto animate-fade-in">
           
           <!-- Kapat & Haritaya Geç Butonu -->
@@ -2024,6 +2030,13 @@
               </span>
               <span class="text-[10px] text-cyan-400 font-bold">⛶</span>
             </button>
+            <div class="h-px bg-slate-800 my-1"></div>
+            <button onclick="toggleLanguage(); toggleMobileLayersPopover()" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800 flex items-center justify-between">
+              <span class="flex items-center space-x-1.5">
+                <span>🌐</span> <span data-i18n="mobile_layer_lang">Dil / Language</span>
+              </span>
+              <span class="text-[10px] font-extrabold text-amber-300" id="popover-lang-code">🇹🇷 TR</span>
+            </button>
           </div>
         </div>
       </div>
@@ -2239,25 +2252,31 @@
   </div>
 
   <!-- MODAL: SÜRÜCÜ & KEŞİF MERKEZİ (UNIFIED DRIVER HUB) -->
-  <div id="modal-driver-hub" onclick="if(event.target===this) closeDriverHubModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-    <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+  <div id="modal-driver-hub" onclick="if(event.target===this) closeDriverHubModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto custom-scrollbar">
+    <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-4xl rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-1.5rem)] sm:max-h-[min(780px,calc(100dvh-2.5rem))] my-auto">
       <!-- Hub Header -->
-      <div class="p-4 sm:p-5 border-b border-slate-800/90 flex items-center justify-between bg-slate-950/60 shrink-0">
-        <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500/20 to-brand-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 shadow-inner">
-            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+      <div class="p-3 sm:p-5 border-b border-slate-800/90 flex items-center justify-between bg-slate-950/60 shrink-0">
+        <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-amber-500/20 to-brand-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 shadow-inner">
+            <i data-lucide="layout-grid" class="w-4 h-4 sm:w-5 sm:h-5"></i>
           </div>
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center space-x-2">
-              <h3 class="text-base sm:text-lg font-black text-white" data-i18n="hub_title">Sürücü & Keşif Merkezi</h3>
-              <span class="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-extrabold uppercase" data-i18n="hub_badge">V3 HUB</span>
+              <h3 class="text-sm sm:text-lg font-black text-white truncate" data-i18n="hub_title">Sürücü & Keşif Merkezi</h3>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-extrabold uppercase" data-i18n="hub_badge">V3 HUB</span>
             </div>
-            <p class="text-xs text-slate-400" data-i18n="hub_subtitle">Rotanızı zenginleştirin, ikonik güzergahları keşfedin ve sürüş araçlarını yönetin.</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 truncate hidden sm:block" data-i18n="hub_subtitle">Rotanızı zenginleştirin, ikonik güzergahları keşfedin ve sürüş araçlarını yönetin.</p>
           </div>
         </div>
-        <button onclick="closeDriverHubModal()" class="modal-close-btn" title="Kapat">
-          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
-        </button>
+        <div class="flex items-center space-x-2 shrink-0">
+          <button id="btn-hub-lang-toggle" onclick="toggleLanguage()" class="flex items-center space-x-1 bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-700 active:scale-95 transition-all shadow-sm" title="Dili Değiştir / Change Language">
+            <span id="hub-lang-flag">🇹🇷</span>
+            <span id="hub-lang-code" class="text-[10px] font-bold text-amber-300">TR</span>
+          </button>
+          <button onclick="closeDriverHubModal()" class="modal-close-btn" title="Kapat">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
+          </button>
+        </div>
       </div>
 
       <!-- Segmented Hub Tabs -->
@@ -2285,7 +2304,7 @@
       </div>
 
       <!-- Tab Content Area -->
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+      <div class="p-3 sm:p-5 overflow-y-auto custom-scrollbar space-y-4 flex-1 min-h-0 overscroll-contain">
         <!-- 1. TAB: EFSANE HAZIR ROTALAR -->
         <div id="tab-pane-hub-presets" class="space-y-3">
           <!-- Filtreler & Arama -->
@@ -2409,6 +2428,21 @@
 
         <!-- 5. TAB: ARAÇ & DOSYALAR -->
         <div id="tab-pane-hub-tools" class="hidden space-y-2.5">
+          <!-- Dil Seçimi (Language Selector) -->
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg shrink-0">🌐</span>
+              <div>
+                <span class="font-extrabold text-sm text-white block" data-i18n="hub_language_title">Uygulama Dili / Language</span>
+                <span class="text-xs text-slate-400 block" data-i18n="hub_language_sub">Türkçe ve İngilizce arasında geçiş yapın</span>
+              </div>
+            </div>
+            <div class="flex items-center space-x-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+              <button type="button" onclick="setLanguage('tr')" id="hub-lang-btn-tr" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-amber-500 text-slate-950 shadow-sm">🇹🇷 TR</button>
+              <button type="button" onclick="setLanguage('en')" id="hub-lang-btn-en" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white">🇬🇧 EN</button>
+            </div>
+          </div>
+
           <button onclick="openLocationPickerModal(); closeDriverHubModal();" class="w-full p-3 rounded-2xl bg-slate-950/80 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/40 text-left flex items-center justify-between transition-all group">
             <div class="flex items-center space-x-3 min-w-0">
               <span class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-lg shrink-0">📍</span>
@@ -2488,7 +2522,7 @@
   </div>
 
   <!-- MODAL: KONUMUMU BELİRLE & DÜZELT (LOCATION ACCURACY & PICKER) -->
-  <div id="modal-location-picker" onclick="if(event.target===this) closeLocationPickerModal()" class="hidden fixed inset-0 z-[1100] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-location-picker" onclick="if(event.target===this) closeLocationPickerModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
     <div class="bg-slate-900 border border-slate-700/80 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[min(90vh,calc(100dvh-2rem))] animate-fade-in">
       <!-- Modal Header -->
       <div class="p-4 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
@@ -2607,7 +2641,7 @@
   </div>
 
   <!-- MODAL: KAYITLI ROTALARIM -->
-  <div id="modal-saved-routes" onclick="if(event.target===this) closeSavedRoutesModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-saved-routes" onclick="if(event.target===this) closeSavedRoutesModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
@@ -2632,7 +2666,7 @@
   </div>
 
   <!-- MODAL: ROTAYI KAYDET -->
-  <div id="modal-save-route" onclick="if(event.target===this) closeSaveRouteModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-save-route" onclick="if(event.target===this) closeSaveRouteModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between">
         <div class="flex items-center space-x-2">
@@ -2666,7 +2700,7 @@
   </div>
 
   <!-- MODAL: CANLI GRUP SÜRÜŞÜ & KONVOY TAKİP SİSTEMİ -->
-  <div id="modal-convoy" onclick="if(event.target===this) RotamConvoy.closeModal()" class="hidden fixed inset-0 z-[1050] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+  <div id="modal-convoy" onclick="if(event.target===this) RotamConvoy.closeModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col relative animate-fade-in text-white">
       
       <!-- Başlık & Çıkış -->
@@ -2811,7 +2845,7 @@
   </div>
 
   <!-- MODAL: SÜRÜŞ SONU RAPORU & ÖZETİ (POST-RIDE SUMMARY CARD) -->
-  <div id="modal-ride-summary" onclick="if(event.target===this) closeRideSummaryModal()" class="hidden fixed inset-0 z-[1100] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-ride-summary" onclick="if(event.target===this) closeRideSummaryModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col relative animate-fade-in">
       
       <!-- Başlık & Çıkış -->
@@ -2914,7 +2948,7 @@
   </div>
 
   <!-- MODAL: OLAY & YOL DURUMU BİLDİRİMİ (GOOGLE MAPS INCIDENT REPORT) -->
-  <div id="modal-incident-report" onclick="if(event.target===this) LiveNavigation.closeIncidentReportModal()" class="hidden fixed inset-0 z-[2100] bg-slate-950/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4">
+  <div id="modal-incident-report" onclick="if(event.target===this) LiveNavigation.closeIncidentReportModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col relative animate-fade-in text-white">
       <!-- Header -->
       <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
@@ -2992,7 +3026,7 @@
   </div>
 
   <!-- MODAL: KULLANICI BULUT HESABI & FIREBASE ENTEGRASYONU -->
-  <div id="modal-user-auth" onclick="if(event.target===this) closeUserAuthModal()" class="hidden fixed inset-0 z-[1100] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+  <div id="modal-user-auth" onclick="if(event.target===this) closeUserAuthModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl p-5 sm:p-6 flex flex-col space-y-4 relative animate-fade-in max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       
       <!-- Kapat Butonu -->
@@ -3111,7 +3145,7 @@
   </div>
 
   <!-- MODAL: YÖNETİCİ KİMLİK DOĞRULAMA (ADMIN LOGIN PIN / PASSCODE) -->
-  <div id="modal-admin-auth" onclick="if(event.target===this) closeAdminAuthModal()" class="hidden fixed inset-0 z-[1600] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-admin-auth" onclick="if(event.target===this) closeAdminAuthModal()" class="hidden fixed inset-0 z-[3100] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 relative animate-fade-in max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       <button onclick="closeAdminAuthModal()" class="modal-close-btn absolute top-4 right-4" title="Kapat">
         <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
@@ -3145,7 +3179,7 @@
   </div>
 
   <!-- MODAL: YÖNETİM & VERİ YÖNETİMİ PANELİ (ADMIN PANEL & FULL DASHBOARD) -->
-  <div id="modal-admin" class="hidden fixed inset-0 z-[1500] bg-slate-950 flex flex-col w-screen h-screen max-w-full max-h-full overflow-hidden">
+  <div id="modal-admin" class="hidden fixed inset-0 z-[3000] bg-slate-950 flex flex-col w-screen h-screen max-w-full max-h-full overflow-hidden">
     <div class="admin-modal-card bg-slate-900 border-none w-full h-full flex flex-col overflow-hidden">
       <!-- Panel Üst Çubuğu -->
       <div class="p-3 sm:p-4 border-b border-slate-800 flex items-center justify-between shrink-0 bg-slate-900/95">
@@ -4142,7 +4176,7 @@ service cloud.firestore {
   </div>
 
   <!-- MODAL: YÖNETİCİ ŞİFRE DEĞİŞTİRME -->
-  <div id="modal-admin-change-pass" onclick="if(event.target===this) closeChangeAdminPasswordModal()" class="hidden fixed inset-0 z-[1600] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-admin-change-pass" onclick="if(event.target===this) closeChangeAdminPasswordModal()" class="hidden fixed inset-0 z-[3100] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 relative animate-fade-in max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       <button onclick="closeChangeAdminPasswordModal()" class="modal-close-btn absolute top-4 right-4" title="Kapat">
         <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
@@ -4182,7 +4216,7 @@ service cloud.firestore {
   </div>
 
   <!-- MODAL: MEKAN DETAY PENCERESİ (DESTINATION DETAIL) -->
-  <div id="modal-place-detail" onclick="if(event.target===this) closePlaceDetailModal()" class="hidden fixed inset-0 z-[1100] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-place-detail" onclick="if(event.target===this) closePlaceDetailModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       
       <!-- HERO RESİM / KAPAK ALANI -->
@@ -4308,7 +4342,7 @@ service cloud.firestore {
   </div>
 
   <!-- MODAL: GPX DOSYASI YÜKLEME (IMPORT GPX) -->
-  <div id="modal-gpx-import" onclick="if(event.target===this) closeGpxImportModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-gpx-import" onclick="if(event.target===this) closeGpxImportModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="responsive-modal-card bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center space-x-2">
@@ -4334,7 +4368,7 @@ service cloud.firestore {
   </div>
 
   <!-- MODAL: SÜRÜŞ BAŞLATMA SEÇİCİ (QUICK RIDE LAUNCHER) -->
-  <div id="modal-start-ride-choice" onclick="if(event.target===this) closeStartRideChoiceModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
+  <div id="modal-start-ride-choice" onclick="if(event.target===this) closeStartRideChoiceModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
     <div class="bg-slate-900 border border-slate-800 w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-4 shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center space-x-2">
@@ -4371,7 +4405,7 @@ service cloud.firestore {
   </div>
 
   <!-- EV / İŞ KONUMU BELİRLEME MODALI (#rotam-set-special-modal) -->
-  <div id="rotam-set-special-modal" onclick="if(event.target===this) RotamFavorites.closeSpecialModal()" class="hidden fixed inset-0 z-[2100] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
+  <div id="rotam-set-special-modal" onclick="if(event.target===this) RotamFavorites.closeSpecialModal()" class="hidden fixed inset-0 z-[3000] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
     <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-5 w-full max-w-sm shadow-2xl space-y-4 max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
@@ -4399,7 +4433,7 @@ service cloud.firestore {
   </div>
 
   <!-- MANUEL DURAK EKLEME MODALI (#rotam-manual-waypoint-modal) -->
-  <div id="rotam-manual-waypoint-modal" onclick="if(event.target===this) closeManualWaypointModal()" class="hidden fixed inset-0 z-[2100] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
+  <div id="rotam-manual-waypoint-modal" onclick="if(event.target===this) closeManualWaypointModal()" class="hidden fixed inset-0 z-[3000] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
     <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-5 w-full max-w-sm shadow-2xl space-y-4 max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
