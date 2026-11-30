@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v107 (Seamless Fullscreen 3D & Dynamic Corner Coverage Scale)
-const CACHE_NAME = 'rotam-cache-v107';
+// Rotam PWA Service Worker - v108 (Clean 2D Map Experience, 3D and Gestures Removed)
+const CACHE_NAME = 'rotam-cache-v108';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 

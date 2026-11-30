@@ -300,33 +300,28 @@ function createTileLayers() {
   return layers;
 }
 
-// Patch Leaflet Draggable to compensate for CSS rotated & scaled map container in LiveNavigation & Gesture Controller
+// Patch Leaflet Draggable to compensate for CSS rotated & scaled map container in LiveNavigation
 function patchLeafletDraggableForRotation() {
   if (typeof L === 'undefined' || !L.Draggable || L.Draggable._rotamPatched) return;
   L.Draggable._rotamPatched = true;
 
   const origAdjustAndSetPosition = L.Draggable.prototype._adjustAndSetPosition;
   L.Draggable.prototype._adjustAndSetPosition = function (offset) {
-    const bearing = (typeof RotamMapGestureController !== 'undefined' && RotamMapGestureController.bearing) ||
-                    (typeof LiveNavigation !== 'undefined' && LiveNavigation.isActive && LiveNavigation.currentMapRotation) || 0;
-    const pitch = (typeof RotamMapGestureController !== 'undefined' && RotamMapGestureController.pitch) || 0;
-
-    if (bearing || pitch) {
-      const rad = (bearing * Math.PI) / 180;
+    if (
+      typeof LiveNavigation !== 'undefined' &&
+      LiveNavigation.isActive &&
+      LiveNavigation.currentMapRotation
+    ) {
+      // Rotation angle in radians
+      const deg = LiveNavigation.currentMapRotation;
+      const rad = (deg * Math.PI) / 180;
       const cos = Math.cos(rad);
       const sin = Math.sin(rad);
+      const scale = 1.55; // CSS scale factor in live-nav-rotating
 
-      const pitchRad = (pitch * Math.PI) / 180;
-      const pitchCos = Math.max(0.35, Math.cos(pitchRad));
-      const scale = (typeof RotamMapGestureController !== 'undefined' && RotamMapGestureController.getRequiredScale)
-        ? RotamMapGestureController.getRequiredScale(bearing, pitch)
-        : ((typeof LiveNavigation !== 'undefined' && LiveNavigation.isActive && LiveNavigation.compassMode === 'heading') ? 2.0 : 1.5);
-
-      const rotX = offset.x * cos + offset.y * sin;
-      const rotY = -offset.x * sin + offset.y * cos;
-
-      const adjX = rotX / scale;
-      const adjY = (rotY / pitchCos) / scale;
+      // Transform raw screen delta into element's rotated coordinate frame
+      const adjX = (offset.x * cos + offset.y * sin) / scale;
+      const adjY = (-offset.x * sin + offset.y * cos) / scale;
 
       const adjOffset = new L.Point(adjX, adjY);
       return origAdjustAndSetPosition.call(this, adjOffset);
@@ -334,352 +329,6 @@ function patchLeafletDraggableForRotation() {
     return origAdjustAndSetPosition.call(this, offset);
   };
 }
-
-// ==========================================
-// 2-Finger Touch & Trackpad Map Gesture Controller (3D Tilt / Pitch & 360° Rotate / Bearing)
-// ==========================================
-const RotamMapGestureController = {
-  bearing: 0, // Z ekseni dönüş açısı (0° - 360°)
-  pitch: 0,   // X ekseni 3D eğim açısı (0° - 60°)
-  isGesturing: false,
-  lastDist: 0,
-  lastAngle: 0,
-  lastMidY: 0,
-  isRightDragging: false,
-  rightStartX: 0,
-  rightStartY: 0,
-  rightStartBearing: 0,
-  rightStartPitch: 0,
-  _initialized: false,
-
-  init() {
-    const mapEl = document.getElementById('map');
-    if (!mapEl || this._initialized) return;
-    this._initialized = true;
-
-    // Mobil Çoklu Dokunma (Capture modunda window'a bağlanır, hiçbir alt eleman veya Leaflet stopPropagation ile engelleyemez)
-    window.addEventListener('touchstart', (e) => this.handleTouchStart(e), { passive: false, capture: true });
-    window.addEventListener('touchmove', (e) => this.handleTouchMove(e), { passive: false, capture: true });
-    window.addEventListener('touchend', (e) => this.handleTouchEnd(e), { passive: false, capture: true });
-    window.addEventListener('touchcancel', (e) => this.handleTouchEnd(e), { passive: false, capture: true });
-
-    // Masaüstü / Fare Sağ Tık ile Eğme ve Döndürme
-    mapEl.addEventListener('mousedown', (e) => this.handleMouseDown(e));
-    window.addEventListener('mousemove', (e) => this.handleMouseMove(e));
-    window.addEventListener('mouseup', (e) => this.handleMouseUp(e));
-    mapEl.addEventListener('contextmenu', (e) => {
-      if (this.isRightDragging || Math.abs(this.pitch) > 1 || Math.abs(this.bearing) > 1) {
-        e.preventDefault();
-      }
-    });
-
-    // Mac Trackpad İki Parmak Çevirme Desteği (Gesture Events)
-    mapEl.addEventListener('gesturestart', (e) => {
-      this.rightStartBearing = this.bearing;
-      e.preventDefault();
-    });
-    mapEl.addEventListener('gesturechange', (e) => {
-      if (typeof e.rotation === 'number') {
-        this.setBearing(this.rightStartBearing + e.rotation);
-      }
-      e.preventDefault();
-    });
-  },
-
-  handleTouchStart(e) {
-    if (e.touches && e.touches.length === 2) {
-      const target = e.target;
-      // Buton, form elemanları veya modal üzerindeki dokunmaları es geç
-      if (target && target.closest && target.closest('button, a, input, select, textarea, #live-nav-tools-popover, .modal-content, #mobile-sidebar, #app-header')) {
-        return;
-      }
-      this.isGesturing = true;
-      const t1 = e.touches[0];
-      const t2 = e.touches[1];
-      const dx = t2.clientX - t1.clientX;
-      const dy = t2.clientY - t1.clientY;
-
-      this.lastDist = Math.hypot(dx, dy);
-      this.lastAngle = Math.atan2(dy, dx) * 180 / Math.PI;
-      this.lastMidY = (t1.clientY + t2.clientY) / 2;
-    }
-  },
-
-  handleTouchMove(e) {
-    if (!e.touches || e.touches.length !== 2) return;
-
-    if (!this.isGesturing) {
-      const target = e.target;
-      if (target && target.closest && target.closest('button, a, input, select, textarea, #live-nav-tools-popover, .modal-content, #mobile-sidebar, #app-header')) {
-        return;
-      }
-      this.isGesturing = true;
-      const t1 = e.touches[0];
-      const t2 = e.touches[1];
-      const dx = t2.clientX - t1.clientX;
-      const dy = t2.clientY - t1.clientY;
-      this.lastDist = Math.hypot(dx, dy);
-      this.lastAngle = Math.atan2(dy, dx) * 180 / Math.PI;
-      this.lastMidY = (t1.clientY + t2.clientY) / 2;
-      return;
-    }
-
-    const t1 = e.touches[0];
-    const t2 = e.touches[1];
-    const dx = t2.clientX - t1.clientX;
-    const dy = t2.clientY - t1.clientY;
-
-    const dist = Math.hypot(dx, dy);
-    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-    const midY = (t1.clientY + t2.clientY) / 2;
-
-    let deltaAngle = angle - this.lastAngle;
-    if (deltaAngle > 180) deltaAngle -= 360;
-    if (deltaAngle < -180) deltaAngle += 360;
-
-    const deltaY = midY - this.lastMidY;
-
-    let hasChanged = false;
-
-    // 1. Z Ekseni Döndürme (Harita Çevirme)
-    if (Math.abs(deltaAngle) > 0.35) {
-      this.bearing = (this.bearing + deltaAngle) % 360;
-      if (typeof LiveNavigation !== 'undefined' && LiveNavigation.isActive) {
-        LiveNavigation.compassMode = 'free';
-        LiveNavigation.currentMapRotation = this.bearing;
-        const needleEl = document.getElementById('live-nav-compass-needle');
-        if (needleEl) needleEl.style.transform = `rotate(${Math.round(this.bearing)}deg)`;
-      }
-      hasChanged = true;
-    }
-
-    // 2. X Ekseni 3D Eğim (İki parmak birlikte yukarı/aşağı dikey kaydırma)
-    if (Math.abs(deltaY) > 0.5) {
-      // Yukarı kaydırma (deltaY < 0) 3D eğimi artırır (0° - 60°), aşağı kaydırma düzeltir (0°)
-      this.pitch = Math.max(0, Math.min(60, this.pitch - (deltaY * 0.42)));
-      hasChanged = true;
-    }
-
-    if (hasChanged) {
-      if (e.cancelable) e.preventDefault();
-      this.applyTransform();
-    }
-
-    this.lastAngle = angle;
-    this.lastMidY = midY;
-    this.lastDist = dist;
-  },
-
-  handleTouchEnd(e) {
-    if (!e.touches || e.touches.length < 2) {
-      this.isGesturing = false;
-    }
-  },
-
-  handleMouseDown(e) {
-    if (e.button === 2) {
-      this.isRightDragging = true;
-      this.rightStartX = e.clientX;
-      this.rightStartY = e.clientY;
-      this.rightStartBearing = this.bearing;
-      this.rightStartPitch = this.pitch;
-      e.preventDefault();
-    }
-  },
-
-  handleMouseMove(e) {
-    if (!this.isRightDragging) return;
-    const dx = e.clientX - this.rightStartX;
-    const dy = e.clientY - this.rightStartY;
-
-    const newBearing = (this.rightStartBearing + (dx * 0.4)) % 360;
-    const newPitch = Math.max(0, Math.min(60, this.rightStartPitch - (dy * 0.35)));
-
-    this.setBearingAndPitch(newBearing, newPitch);
-  },
-
-  handleMouseUp(e) {
-    if (this.isRightDragging) {
-      this.isRightDragging = false;
-    }
-  },
-
-  setPitch(pitch) {
-    this.pitch = Math.round(pitch * 10) / 10;
-    this.applyTransform();
-  },
-
-  setBearing(bearing) {
-    this.bearing = Math.round(bearing * 10) / 10;
-    this.applyTransform();
-  },
-
-  setBearingAndPitch(bearing, pitch) {
-    this.bearing = Math.round(bearing * 10) / 10;
-    this.pitch = Math.round(pitch * 10) / 10;
-    this.applyTransform();
-  },
-
-  toggle3D() {
-    if (this.pitch > 10) {
-      this.pitch = 0;
-    } else {
-      this.pitch = 45; // 45 derece akıcı 3D kokpit perspektifi
-    }
-    this.applyTransform(true);
-  },
-
-  getRequiredScale(bearing = 0, pitch = 0) {
-    if (Math.abs(bearing) < 0.5 && Math.abs(pitch) < 0.5) return 1.0;
-    const rad = Math.abs((bearing * Math.PI) / 180);
-    const sin = Math.abs(Math.sin(rad));
-    const cos = Math.abs(Math.cos(rad));
-    const w = window.innerWidth || 1200;
-    const h = window.innerHeight || 800;
-    const aspect = Math.max(w / h, h / w);
-
-    // Rotasyon kaynaklı köşe çekilmelerini tamamen dolduran ölçek faktörü
-    const rotScale = cos + (aspect * sin);
-
-    // 3D perspektif eğim kaynaklı ufuk çekilmesini (vanishing point) telafi eden faktör
-    const pitchRad = (pitch * Math.PI) / 180;
-    const pitchScale = 1 + (Math.sin(pitchRad) * 0.85);
-
-    // %6 güvenlik marjı ile çarpım, ekranın hiçbir köşesinde asla siyah boşluk bırakmaz
-    const totalScale = rotScale * pitchScale * 1.06;
-    return Math.max(1.0, Math.min(3.5, totalScale));
-  },
-
-  applyTransform(smooth = false) {
-    const mapEl = document.getElementById('map');
-    if (!mapEl) return;
-
-    let effBearing = this.bearing || 0;
-    if (typeof LiveNavigation !== 'undefined' && LiveNavigation.isActive && LiveNavigation.compassMode === 'heading') {
-      effBearing = LiveNavigation.currentMapRotation || this.bearing;
-    }
-
-    effBearing = ((effBearing % 360) + 360) % 360;
-    if (effBearing > 180) effBearing -= 360;
-
-    const isFlat = Math.abs(effBearing) < 0.5 && Math.abs(this.pitch) < 0.5;
-
-    if (isFlat && (!window.LiveNavigation || !window.LiveNavigation.isActive)) {
-      this.bearing = 0;
-      this.pitch = 0;
-      if (smooth) {
-        mapEl.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.85, 0.35, 1)';
-        setTimeout(() => { mapEl.style.transition = ''; }, 370);
-      } else {
-        mapEl.style.transition = '';
-      }
-      mapEl.style.transform = '';
-      this.updateCompassUI(0, 0);
-      return;
-    }
-
-    const scale = this.getRequiredScale(effBearing, this.pitch);
-    if (smooth) {
-      mapEl.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.85, 0.35, 1)';
-      setTimeout(() => { mapEl.style.transition = ''; }, 370);
-    } else {
-      mapEl.style.transition = 'none';
-    }
-
-    mapEl.style.transformOrigin = '50% 50%';
-    mapEl.style.transform = `perspective(1000px) scale(${scale}) rotateX(${this.pitch}deg) rotateZ(${effBearing}deg)`;
-    this.updateCompassUI(effBearing, this.pitch);
-  },
-
-  resetOrientation() {
-    this.bearing = 0;
-    this.pitch = 0;
-    this.applyTransform(true);
-    if (typeof LiveNavigation !== 'undefined' && LiveNavigation.isActive) {
-      LiveNavigation.compassMode = 'north';
-      LiveNavigation.currentMapRotation = 0;
-    }
-  },
-
-  updateCompassUI(bearing, pitch) {
-    const isTransformed = Math.abs(bearing) > 1 || Math.abs(pitch) > 1;
-    const is3DActive = pitch > 10;
-
-    // 1. Sürüş Modu (Live Navigation) 3D Butonu
-    const live3DBtn = document.getElementById('live-nav-btn-3d');
-    const live3DLabel = document.getElementById('live-nav-3d-label');
-    if (live3DLabel) live3DLabel.textContent = is3DActive ? '2D' : '3D';
-    if (live3DBtn) {
-      if (is3DActive) {
-        live3DBtn.classList.add('border-amber-400', 'text-amber-300', 'bg-amber-500/20');
-        live3DBtn.classList.remove('border-sky-500/40', 'text-sky-400');
-      } else {
-        live3DBtn.classList.remove('border-amber-400', 'text-amber-300', 'bg-amber-500/20');
-        live3DBtn.classList.add('border-sky-500/40', 'text-sky-400');
-      }
-    }
-
-    // 2. Sürüş Araçları Alt Menüsü (Tools Grid) 3D Rozeti
-    const tools3DBadge = document.getElementById('live-nav-tools-3d-badge');
-    const tools3DSub = document.getElementById('live-nav-tools-3d-sub');
-    if (tools3DBadge) tools3DBadge.textContent = is3DActive ? '2D' : '3D';
-    if (tools3DSub) tools3DSub.textContent = is3DActive ? '2D Düz Yap' : '3D Perspektif';
-
-    // 3. Mobil Normal Mod FAB 3D Butonu
-    const mob3DLabel = document.getElementById('mobile-3d-toggle-label');
-    const mob3DBtn = document.getElementById('mobile-3d-toggle-btn');
-    if (mob3DLabel) mob3DLabel.textContent = is3DActive ? '2D' : '3D';
-    if (mob3DBtn) {
-      if (is3DActive) {
-        mob3DBtn.classList.add('border-amber-400', 'text-amber-300');
-        mob3DBtn.classList.remove('border-sky-400', 'text-sky-400');
-      } else {
-        mob3DBtn.classList.remove('border-amber-400', 'text-amber-300');
-        mob3DBtn.classList.add('border-sky-400', 'text-sky-400');
-      }
-    }
-
-    // 4. Masaüstü Normal Mod 3D Butonu
-    const desk3DLabel = document.getElementById('desktop-3d-toggle-label');
-    if (desk3DLabel) {
-      desk3DLabel.textContent = is3DActive ? '2D' : '3D';
-      desk3DLabel.className = is3DActive
-        ? 'px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-mono text-[10px] font-black'
-        : 'px-1.5 py-0.5 rounded-md bg-slate-800 text-cyan-400 font-mono text-[10px] font-black';
-    }
-
-    // 5. Mobil Pusula FAB
-    const mobFab = document.getElementById('mobile-compass-fab');
-    const mobNeedle = document.getElementById('mobile-compass-needle');
-    if (mobFab) {
-      if (isTransformed) {
-        mobFab.classList.remove('hidden');
-        if (mobNeedle) mobNeedle.style.transform = `rotate(${-bearing}deg)`;
-      } else {
-        mobFab.classList.add('hidden');
-      }
-    }
-
-    // 6. Masaüstü Pusula Butonu
-    const deskBtn = document.getElementById('desktop-compass-btn');
-    const deskNeedle = document.getElementById('desktop-compass-needle');
-    if (deskBtn) {
-      if (isTransformed) {
-        deskBtn.classList.remove('hidden');
-        if (deskNeedle) deskNeedle.style.transform = `rotate(${-bearing}deg)`;
-      } else {
-        deskBtn.classList.add('hidden');
-      }
-    }
-
-    // 7. Canlı Navigasyon Çubuğu Pusula İğnesi
-    const liveNeedle = document.getElementById('live-nav-compass-needle');
-    if (liveNeedle && (!LiveNavigation || !LiveNavigation.isActive || LiveNavigation.compassMode !== 'heading')) {
-      liveNeedle.style.transform = `rotate(${-bearing}deg)`;
-    }
-  }
-};
-window.RotamMapGestureController = RotamMapGestureController;
 
 // ==========================================
 // Yandex Maps Sole Provider Engine Initialization
@@ -749,11 +398,6 @@ function initMap() {
 
   state.activeTileLayer = 'dark';
   mapInitialized = true;
-
-  // Initialize 2-finger touch & desktop tilt/rotation gesture controller
-  if (typeof RotamMapGestureController !== 'undefined') {
-    RotamMapGestureController.init();
-  }
 
   // Map Click Listener to add waypoints & auto-collapse filters on mobile
   map.on('click', async (e) => {
@@ -14568,15 +14212,17 @@ const LiveNavigation = {
     const mapEl = document.getElementById('map');
     if (!mapEl) return;
 
-    const pitch = (typeof RotamMapGestureController !== 'undefined') ? RotamMapGestureController.pitch : 0;
-
     if (this.compassMode === 'north' || this.isOverviewMode || !this.isActive) {
-      this.currentMapRotation = 0;
-      if (typeof RotamMapGestureController !== 'undefined') {
-        RotamMapGestureController.applyTransform(true);
-      } else {
-        mapEl.style.transform = (pitch > 0.5) ? `perspective(900px) scale(1.35) rotateX(${pitch}deg)` : '';
+      if (mapEl.classList.contains('live-nav-rotating')) {
+        mapEl.style.transform = 'scale(1) rotate(0deg)';
+        setTimeout(() => {
+          if (!this.isActive || this.compassMode === 'north' || this.isOverviewMode) {
+            mapEl.classList.remove('live-nav-rotating');
+            mapEl.style.transform = '';
+          }
+        }, 450);
       }
+      this.currentMapRotation = 0;
       return;
     }
 
@@ -14591,21 +14237,8 @@ const LiveNavigation = {
     if (diff < -180) diff += 360;
     this.currentMapRotation = (this.currentMapRotation || 0) + diff;
 
-    // Dinamik tam ekran doluluk ölçeği (köşelerde siyah boşluk bırakmaz)
-    const scale = (typeof RotamMapGestureController !== 'undefined' && RotamMapGestureController.getRequiredScale)
-      ? RotamMapGestureController.getRequiredScale(this.currentMapRotation, pitch)
-      : 2.2;
-
-    mapEl.style.transformOrigin = '50% 50%';
-    mapEl.style.transform = `perspective(1000px) scale(${scale}) rotateX(${pitch}deg) rotateZ(${this.currentMapRotation}deg)`;
-
-    const needleEl = document.getElementById('live-nav-compass-needle');
-    if (needleEl) {
-      needleEl.style.transform = `rotate(${Math.round(this.currentMapRotation)}deg)`;
-    }
-    if (typeof RotamMapGestureController !== 'undefined') {
-      RotamMapGestureController.updateCompassUI(this.currentMapRotation, pitch);
-    }
+    // Scale 1.55 covers the viewport diagonal completely at any orientation
+    mapEl.style.transform = `scale(1.55) rotate(${this.currentMapRotation}deg)`;
   },
 
   // Native iOS/Android GPS bridge entrypoint
