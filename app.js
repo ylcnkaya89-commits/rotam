@@ -1145,13 +1145,13 @@ const RotamAutoTheme = {
       this.mode = isDay ? 'dark' : 'day';
       localStorage.setItem('rotam_theme_mode', this.mode);
       switchTile(this.mode === 'dark' ? 'dark' : 'day');
-      showToast(this.mode === 'dark' ? (isEn ? '🌙 Gece Modu' : '🌙 Gece Modu') : (isEn ? '☀️ Gündüz Modu' : '☀️ Gündüz Modu'), 'info');
+      showToast(this.mode === 'dark' ? (isEn ? '🌙 Night Mode' : '🌙 Gece Modu') : (isEn ? '☀️ Day Mode' : '☀️ Gündüz Modu'), 'info');
     } else {
       this.mode = 'auto';
       localStorage.setItem('rotam_theme_mode', 'auto');
       this.apply();
       const isDay = this.isDaytime();
-      showToast(isEn ? `🌓 Otomatik Gündüz/Gece (${isDay ? 'Gündüz ☀️' : 'Gece 🌙'})` : `🌓 Otomatik Gündüz/Gece (${isDay ? 'Gündüz ☀️' : 'Gece 🌙'}) Aktif`, 'success');
+      showToast(isEn ? `🌓 Automatic Day/Night (${isDay ? 'Day ☀️' : 'Night 🌙'}) Active` : `🌓 Otomatik Gündüz/Gece (${isDay ? 'Gündüz ☀️' : 'Gece 🌙'}) Aktif`, 'success');
     }
     this.updateUI();
   },
@@ -1161,23 +1161,24 @@ const RotamAutoTheme = {
     const desktopLabel = document.getElementById('desktop-auto-theme-label');
     const desktopBtn = document.getElementById('tile-auto');
     const isDay = this.isDaytime();
+    const isEn = (window.state && window.state.lang === 'en');
 
     if (this.mode === 'auto') {
       if (mobileStatus) {
-        mobileStatus.textContent = isDay ? 'Gündüz ☀️' : 'Gece 🌙';
+        mobileStatus.textContent = isDay ? (isEn ? 'Day ☀️' : 'Gündüz ☀️') : (isEn ? 'Night 🌙' : 'Gece 🌙');
         mobileStatus.className = 'text-[10px] text-amber-400 font-bold';
       }
-      if (desktopLabel) desktopLabel.textContent = isDay ? 'Oto ☀️' : 'Oto 🌙';
+      if (desktopLabel) desktopLabel.textContent = isDay ? (isEn ? 'Auto ☀️' : 'Oto ☀️') : (isEn ? 'Auto 🌙' : 'Oto 🌙');
       if (desktopBtn) {
         desktopBtn.classList.add('bg-slate-800', 'text-amber-400');
         desktopBtn.classList.remove('text-slate-400');
       }
     } else {
       if (mobileStatus) {
-        mobileStatus.textContent = this.mode === 'dark' ? 'Gece (Sabit)' : 'Gündüz (Sabit)';
+        mobileStatus.textContent = this.mode === 'dark' ? (isEn ? 'Night (Fixed)' : 'Gece (Sabit)') : (isEn ? 'Day (Fixed)' : 'Gündüz (Sabit)');
         mobileStatus.className = 'text-[10px] text-slate-400';
       }
-      if (desktopLabel) desktopLabel.textContent = 'Oto';
+      if (desktopLabel) desktopLabel.textContent = isEn ? 'Auto' : 'Oto';
       if (desktopBtn) {
         desktopBtn.classList.remove('bg-slate-800', 'text-amber-400');
         desktopBtn.classList.add('text-slate-400');

@@ -164,7 +164,7 @@
         </div>
 
         <!-- Autocomplete Dropdown List -->
-        <div id="gmaps-search-dropdown" class="hidden absolute top-full left-0 right-0 mt-1.5 z-50 w-full bg-slate-900/98 border border-slate-700/90 rounded-2xl shadow-2xl backdrop-blur-2xl max-h-80 overflow-y-auto no-scrollbar py-2 divide-y divide-slate-800/80">
+        <div id="gmaps-search-dropdown" class="hidden absolute top-full left-0 right-0 mt-1.5 z-50 w-full bg-slate-900/98 border border-slate-700/90 rounded-2xl shadow-2xl backdrop-blur-2xl max-h-[min(340px,calc(100dvh-120px))] overflow-y-auto custom-scrollbar py-2 divide-y divide-slate-800/80 overscroll-contain">
           <!-- Populated by JS -->
         </div>
       </div>
@@ -174,7 +174,7 @@
         <!-- Sürücü & Keşif Merkezi Butonu (Mega Hub) -->
         <button id="btn-driver-hub" onclick="openDriverHubModal()" class="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-amber-500/20 to-brand-500/20 hover:from-amber-500/30 hover:to-brand-500/30 text-amber-300 border border-amber-500/40 shadow-sm active:scale-95 group" title="Sürücü & Keşif Merkezi (Tüm Araçlar)">
           <i data-lucide="layout-grid" class="w-4 h-4 text-amber-400 shrink-0 group-hover:rotate-6 transition-transform"></i>
-          <span class="hidden md:inline text-xs">Keşif & Menü</span>
+          <span class="hidden md:inline text-xs" data-i18n="nav_driver_hub_btn">Keşif & Menü</span>
         </button>
 
         <!-- Dil Değiştirici (TR / EN) -->
@@ -187,7 +187,7 @@
         <button id="btn-user-auth-trigger" onclick="openUserAuthModal()" class="flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 px-2.5 py-1.5 rounded-xl text-xs font-semibold shadow-md active:scale-95 transition-all" title="Bulut Hesabı / Giriş Yap">
           <span id="user-auth-status-indicator" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <i data-lucide="user" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
-          <span id="user-auth-btn-label" class="hidden lg:inline text-[11px]">Giriş</span>
+          <span id="user-auth-btn-label" class="hidden lg:inline text-[11px]" data-i18n="btn_login_short">Giriş</span>
         </button>
 
         <!-- Yönetim & Günlük Ziyaretçi Analitiği Paneli (Admin) -->
@@ -199,7 +199,7 @@
         <!-- Detaylı Rota Planlayıcı Çekmece Butonu -->
         <button id="btn-tablet-sidebar-toggle" onclick="toggleSidebar()" class="hidden md:flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-xl text-xs font-semibold shadow-md border border-slate-700 active:scale-95 transition-all" title="Çoklu Duraklı Rota Planlayıcı">
           <i id="icon-tablet-sidebar" data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-brand-400 shrink-0"></i>
-          <span class="hidden xl:inline text-[11px]" id="text-tablet-sidebar">Planlayıcı</span>
+          <span class="hidden xl:inline text-[11px]" id="text-tablet-sidebar" data-i18n="nav_plan_short">Planlayıcı</span>
         </button>
       </div>
     </div>
@@ -288,9 +288,9 @@
               <span class="text-lg">🚐</span>
               <div>
                 <h3 class="text-xs font-bold text-white flex items-center space-x-1">
-                  <span>Karavan Boyut & Güvenlik Profili</span>
+                  <span data-i18n="caravan_profile_title">Karavan Boyut & Güvenlik Profili</span>
                 </h3>
-                <p class="text-[10px] text-slate-400">Alçak köprü & dik rampalardan kaçınır</p>
+                <p class="text-[10px] text-slate-400" data-i18n="caravan_profile_sub">Alçak köprü & dik rampalardan kaçınır</p>
               </div>
             </div>
             <span class="text-[9px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-500/30">
@@ -302,29 +302,29 @@
           <div class="grid grid-cols-3 gap-1.5 mb-1.5 text-[10px]">
             <button type="button" onclick="setCamperPreset('alcove')" id="camper-preset-alcove" class="camper-preset-btn p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white flex flex-col items-center justify-center space-y-0.5 transition-all">
               <span class="text-sm">🚐</span>
-              <span class="font-semibold text-center leading-tight">Motokaravan</span>
+              <span class="font-semibold text-center leading-tight" data-i18n="caravan_type_motorhome">Motokaravan</span>
               <span class="text-[8px] text-slate-400">3.1m • 3.5t</span>
             </button>
             <button type="button" onclick="setCamperPreset('van')" id="camper-preset-van" class="camper-preset-btn p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white flex flex-col items-center justify-center space-y-0.5 transition-all">
               <span class="text-sm">🚐</span>
-              <span class="font-semibold text-center leading-tight">Campervan</span>
+              <span class="font-semibold text-center leading-tight" data-i18n="caravan_type_campervan">Campervan</span>
               <span class="text-[8px] text-slate-400">2.65m • 3.2t</span>
             </button>
             <button type="button" onclick="setCamperPreset('integrated')" id="camper-preset-integrated" class="camper-preset-btn p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white flex flex-col items-center justify-center space-y-0.5 transition-all">
               <span class="text-sm">🚍</span>
-              <span class="font-semibold text-center leading-tight">Tam Entegre</span>
+              <span class="font-semibold text-center leading-tight" data-i18n="caravan_type_integrated">Tam Entegre</span>
               <span class="text-[8px] text-slate-400">3.25m • 4.5t</span>
             </button>
           </div>
           <div class="grid grid-cols-2 gap-1.5 mb-3 text-[10px]">
             <button type="button" onclick="setCamperPreset('trailer')" id="camper-preset-trailer" class="camper-preset-btn p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white flex flex-col items-center justify-center space-y-0.5 transition-all">
               <span class="text-sm">🚙+🏠</span>
-              <span class="font-semibold text-center leading-tight">Büyük Çekme (O2)</span>
+              <span class="font-semibold text-center leading-tight" data-i18n="caravan_type_trailer">Büyük Çekme (O2)</span>
               <span class="text-[8px] text-slate-400">2.6m • 11.5m</span>
             </button>
             <button type="button" onclick="setCamperPreset('compact_trailer')" id="camper-preset-compact_trailer" class="camper-preset-btn p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 hover:text-white flex flex-col items-center justify-center space-y-0.5 transition-all">
               <span class="text-sm">🚗+⛺</span>
-              <span class="font-semibold text-center leading-tight">Kompakt Çekme (O1)</span>
+              <span class="font-semibold text-center leading-tight" data-i18n="caravan_type_compact">Kompakt Çekme (O1)</span>
               <span class="text-[8px] text-slate-400">2.2m • &lt;750kg</span>
             </button>
           </div>
@@ -338,7 +338,7 @@
                   <i data-lucide="arrow-up-down" class="w-3 h-3 text-amber-400"></i>
                   <span>Yükseklik</span>
                 </span>
-                <span class="text-[9px] text-slate-500">Köprü/Tünel</span>
+                <span class="text-[9px] text-slate-500" data-i18n="caravan_sub_bridge">Köprü/Tünel</span>
               </div>
               <div class="flex items-center space-x-1.5">
                 <input type="number" id="camper-height-input" value="3.10" min="1.8" max="4.5" step="0.05" onchange="onCamperDimChange()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400" />
@@ -353,7 +353,7 @@
                   <i data-lucide="arrow-left-right" class="w-3 h-3 text-sky-400"></i>
                   <span>Genişlik</span>
                 </span>
-                <span class="text-[9px] text-slate-500">Dar Sokak</span>
+                <span class="text-[9px] text-slate-500" data-i18n="caravan_sub_narrow">Dar Sokak</span>
               </div>
               <div class="flex items-center space-x-1.5">
                 <input type="number" id="camper-width-input" value="2.35" min="1.5" max="3.0" step="0.05" onchange="onCamperDimChange()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400" />
@@ -368,7 +368,7 @@
                   <i data-lucide="move-horizontal" class="w-3 h-3 text-indigo-400"></i>
                   <span>Uzunluk</span>
                 </span>
-                <span class="text-[9px] text-slate-500">Dönüş Yarıçapı</span>
+                <span class="text-[9px] text-slate-500" data-i18n="caravan_sub_turn">Dönüş Yarıçapı</span>
               </div>
               <div class="flex items-center space-x-1.5">
                 <input type="number" id="camper-length-input" value="6.80" min="3.0" max="15.0" step="0.1" onchange="onCamperDimChange()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400" />
@@ -383,7 +383,7 @@
                   <i data-lucide="scale" class="w-3 h-3 text-emerald-400"></i>
                   <span>Ağırlık</span>
                 </span>
-                <span class="text-[9px] text-slate-500">Köprü Tonajı</span>
+                <span class="text-[9px] text-slate-500" data-i18n="caravan_sub_tonnage">Köprü Tonajı</span>
               </div>
               <div class="flex items-center space-x-1.5">
                 <input type="number" id="camper-weight-input" value="3.50" min="1.0" max="18.0" step="0.1" onchange="onCamperDimChange()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-amber-400" />
@@ -397,21 +397,21 @@
             <label class="flex items-center justify-between cursor-pointer text-slate-300 hover:text-white">
               <span class="flex items-center space-x-1.5">
                 <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400"></i>
-                <span>Alçak Tünel & Köprü Koruması</span>
+                <span data-i18n="caravan_chk_tunnel">Alçak Tünel & Köprü Koruması</span>
               </span>
               <input type="checkbox" id="camper-chk-lowbridge" checked onchange="onCamperOptionChange()" class="w-4 h-4 rounded text-amber-500 focus:ring-0 focus:ring-offset-0 bg-slate-900 border-slate-700" />
             </label>
             <label class="flex items-center justify-between cursor-pointer text-slate-300 hover:text-white">
               <span class="flex items-center space-x-1.5">
                 <i data-lucide="milestone" class="w-3.5 h-3.5 text-sky-400"></i>
-                <span>Geniş & Asfalt Yol Önceliği</span>
+                <span data-i18n="caravan_chk_asphalt">Geniş & Asfalt Yol Önceliği</span>
               </span>
               <input type="checkbox" id="camper-chk-wideroads" checked onchange="onCamperOptionChange()" class="w-4 h-4 rounded text-amber-500 focus:ring-0 focus:ring-offset-0 bg-slate-900 border-slate-700" />
             </label>
             <label class="flex items-center justify-between cursor-pointer text-slate-300 hover:text-white">
               <span class="flex items-center space-x-1.5">
                 <i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-red-400"></i>
-                <span id="camper-slope-chk-label">Dik Eğim Uyarısı (%8 üzeri rampa)</span>
+                <span id="camper-slope-chk-label" data-i18n="caravan_chk_slope">Dik Eğim Uyarısı (%8 üzeri rampa)</span>
               </span>
               <input type="checkbox" id="camper-chk-slopelimit" checked onchange="onCamperOptionChange()" class="w-4 h-4 rounded text-amber-500 focus:ring-0 focus:ring-offset-0 bg-slate-900 border-slate-700" />
             </label>
@@ -429,7 +429,7 @@
               <p class="text-[10px] text-slate-400 truncate">Kaş-Kalkan, Sakar Geçidi, Likya, Bolu Dağı...</p>
             </div>
           </div>
-          <span class="text-[10px] font-bold bg-amber-500/25 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/40 shrink-0 ml-1">10 Rota &rarr;</span>
+          <span class="text-[10px] font-bold bg-amber-500/25 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/40 shrink-0 ml-1" data-i18n="badge_epic_routes">10 Rota &rarr;</span>
         </button>
 
         <!-- 2. ROTA DURAKLARI KARTI -->
@@ -442,7 +442,7 @@
             <div class="flex items-center space-x-1">
               <button id="btn-optimize-waypoints" onclick="optimizeWaypointsOrder()" title="Durakları En Mantıklı Sırada Otomatik Sırala (Akıllı Sıralama)" data-i18n-title="btn_optimize_title" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-300 hover:bg-slate-800 transition-colors flex items-center space-x-1 text-xs">
                 <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
-                <span class="text-[10px] hidden sm:inline font-bold text-amber-300">Akıllı Sırala</span>
+                <span class="text-[10px] hidden sm:inline font-bold text-amber-300" data-i18n="btn_optimize_short">Akıllı Sırala</span>
               </button>
               <button id="btn-reverse-route" onclick="reverseRoute()" title="Rotayı Ters Çevir" data-i18n-title="btn_reverse_title" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors">
                 <i data-lucide="arrow-up-down" class="w-4 h-4"></i>
@@ -478,7 +478,7 @@
           <div class="mt-3 pt-3 border-t border-slate-800/80">
             <div class="flex items-center justify-between mb-1.5">
               <label class="block text-xs font-bold text-slate-300" data-i18n="pref_question">Nasıl bir yolculuk istiyorsun?</label>
-              <span class="text-[10px] text-slate-500 md:hidden">Kaydırarak seç</span>
+              <span class="text-[10px] text-slate-500 md:hidden" data-i18n="hint_swipe_to_select">Kaydırarak seç</span>
             </div>
             <div class="flex md:grid md:grid-cols-5 gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
               <button type="button" onclick="toggleHeroPref('fastest')" class="pref-chip active shrink-0 px-3 py-1.5 md:p-1.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center space-x-1.5 hover:border-brand-500/50" data-pref="fastest">
@@ -533,7 +533,7 @@
               </button>
               <button id="btn-add-waypoint-manual" onclick="openManualWaypointModal()" class="flex items-center space-x-1.5 text-xs text-teal-300 hover:text-teal-200 font-semibold py-1.5 px-3 rounded-xl bg-teal-500/15 border border-teal-500/30 hover:bg-teal-500/25 active:scale-95 transition-all shadow-sm" title="Haritadan dokunarak veya GPS koordinatıyla manuel durak ekle">
                 <i data-lucide="map-pin" class="w-4 h-4 text-teal-400"></i>
-                <span>Manuel Ekle</span>
+                <span data-i18n="btn_manual_waypoint">Manuel Ekle</span>
               </button>
             </div>
 
@@ -552,7 +552,7 @@
               <i data-lucide="git-branch" class="w-3.5 h-3.5 text-amber-400"></i>
               <span data-i18n="alternatives_title">Rota Alternatifleri</span>
             </span>
-            <span class="text-[10px] text-slate-500">Seçmek için tıkla</span>
+            <span class="text-[10px] text-slate-500" data-i18n="hint_click_to_select">Seçmek için tıkla</span>
           </div>
           
           <div id="alternatives-list" class="space-y-1.5">
@@ -613,7 +613,7 @@
                 <i data-lucide="trending-up" class="w-5 h-5"></i>
               </div>
               <div class="min-w-0">
-                <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Tırmanış</p>
+                <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold" data-i18n="metric_climb">Tırmanış</p>
                 <p id="stat-elevation" class="text-base font-bold text-emerald-400 truncate">-</p>
               </div>
             </div>
@@ -636,7 +636,7 @@
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center space-x-2">
                 <span class="text-base">🚐</span>
-                <span class="text-xs font-bold text-amber-300">Karavan Güvenlik Analizi</span>
+                <span class="text-xs font-bold text-amber-300" data-i18n="camper_safety_title">Karavan Güvenlik Analizi</span>
               </div>
               <span id="camper-safety-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                 ✅ Güvenli Rota
@@ -648,7 +648,7 @@
               <div class="flex items-center justify-between text-slate-300">
                 <span class="flex items-center space-x-1.5">
                   <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-                  <span>Köprü & Tünel Uyumu:</span>
+                  <span data-i18n="camper_bridge_tunnel_fit">Köprü & Tünel Uyumu:</span>
                 </span>
                 <span id="camper-report-clearance" class="font-bold text-emerald-400">3.10 m Korumalı</span>
               </div>
@@ -657,7 +657,7 @@
               <div class="flex items-center justify-between text-slate-300">
                 <span class="flex items-center space-x-1.5">
                   <i data-lucide="git-merge" class="w-3.5 h-3.5 text-sky-400"></i>
-                  <span>Yol Türü / Manevra:</span>
+                  <span data-i18n="camper_road_type">Yol Türü / Manevra:</span>
                 </span>
                 <span id="camper-report-width" class="font-semibold text-sky-300">Geniş Asfalt Arter</span>
               </div>
@@ -666,7 +666,7 @@
               <div class="flex items-center justify-between text-slate-300">
                 <span class="flex items-center space-x-1.5">
                   <i data-lucide="trending-up" class="w-3.5 h-3.5 text-amber-400"></i>
-                  <span>Maksimum Rampa Eğimi:</span>
+                  <span data-i18n="camper_max_slope">Maksimum Rampa Eğimi:</span>
                 </span>
                 <span id="camper-report-slope" class="font-bold text-amber-300">%5 (Düşük)</span>
               </div>
@@ -683,7 +683,7 @@
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center space-x-2">
                 <span class="text-base">⛽</span>
-                <span class="text-xs font-bold text-amber-300">Akıllı Yakıt & Menzil Planı</span>
+                <span class="text-xs font-bold text-amber-300" data-i18n="fuel_plan_title">Akıllı Yakıt & Menzil Planı</span>
               </div>
               <span id="fuel-planner-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                 Menzil Yeterli
@@ -692,7 +692,7 @@
             
             <div class="space-y-1 mb-2.5">
               <div class="flex items-center justify-between text-[10px] text-slate-400">
-                <span>Depo Tüketim Seviyesi</span>
+                <span data-i18n="fuel_tank_level">Depo Tüketim Seviyesi</span>
                 <span id="fuel-range-text" class="text-white font-mono font-bold">~288 km menzil / 430 km rota</span>
               </div>
               <div class="fuel-level-gauge w-full bg-slate-800 rounded-full h-2 overflow-hidden">
@@ -703,7 +703,7 @@
             <div id="fuel-recommended-station-box" class="hidden p-2.5 rounded-lg bg-slate-950/90 border border-amber-500/40 text-[11px] space-y-1.5">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <span class="text-[9px] uppercase font-bold text-amber-400 tracking-wider">🎯 Önerilen Yakıt Molası</span>
+                  <span class="text-[9px] uppercase font-bold text-amber-400 tracking-wider" data-i18n="fuel_rec_stop_title">🎯 Önerilen Yakıt Molası</span>
                   <p id="fuel-rec-station-name" class="font-bold text-white text-xs truncate">Opet - Susurluk Tesisi</p>
                   <p id="fuel-rec-station-details" class="text-[10px] text-slate-400 truncate">Rotada 210. km'de • Pompa: 42.10 TL/L</p>
                 </div>
@@ -719,7 +719,7 @@
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center space-x-2">
                 <i data-lucide="mountain-snow" class="w-4 h-4 text-emerald-400"></i>
-                <span class="text-xs font-bold text-slate-200">İrtifa & Eğim Profili</span>
+                <span class="text-xs font-bold text-slate-200" data-i18n="elevation_profile_title">İrtifa & Eğim Profili</span>
               </div>
               <div class="flex items-center space-x-2 text-[10px] text-slate-400 font-mono">
                 <span id="elev-min-max">Min: 0m • Max: 0m</span>
@@ -855,7 +855,7 @@
           <!-- 1. Efsane Rotalar (14 Küratör Güzergah) -->
           <button onclick="openPresetsModal()" class="gmaps-chip px-3 py-1.5 rounded-full text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 flex items-center space-x-1.5 shrink-0 active:scale-95 shadow-md" title="14 Küratör Motosiklet & Seyahat Rotası">
             <span class="w-5 h-5 rounded-full bg-amber-500/20 flex items-center justify-center text-xs">🏍️</span>
-            <span>Efsane Rotalar</span>
+            <span data-i18n="gmaps_chip_legendary">Efsane Rotalar</span>
             <span class="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-amber-500/30 text-amber-200">14</span>
           </button>
 
@@ -886,13 +886,13 @@
           <!-- 6. Canlı Konvoy Sürüşü -->
           <button onclick="RotamConvoy.openModal()" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/40 flex items-center space-x-1.5 shrink-0 active:scale-95 shadow-sm" title="Canlı Grup Sürüşü (Konvoy)">
             <span class="w-5 h-5 rounded-full bg-cyan-500/20 flex items-center justify-center text-xs">👥</span>
-            <span>Konvoy</span>
+            <span data-i18n="gmaps_chip_convoy">Konvoy</span>
           </button>
 
           <!-- 7. Akordiyon / Tüm Kategorileri Genişlet Butonu -->
           <button id="btn-categories-accordion-toggle" onclick="toggleCategoriesAccordion()" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-slate-300 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 flex items-center space-x-1.5 shrink-0 active:scale-95 transition-all" title="Tüm Keşif & Mola Kategorileri">
             <span class="w-5 h-5 rounded-full bg-slate-800 flex items-center justify-center text-xs">📂</span>
-            <span id="category-accordion-btn-text">Keşfet</span>
+            <span id="category-accordion-btn-text" data-i18n="gmaps_chip_explore">Keşfet</span>
             <span id="category-active-count-badge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-500 text-slate-950">0</span>
             <i id="category-accordion-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"></i>
           </button>
@@ -905,19 +905,19 @@
         </div>
 
         <!-- Açılır Akordiyon Kategoriler Paneli -->
-        <div id="gmaps-categories-accordion" class="hidden pointer-events-auto w-full max-h-[72vh] overflow-y-auto no-scrollbar bg-slate-900 border border-slate-700/90 rounded-2xl shadow-2xl shadow-black/80 p-3.5 space-y-2.5 animate-slide-in">
+        <div id="gmaps-categories-accordion" class="hidden pointer-events-auto w-full max-h-[calc(100dvh-130px)] sm:max-h-[min(540px,70vh)] overflow-y-auto custom-scrollbar bg-slate-900 border border-slate-700/90 rounded-2xl shadow-2xl shadow-black/80 p-3 sm:p-3.5 space-y-2.5 animate-slide-in overscroll-contain">
           <!-- Üst Başlık & Hızlı Temizle -->
           <div class="flex items-center justify-between pb-2 border-b border-slate-800/80">
             <div class="flex items-center space-x-2">
               <span class="text-base">🗺️</span>
-              <span class="text-xs font-bold text-white uppercase tracking-wider">Keşif & Mola Kategorileri</span>
+              <span class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="cat_accordion_title">Keşif & Mola Kategorileri</span>
             </div>
             <div class="flex items-center space-x-2">
-              <button onclick="clearAllCategoryFilters()" class="text-[11px] font-semibold text-slate-400 hover:text-amber-400 transition-colors">
+              <button onclick="clearAllCategoryFilters()" class="text-[11px] font-semibold text-slate-400 hover:text-amber-400 transition-colors" data-i18n="cat_clear">
                 Temizle
               </button>
-              <button onclick="closeCategoriesAccordion()" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" title="Kapat">
-                <i data-lucide="x" class="w-4 h-4"></i>
+              <button onclick="closeCategoriesAccordion()" class="modal-close-btn !w-7 !h-7 !min-w-[28px] !min-h-[28px]" title="Kapat">
+                <i data-lucide="x" class="w-3.5 h-3.5 stroke-[2.5]"></i>
               </button>
             </div>
           </div>
@@ -929,10 +929,10 @@
               <span class="text-xl p-1.5 rounded-lg bg-amber-500/10 text-amber-400 shrink-0">⛽</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-white">Benzin & EV Şarj</span>
+                  <span class="font-bold text-white" data-i18n="cat_fuel_ev">Benzin & EV Şarj</span>
                   <span class="cat-check hidden text-amber-400 text-xs">✓</span>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Akaryakıt istasyonları ve şarj</p>
+                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="cat_fuel_ev_sub">Akaryakıt istasyonları ve şarj</p>
               </div>
             </button>
 
@@ -941,10 +941,10 @@
               <span class="text-xl p-1.5 rounded-lg bg-orange-500/10 text-orange-400 shrink-0">☕</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-white">Mola & Kafe</span>
+                  <span class="font-bold text-white" data-i18n="cat_rest_cafe">Mola & Kafe</span>
                   <span class="cat-check hidden text-amber-400 text-xs">✓</span>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Dinlenme tesisleri ve kahve</p>
+                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="cat_rest_cafe_sub">Dinlenme tesisleri ve kahve</p>
               </div>
             </button>
 
@@ -953,10 +953,10 @@
               <span class="text-xl p-1.5 rounded-lg bg-amber-500/10 text-amber-400 shrink-0">🏛️</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-white">Tarih & Antik Kent</span>
+                  <span class="font-bold text-white" data-i18n="cat_historic_sites">Tarih & Antik Kent</span>
                   <span class="cat-check hidden text-amber-400 text-xs">✓</span>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Ören yerleri, kaleler & müzeler</p>
+                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="cat_historic_sites_sub">Ören yerleri, kaleler & müzeler</p>
               </div>
             </button>
 
@@ -965,10 +965,10 @@
               <span class="text-xl p-1.5 rounded-lg bg-red-500/10 text-red-400 shrink-0">🍽️</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-white">Lezzet Durakları</span>
+                  <span class="font-bold text-white" data-i18n="cat_food_stops">Lezzet Durakları</span>
                   <span class="cat-check hidden text-amber-400 text-xs">✓</span>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Yöresel yol lokantaları</p>
+                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="cat_food_stops_sub">Yöresel yol lokantaları</p>
               </div>
             </button>
 
@@ -977,10 +977,10 @@
               <span class="text-xl p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 shrink-0">🏕️</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-white">Kamp & Karavan</span>
+                  <span class="font-bold text-white" data-i18n="cat_camp_caravan">Kamp & Karavan</span>
                   <span class="cat-check hidden text-amber-400 text-xs">✓</span>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Çadır alanları & karavan parkı</p>
+                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="cat_camp_caravan_sub">Çadır alanları & karavan parkı</p>
               </div>
             </button>
 
@@ -989,10 +989,10 @@
               <span class="text-xl p-1.5 rounded-lg bg-green-500/10 text-green-400 shrink-0">🌲</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-white">Doğa & Kanyonlar</span>
+                  <span class="font-bold text-white" data-i18n="cat_nature_canyon">Doğa & Kanyonlar</span>
                   <span class="cat-check hidden text-amber-400 text-xs">✓</span>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Milli parklar ve şelaleler</p>
+                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="cat_nature_canyon_sub">Milli parklar ve şelaleler</p>
               </div>
             </button>
 
@@ -1001,10 +1001,10 @@
               <span class="text-xl p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 shrink-0">📸</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-white">Manzara & Seyir</span>
+                  <span class="font-bold text-white" data-i18n="cat_scenic_photo">Manzara & Seyir</span>
                   <span class="cat-check hidden text-amber-400 text-xs">✓</span>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Seyir tepeleri & fotoğraf noktaları</p>
+                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="cat_scenic_photo_sub">Seyir tepeleri & fotoğraf noktaları</p>
               </div>
             </button>
 
@@ -1013,10 +1013,10 @@
               <span class="text-xl p-1.5 rounded-lg bg-blue-500/10 text-blue-400 shrink-0">🔧</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-white">Tamir & Servis</span>
+                  <span class="font-bold text-white" data-i18n="cat_repair_service">Tamir & Servis</span>
                   <span class="cat-check hidden text-amber-400 text-xs">✓</span>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Yol yardım, lastikçi & servis</p>
+                <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="cat_repair_service_sub">Yol yardım, lastikçi & servis</p>
               </div>
             </button>
           </div>
@@ -1025,10 +1025,10 @@
           <div class="pt-2 border-t border-slate-800/80 grid grid-cols-2 gap-2">
             <button onclick="startFreeRideHud(); closeCategoriesAccordion()" class="p-2 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/80 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center justify-center space-x-1.5 active:scale-95 transition-all">
               <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-              <span>🏍️ Serbest Sürüş HUD</span>
+              <span data-i18n="btn_free_ride_hud">🏍️ Serbest Sürüş HUD</span>
             </button>
             <button onclick="openMobileSidebar(); closeCategoriesAccordion()" class="p-2 rounded-xl bg-amber-950/60 hover:bg-amber-900/80 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center justify-center space-x-1.5 active:scale-95 transition-all">
-              <span>📐 Detaylı Planlayıcı</span>
+              <span data-i18n="btn_detailed_planner">📐 Detaylı Planlayıcı</span>
             </button>
           </div>
         </div>
@@ -1036,14 +1036,14 @@
 
       <!-- GOOGLE MAPS BOTTOM PLACE SHEET (#gmaps-place-sheet) - HARİTAYA TIKLAYINCA AÇILAN KART -->
       <div id="gmaps-place-sheet" class="hidden absolute bottom-16 sm:bottom-4 left-3 right-3 sm:left-4 sm:right-auto sm:w-[440px] max-w-full z-[1050] pointer-events-auto transition-all duration-300 ease-out transform translate-y-6 opacity-0">
-        <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-4 sm:p-5 shadow-2xl backdrop-blur-2xl flex flex-col space-y-3.5">
+        <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-4 sm:p-5 shadow-2xl backdrop-blur-2xl flex flex-col space-y-3.5 max-h-[calc(100dvh-5.5rem)] overflow-y-auto custom-scrollbar overscroll-contain">
           
           <!-- Üst Satır: Kategori Rozeti + Şehir + Kapat Butonu -->
           <div class="flex items-center justify-between">
             <div class="flex items-center space-x-2 min-w-0">
               <span id="gmaps-sheet-category-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center space-x-1.5 shrink-0">
                 <span id="gmaps-sheet-emoji">📍</span>
-                <span id="gmaps-sheet-category-text">Haritadan Seçilen Nokta</span>
+                <span id="gmaps-sheet-category-text" data-i18n="sheet_selected_point">Haritadan Seçilen Nokta</span>
               </span>
               <span id="gmaps-sheet-region" class="text-[11px] font-medium text-slate-400 truncate">
                 Türkiye
@@ -1094,7 +1094,7 @@
             <!-- 3. "BURADAN BAŞLA" BUTONU (KONUM / BAŞLANGIÇ YAP) -->
             <button id="gmaps-sheet-btn-set-start" onclick="gmapsSetAsStartFromSheet()" class="py-3 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-teal-300 border border-teal-500/40 text-xs font-bold flex items-center justify-center space-x-1 active:scale-95 transition-all shadow-md" title="Bu Noktayı Başlangıç / Konumum Olarak Ayarla">
               <i data-lucide="map-pin" class="w-4 h-4 text-teal-400"></i>
-              <span class="hidden sm:inline">Başla</span>
+              <span class="hidden sm:inline" data-i18n="sheet_btn_start_point">Başla</span>
             </button>
 
             <!-- 3. "EKLE" BUTONU -->
@@ -1151,12 +1151,12 @@
 
       <!-- ROTAM UNIVERSAL ROUTE STAGING SHEET (#rotam-staging-sheet) -->
       <div id="rotam-staging-sheet" class="hidden absolute bottom-16 sm:bottom-4 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:w-[480px] max-w-full z-[1055] pointer-events-auto transition-all duration-300 ease-out transform translate-y-6 opacity-0">
-        <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-4 sm:p-5 shadow-2xl backdrop-blur-2xl flex flex-col space-y-3.5">
+        <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-4 sm:p-5 shadow-2xl backdrop-blur-2xl flex flex-col space-y-3.5 max-h-[calc(100dvh-5.5rem)] overflow-y-auto custom-scrollbar overscroll-contain">
           <!-- Üst Satır: Rota Başlığı + İptal/Kapat -->
           <div class="flex items-center justify-between">
             <div class="flex items-center space-x-2 min-w-0">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-              <h3 id="staging-route-title" class="text-sm sm:text-base font-extrabold text-white truncate">Hedefe Rota Hazır</h3>
+              <h3 id="staging-route-title" class="text-sm sm:text-base font-extrabold text-white truncate" data-i18n="staging_ready_title">Hedefe Rota Hazır</h3>
               <span id="staging-vehicle-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">🏍️ Moto</span>
             </div>
             <button onclick="dismissStagingSheet()" class="modal-close-btn" title="Kapat">
@@ -1167,15 +1167,15 @@
           <!-- Ana Metrikler: Süre, Mesafe ve Tahmini Varış (ETA) -->
           <div class="grid grid-cols-3 gap-2 py-2 px-3 bg-slate-950/70 border border-slate-800/80 rounded-2xl text-center">
             <div>
-              <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Sürüş Süresi</span>
+              <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block" data-i18n="staging_duration">Sürüş Süresi</span>
               <span id="staging-route-dur" class="text-base sm:text-lg font-black text-emerald-400 tracking-tight block">-- dk</span>
             </div>
             <div class="border-x border-slate-800/80">
-              <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Mesafe</span>
+              <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block" data-i18n="staging_distance">Mesafe</span>
               <span id="staging-route-dist" class="text-base sm:text-lg font-black text-white tracking-tight block">-- km</span>
             </div>
             <div>
-              <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Tahmini Varış</span>
+              <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block" data-i18n="staging_eta">Tahmini Varış</span>
               <span id="staging-route-eta" class="text-base sm:text-lg font-black text-amber-300 tracking-tight block">--:--</span>
             </div>
           </div>
@@ -1197,7 +1197,7 @@
           <div class="pt-1">
             <button onclick="startLiveRideFromStaging()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-white text-sm sm:text-base font-black flex items-center justify-center space-x-2.5 shadow-xl shadow-emerald-600/35 active:scale-[0.98] transition-all border border-emerald-300/40">
               <i data-lucide="play" class="w-5 h-5 fill-white text-white"></i>
-              <span class="tracking-wider uppercase">SÜRÜŞÜ BAŞLAT</span>
+              <span class="tracking-wider uppercase" data-i18n="staging_btn_start">SÜRÜŞÜ BAŞLAT</span>
               <span class="text-[10px] bg-white/20 text-white px-2 py-0.5 rounded-full font-bold ml-1">CANLI HUD</span>
             </button>
           </div>
@@ -1206,11 +1206,11 @@
           <div class="flex items-center space-x-2 pt-1 border-t border-slate-800/80">
             <button onclick="openInGoogleMaps()" class="flex-1 py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-emerald-400 rounded-xl text-xs font-bold border border-slate-700 flex items-center justify-center space-x-1.5 active:scale-95 transition-all shadow-sm">
               <i data-lucide="navigation" class="w-3.5 h-3.5 shrink-0"></i>
-              <span>Google Maps'te Aç</span>
+              <span data-i18n="btn_open_in_gmaps">Google Maps'te Aç</span>
             </button>
             <button onclick="openMobileSidebar(); dismissStagingSheet();" class="flex-1 py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white rounded-xl text-xs font-bold border border-slate-700 flex items-center justify-center space-x-1.5 active:scale-95 transition-all shadow-sm">
               <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-brand-400 shrink-0"></i>
-              <span>Duraklar & Detay</span>
+              <span data-i18n="staging_stops_details">Duraklar & Detay</span>
             </button>
           </div>
         </div>
@@ -1445,7 +1445,7 @@
             </button>
 
             <!-- Araçlar Popover & Alt Çekmece Menüsü -->
-            <div id="live-nav-tools-popover" class="hidden absolute right-14 top-0 w-80 sm:w-96 max-h-[75vh] overflow-hidden bg-slate-900/98 border border-slate-700/80 rounded-2xl p-3 shadow-2xl backdrop-blur-2xl flex flex-col text-white z-40 pointer-events-auto">
+            <div id="live-nav-tools-popover" class="hidden fixed sm:absolute left-3 right-3 sm:left-auto sm:right-14 bottom-20 sm:bottom-auto sm:top-0 w-auto sm:w-96 max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-6rem)] sm:max-h-[75vh] overflow-hidden bg-slate-900/98 border border-slate-700/80 rounded-2xl p-3 shadow-2xl backdrop-blur-2xl flex flex-col text-white z-40 pointer-events-auto overscroll-contain">
               <!-- Üst Çekmece Tutamağı (Mobilde Belirir) -->
               <div class="w-10 h-1 bg-slate-600/70 rounded-full mx-auto mb-2 sm:hidden"></div>
 
@@ -1841,12 +1841,12 @@
         </div>
 
         <!-- Açılır Akordiyon Menü Paneli -->
-        <div id="desktop-layers-accordion" class="hidden mt-2 w-80 glass-panel p-2.5 rounded-2xl shadow-2xl border border-slate-700/80 bg-slate-900/95 backdrop-blur-2xl z-[910] space-y-2 animate-slide-in origin-top-right">
+        <div id="desktop-layers-accordion" class="hidden mt-2 w-80 max-h-[calc(100dvh-6.5rem)] overflow-y-auto custom-scrollbar glass-panel p-2.5 rounded-2xl shadow-2xl border border-slate-700/80 bg-slate-900/95 backdrop-blur-2xl z-[910] space-y-2 animate-slide-in origin-top-right overscroll-contain">
           <!-- Üst Başlık & Kapat Butonu -->
           <div class="flex items-center justify-between px-2 py-1 border-b border-slate-800/80">
             <div class="flex items-center space-x-1.5">
               <i data-lucide="sliders" class="w-3.5 h-3.5 text-amber-400"></i>
-              <span class="text-[11px] font-bold text-slate-200 uppercase tracking-wider">Harita & Katman Ayarları</span>
+              <span class="text-[11px] font-bold text-slate-200 uppercase tracking-wider" data-i18n="layers_accordion_title">Harita & Katman Ayarları</span>
             </div>
             <button onclick="closeDesktopLayersAccordion()" class="modal-close-btn !w-6 !h-6 !min-w-[24px] !min-h-[24px]" title="Kapat">
               <i data-lucide="x" class="w-3.5 h-3.5 stroke-[2.5]"></i>
@@ -1858,8 +1858,8 @@
             <button onclick="toggleAccordionSection('acc-body-layers')" class="w-full px-3 py-2 flex items-center justify-between text-xs font-bold text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">
               <span class="flex items-center space-x-1.5">
                 <i data-lucide="map" class="w-3.5 h-3.5 text-amber-400"></i>
-                <span>Harita Katmanı</span>
-                <span class="text-[10px] text-slate-400 font-normal">(4 Seçenek)</span>
+                <span data-i18n="layers_map_title">Harita Katmanı</span>
+                <span class="text-[10px] text-slate-400 font-normal" data-i18n="layers_options_count">(4 Seçenek)</span>
               </span>
               <i id="icon-acc-body-layers" data-lucide="chevron-up" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
             </button>
@@ -1868,7 +1868,7 @@
               <button id="tile-day" onclick="switchTile('day')" class="tile-btn w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white flex items-center justify-between hover:bg-slate-700/80 transition-all">
                 <span class="flex items-center space-x-2">
                   <span class="text-amber-400 font-bold">☀️</span>
-                  <span>Gündüz (Net & Kalibreli)</span>
+                  <span data-i18n="layer_day_title">Gündüz (Net & Kalibreli)</span>
                 </span>
                 <span class="active-check text-amber-400 text-xs">✓</span>
               </button>
@@ -1877,7 +1877,7 @@
               <button id="tile-yandex" onclick="switchTile('yandex')" class="tile-btn w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 flex items-center justify-between transition-all">
                 <span class="flex items-center space-x-2">
                   <span class="text-red-400 font-bold">Я</span>
-                  <span>Yandex Harita (Orijinal)</span>
+                  <span data-i18n="layer_yandex_title">Yandex Harita (Orijinal)</span>
                 </span>
                 <span class="active-check hidden text-amber-400 text-xs">✓</span>
               </button>
@@ -1886,7 +1886,7 @@
               <button id="tile-dark" onclick="switchTile('dark')" class="tile-btn w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 flex items-center justify-between transition-all">
                 <span class="flex items-center space-x-2">
                   <span>🌙</span>
-                  <span>Gece Modu (Dark Nav)</span>
+                  <span data-i18n="layer_night_title">Gece Modu (Dark Nav)</span>
                 </span>
                 <span class="active-check hidden text-amber-400 text-xs">✓</span>
               </button>
@@ -1895,7 +1895,7 @@
               <button id="tile-sat" onclick="switchTile('sat')" class="tile-btn w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 flex items-center justify-between transition-all">
                 <span class="flex items-center space-x-2">
                   <span>🛰️</span>
-                  <span>Uydu & Hibrit (Esri HD)</span>
+                  <span data-i18n="layer_sat_title">Uydu & Hibrit (Esri HD)</span>
                 </span>
                 <span class="active-check hidden text-amber-400 text-xs">✓</span>
               </button>
@@ -1906,7 +1906,7 @@
                 <button id="toggle-traffic-layer" onclick="RotamTraffic.toggle()" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-white hover:bg-slate-800 flex items-center justify-between transition-all" title="Canlı Trafik Akışını Aç / Kapat">
                   <span class="flex items-center space-x-2">
                     <span>🚦</span>
-                    <span>Canlı Trafik Yoğunluğu</span>
+                    <span data-i18n="layer_traffic_title">Canlı Trafik Yoğunluğu</span>
                   </span>
                   <span id="traffic-layer-status" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">KAPALI</span>
                 </button>
@@ -1919,7 +1919,7 @@
             <button onclick="toggleAccordionSection('acc-body-theme')" class="w-full px-3 py-2 flex items-center justify-between text-xs font-bold text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">
               <span class="flex items-center space-x-1.5">
                 <i data-lucide="sun-moon" class="w-3.5 h-3.5 text-amber-400"></i>
-                <span>Görünüm & Işık Modu</span>
+                <span data-i18n="layers_theme_title">Görünüm & Işık Modu</span>
               </span>
               <i id="icon-acc-body-theme" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
             </button>
@@ -1927,13 +1927,11 @@
               <button id="tile-auto" onclick="RotamAutoTheme.toggle()" class="w-full px-2.5 py-2 rounded-xl text-xs font-semibold text-amber-400 bg-slate-900 hover:bg-slate-800 flex items-center justify-between border border-amber-500/20 transition-all">
                 <span class="flex items-center space-x-2">
                   <span>🌓</span>
-                  <span>Otomatik Güneş Döngüsü</span>
+                  <span data-i18n="layers_theme_auto_title">Otomatik Güneş Döngüsü</span>
                 </span>
                 <span id="desktop-auto-theme-label" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300">Oto ☀️</span>
               </button>
-              <p class="text-[10px] text-slate-400 px-1 leading-relaxed">
-                Gündoğumu ve günbatımı saatlerine göre haritayı gündüz ve gece temasına otomatik geçirir.
-              </p>
+              <p class="text-[10px] text-slate-400 px-1 leading-relaxed" data-i18n="layers_theme_auto_desc">Gündoğumu ve günbatımı saatlerine göre haritayı gündüz ve gece temasına otomatik geçirir.</p>
             </div>
           </div>
 
@@ -1942,7 +1940,7 @@
             <button onclick="toggleAccordionSection('acc-body-community')" class="w-full px-3 py-2 flex items-center justify-between text-xs font-bold text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">
               <span class="flex items-center space-x-1.5">
                 <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400"></i>
-                <span>Canlı Topluluk & Radar</span>
+                <span data-i18n="layers_community_title">Canlı Topluluk & Radar</span>
               </span>
               <i id="icon-acc-body-community" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
             </button>
@@ -1950,13 +1948,11 @@
               <button id="btn-toggle-community-hazards" onclick="RotamCommunity.toggleLayer()" class="w-full px-2.5 py-2 rounded-xl text-xs font-semibold text-amber-400 bg-slate-900 hover:bg-slate-800 flex items-center justify-between border border-amber-500/20 transition-all">
                 <span class="flex items-center space-x-2">
                   <span>🚨</span>
-                  <span>Topluluk Tehlike Katmanı</span>
+                  <span data-i18n="layers_comm_hazards">Topluluk Tehlike Katmanı</span>
                 </span>
                 <span id="desktop-community-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400">Aktif</span>
               </button>
-              <p class="text-[10px] text-slate-400 px-1 leading-relaxed">
-                Sürücülerin bildirdiği radar, kaza, yol çalışması ve tehlikeleri harita üzerinde canlı gösterir.
-              </p>
+              <p class="text-[10px] text-slate-400 px-1 leading-relaxed" data-i18n="layers_comm_hazards_desc">Sürücülerin bildirdiği radar, kaza, yol çalışması ve tehlikeleri harita üzerinde canlı gösterir.</p>
             </div>
           </div>
         </div>
@@ -1976,16 +1972,16 @@
           </button>
 
           <!-- Popover Menüsü -->
-          <div id="mobile-layers-popover" class="hidden absolute bottom-12 right-0 z-30 w-52 glass-panel p-2.5 rounded-2xl shadow-2xl border border-slate-700/80 space-y-1 animate-slide-in">
+          <div id="mobile-layers-popover" class="hidden absolute bottom-12 right-0 z-30 w-56 max-h-[calc(100dvh-8rem)] overflow-y-auto custom-scrollbar glass-panel p-2.5 rounded-2xl shadow-2xl border border-slate-700/80 space-y-1 animate-slide-in overscroll-contain">
             <div class="flex items-center justify-between px-1.5 py-1 border-b border-slate-800 pb-1.5 mb-1">
-              <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Harita Katmanları</span>
+              <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider" data-i18n="layers_popover_title">Harita Katmanları</span>
               <button onclick="toggleMobileLayersPopover()" class="modal-close-btn !w-6 !h-6 !min-w-[24px] !min-h-[24px]" title="Kapat">
                 <i data-lucide="x" class="w-3.5 h-3.5 stroke-[2.5]"></i>
               </button>
             </div>
             <button onclick="RotamAutoTheme.toggle(); toggleMobileLayersPopover()" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-bold text-amber-400 hover:bg-amber-500/10 flex items-center justify-between">
               <span class="flex items-center space-x-1.5">
-                <span>🌓</span> <span>Otomatik (Güneş)</span>
+                <span>🌓</span> <span data-i18n="mobile_layer_auto">Otomatik (Güneş)</span>
               </span>
               <span id="mobile-auto-theme-status" class="text-[10px] text-emerald-400">Aktif</span>
             </button>
@@ -2005,26 +2001,26 @@
             <div class="h-px bg-slate-800 my-1"></div>
             <button onclick="openLocationPickerModal(); toggleMobileLayersPopover()" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-bold text-cyan-300 hover:bg-cyan-500/10 flex items-center justify-between">
               <span class="flex items-center space-x-1.5">
-                <span>📍</span> <span>Konumumu Doğrula</span>
+                <span>📍</span> <span data-i18n="mobile_layer_locate">Konumumu Doğrula</span>
               </span>
               <span class="text-[10px] text-cyan-400 font-mono">Düzelt</span>
             </button>
             <div class="h-px bg-slate-800 my-1"></div>
             <button onclick="RotamCommunity.toggleLayer(); toggleMobileLayersPopover()" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-bold text-amber-400 hover:bg-amber-500/10 flex items-center justify-between">
               <span class="flex items-center space-x-1.5">
-                <span>🚨</span> <span>Topluluk</span>
+                <span>🚨</span> <span data-i18n="mobile_layer_community">Topluluk</span>
               </span>
               <span id="mobile-community-status" class="text-[10px] text-emerald-400">Aktif</span>
             </button>
             <button onclick="RotamDisplay.toggleSunlightMode(); toggleMobileLayersPopover()" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-bold text-amber-300 hover:bg-amber-500/10 flex items-center justify-between">
               <span class="flex items-center space-x-1.5">
-                <span>☀️</span> <span>Gündüz / Güneş</span>
+                <span>☀️</span> <span data-i18n="mobile_layer_sunlight">Gündüz / Güneş</span>
               </span>
               <span id="mobile-sunlight-status" class="text-[10px] text-slate-400 font-semibold">Kapalı</span>
             </button>
             <button onclick="RotamDisplay.toggleFullscreen(); toggleMobileLayersPopover()" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-bold text-cyan-300 hover:bg-cyan-500/10 flex items-center justify-between">
               <span class="flex items-center space-x-1.5">
-                <i data-lucide="maximize" class="w-3.5 h-3.5"></i> <span>Tam Ekran</span>
+                <i data-lucide="maximize" class="w-3.5 h-3.5"></i> <span data-i18n="mobile_layer_fullscreen">Tam Ekran</span>
               </span>
               <span class="text-[10px] text-cyan-400 font-bold">⛶</span>
             </button>
@@ -2081,10 +2077,10 @@
               <summary class="flex items-center justify-between cursor-pointer py-1 text-slate-300 hover:text-white font-semibold select-none">
                 <span class="flex items-center space-x-1.5 text-xs text-slate-300">
                   <span>⚡</span>
-                  <span>Kategori Filtreleri</span>
+                  <span data-i18n="corridor_filters_title">Kategori Filtreleri</span>
                 </span>
                 <span class="flex items-center space-x-1 text-[10px] text-slate-400 font-mono">
-                  <span id="sidebar-filter-active-summary">Kapalı (Rota Bekleniyor)</span>
+                  <span id="sidebar-filter-active-summary" data-i18n="corridor_filters_waiting">Kapalı (Rota Bekleniyor)</span>
                   <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform group-open:rotate-180"></i>
                 </span>
               </summary>
@@ -2253,10 +2249,10 @@
           </div>
           <div>
             <div class="flex items-center space-x-2">
-              <h3 class="text-base sm:text-lg font-black text-white">Sürücü & Keşif Merkezi</h3>
-              <span class="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-extrabold uppercase">V3 HUB</span>
+              <h3 class="text-base sm:text-lg font-black text-white" data-i18n="hub_title">Sürücü & Keşif Merkezi</h3>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-extrabold uppercase" data-i18n="hub_badge">V3 HUB</span>
             </div>
-            <p class="text-xs text-slate-400">Rotanızı zenginleştirin, ikonik güzergahları keşfedin ve sürüş araçlarını yönetin.</p>
+            <p class="text-xs text-slate-400" data-i18n="hub_subtitle">Rotanızı zenginleştirin, ikonik güzergahları keşfedin ve sürüş araçlarını yönetin.</p>
           </div>
         </div>
         <button onclick="closeDriverHubModal()" class="modal-close-btn" title="Kapat">
@@ -2268,19 +2264,19 @@
       <div class="p-2 sm:px-4 bg-slate-950 border-b border-slate-800/80 flex items-center space-x-1.5 overflow-x-auto no-scrollbar shrink-0">
         <button id="tab-btn-hub-presets" onclick="switchDriverHubTab('presets')" class="hub-tab-btn active px-3 py-2 rounded-xl text-xs font-bold transition-all border border-amber-500/40 bg-amber-500/20 text-amber-300 flex items-center space-x-1.5 shrink-0">
           <span>🏍️</span>
-          <span>Efsane Rotalar</span>
+          <span data-i18n="hub_tab_presets">Efsane Rotalar</span>
         </button>
         <button id="tab-btn-hub-discover" onclick="switchDriverHubTab('discover')" class="hub-tab-btn px-3 py-2 rounded-xl text-xs font-bold transition-all border border-transparent text-slate-400 hover:text-white hover:bg-slate-800/60 flex items-center space-x-1.5 shrink-0">
           <span>🏛️</span>
-          <span>Türkiye'yi Keşfet</span>
+          <span data-i18n="hub_tab_discover">Türkiye'yi Keşfet</span>
         </button>
         <button id="tab-btn-hub-nearby" onclick="switchDriverHubTab('nearby')" class="hub-tab-btn px-3 py-2 rounded-xl text-xs font-bold transition-all border border-transparent text-slate-400 hover:text-white hover:bg-slate-800/60 flex items-center space-x-1.5 shrink-0">
           <span>📍</span>
-          <span>Yakınımda Ne Var</span>
+          <span data-i18n="hub_tab_nearby">Yakınımda Ne Var</span>
         </button>
         <button id="tab-btn-hub-ride" onclick="switchDriverHubTab('ride')" class="hub-tab-btn px-3 py-2 rounded-xl text-xs font-bold transition-all border border-transparent text-slate-400 hover:text-white hover:bg-slate-800/60 flex items-center space-x-1.5 shrink-0">
           <span>👥</span>
-          <span>Topluluk & Canlı Sürüş</span>
+          <span data-i18n="hub_tab_community">Topluluk & Canlı Sürüş</span>
         </button>
         <button id="tab-btn-hub-tools" onclick="switchDriverHubTab('tools')" class="hub-tab-btn px-3 py-2 rounded-xl text-xs font-bold transition-all border border-transparent text-slate-400 hover:text-white hover:bg-slate-800/60 flex items-center space-x-1.5 shrink-0">
           <span>⚙️</span>
@@ -2493,7 +2489,7 @@
 
   <!-- MODAL: KONUMUMU BELİRLE & DÜZELT (LOCATION ACCURACY & PICKER) -->
   <div id="modal-location-picker" onclick="if(event.target===this) closeLocationPickerModal()" class="hidden fixed inset-0 z-[1100] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-slate-900 border border-slate-700/80 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-fade-in">
+    <div class="bg-slate-900 border border-slate-700/80 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[min(90vh,calc(100dvh-2rem))] animate-fade-in">
       <!-- Modal Header -->
       <div class="p-4 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
@@ -2501,8 +2497,8 @@
             <i data-lucide="crosshair" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-sm sm:text-base font-black text-white">Konumumu Doğrula & Düzelt</h3>
-            <p class="text-[11px] text-slate-400">GPS veya Wi-Fi yanlışsa yerinizi anında sabitleyin</p>
+            <h3 class="text-sm sm:text-base font-black text-white" data-i18n="loc_picker_title">Konumumu Doğrula & Düzelt</h3>
+            <p class="text-[11px] text-slate-400" data-i18n="loc_picker_sub">GPS veya Wi-Fi yanlışsa yerinizi anında sabitleyin</p>
           </div>
         </div>
         <button onclick="closeLocationPickerModal()" class="modal-close-btn" title="Kapat">
@@ -2515,8 +2511,8 @@
         <!-- Mevcut Durum Kartı -->
         <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-1.5">
           <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-400 font-medium">Algılanan Durum:</span>
-            <span id="loc-picker-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">Tespit Ediliyor...</span>
+            <span class="text-slate-400 font-medium" data-i18n="loc_picker_status_label">Algılanan Durum:</span>
+            <span id="loc-picker-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30" data-i18n="loc_picker_detecting">Tespit Ediliyor...</span>
           </div>
           <p id="loc-picker-current-text" class="text-xs text-slate-200 font-bold truncate">Henüz konum tespit edilmedi</p>
           <p class="text-[10px] text-slate-400 leading-relaxed">
@@ -2526,7 +2522,7 @@
 
         <!-- Seçenek 1: Şehir / İlçe Ara -->
         <div class="space-y-1.5">
-          <label class="text-xs font-bold text-slate-300 block">1. Şehir, İlçe veya Mahalle Ara</label>
+          <label class="text-xs font-bold text-slate-300 block" data-i18n="loc_opt1_search">1. Şehir, İlçe veya Mahalle Ara</label>
           <div class="relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
             <input id="loc-picker-search-input" type="text"
@@ -2541,7 +2537,7 @@
 
         <!-- Seçenek 2: Hızlı Popüler Şehirler -->
         <div class="space-y-1.5">
-          <label class="text-xs font-bold text-slate-300 block">2. Hızlı Şehir Seçimi (1 Tıkla Konum Yap)</label>
+          <label class="text-xs font-bold text-slate-300 block" data-i18n="loc_opt2_quick">2. Hızlı Şehir Seçimi (1 Tıkla Konum Yap)</label>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             <button onclick="selectQuickLocationCity(41.0082, 28.9784, 'İstanbul')" class="p-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-500/40 hover:bg-slate-800 text-left transition-all active:scale-95">
               <span class="font-bold text-white block">🏙️ İstanbul</span>
@@ -2583,7 +2579,7 @@
           <button onclick="triggerMapPickFromModal()" class="p-3 rounded-2xl bg-cyan-950/40 border border-cyan-500/30 hover:bg-cyan-900/60 text-cyan-300 text-left flex items-center space-x-2.5 transition-all active:scale-98">
             <span class="text-xl shrink-0">🗺️</span>
             <div class="min-w-0">
-              <span class="font-bold block text-xs">Haritaya Dokunarak Seç</span>
+              <span class="font-bold block text-xs" data-i18n="loc_btn_pick_map">Haritaya Dokunarak Seç</span>
               <span class="text-[10px] text-cyan-400/80 block truncate">Haritada tam evinizin veya garajınızın üzerine tıklayın</span>
             </div>
           </button>
@@ -2591,7 +2587,7 @@
           <button onclick="forceRecheckGPS()" class="p-3 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 hover:bg-emerald-900/60 text-emerald-300 text-left flex items-center space-x-2.5 transition-all active:scale-98">
             <span class="text-xl shrink-0">🛰️</span>
             <div class="min-w-0">
-              <span class="font-bold block text-xs">Cihaz GPS'ini Yeniden Tara</span>
+              <span class="font-bold block text-xs" data-i18n="loc_btn_rescan_gps">Cihaz GPS'ini Yeniden Tara</span>
               <span class="text-[10px] text-emerald-400/80 block truncate">Hassas Wi-Fi / Uydu taraması yap</span>
             </div>
           </button>
@@ -2600,7 +2596,7 @@
 
       <!-- Modal Footer -->
       <div class="p-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-xs">
-        <button id="btn-clear-saved-loc" onclick="clearSavedVerifiedLocation()" class="text-rose-400 hover:text-rose-300 text-[11px] font-semibold transition-colors">
+        <button id="btn-clear-saved-loc" onclick="clearSavedVerifiedLocation()" class="text-rose-400 hover:text-rose-300 text-[11px] font-semibold transition-colors" data-i18n="loc_btn_clear_saved">
           Kayıtlı Konumu Sıfırla
         </button>
         <button onclick="closeLocationPickerModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition-colors">
@@ -2997,7 +2993,7 @@
 
   <!-- MODAL: KULLANICI BULUT HESABI & FIREBASE ENTEGRASYONU -->
   <div id="modal-user-auth" onclick="if(event.target===this) closeUserAuthModal()" class="hidden fixed inset-0 z-[1100] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl p-5 sm:p-6 flex flex-col space-y-4 relative animate-fade-in">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl p-5 sm:p-6 flex flex-col space-y-4 relative animate-fade-in max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       
       <!-- Kapat Butonu -->
       <button onclick="closeUserAuthModal()" class="modal-close-btn absolute top-4 right-4" title="Kapat">
@@ -3116,7 +3112,7 @@
 
   <!-- MODAL: YÖNETİCİ KİMLİK DOĞRULAMA (ADMIN LOGIN PIN / PASSCODE) -->
   <div id="modal-admin-auth" onclick="if(event.target===this) closeAdminAuthModal()" class="hidden fixed inset-0 z-[1600] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 relative animate-fade-in">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 relative animate-fade-in max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       <button onclick="closeAdminAuthModal()" class="modal-close-btn absolute top-4 right-4" title="Kapat">
         <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
       </button>
@@ -4147,7 +4143,7 @@ service cloud.firestore {
 
   <!-- MODAL: YÖNETİCİ ŞİFRE DEĞİŞTİRME -->
   <div id="modal-admin-change-pass" onclick="if(event.target===this) closeChangeAdminPasswordModal()" class="hidden fixed inset-0 z-[1600] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 relative animate-fade-in">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 relative animate-fade-in max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       <button onclick="closeChangeAdminPasswordModal()" class="modal-close-btn absolute top-4 right-4" title="Kapat">
         <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
       </button>
@@ -4339,7 +4335,7 @@ service cloud.firestore {
 
   <!-- MODAL: SÜRÜŞ BAŞLATMA SEÇİCİ (QUICK RIDE LAUNCHER) -->
   <div id="modal-start-ride-choice" onclick="if(event.target===this) closeStartRideChoiceModal()" class="hidden fixed inset-0 z-[1000] bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
-    <div class="bg-slate-900 border border-slate-800 w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-4 shadow-2xl">
+    <div class="bg-slate-900 border border-slate-800 w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-4 shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center space-x-2">
           <i data-lucide="play-circle" class="w-5 h-5 text-cyan-400"></i>
@@ -4376,11 +4372,11 @@ service cloud.firestore {
 
   <!-- EV / İŞ KONUMU BELİRLEME MODALI (#rotam-set-special-modal) -->
   <div id="rotam-set-special-modal" onclick="if(event.target===this) RotamFavorites.closeSpecialModal()" class="hidden fixed inset-0 z-[2100] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
-    <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-5 w-full max-w-sm shadow-2xl space-y-4">
+    <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-5 w-full max-w-sm shadow-2xl space-y-4 max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
           <span id="set-special-emoji" class="text-2xl">🏠</span>
-          <h3 id="set-special-title" class="text-base font-black text-white">Ev Konumunu Belirle</h3>
+          <h3 id="set-special-title" class="text-base font-black text-white" data-i18n="set_special_home_title">Ev Konumunu Belirle</h3>
         </div>
         <button onclick="RotamFavorites.closeSpecialModal()" class="modal-close-btn" title="Kapat">
           <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
@@ -4392,11 +4388,11 @@ service cloud.firestore {
       <div class="space-y-2 pt-1">
         <button onclick="RotamFavorites.setFromCurrentGPS()" class="w-full py-3 px-3 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white text-xs font-bold flex items-center justify-center space-x-2 shadow-lg shadow-emerald-600/30 active:scale-95 transition-all">
           <i data-lucide="crosshair" class="w-4 h-4"></i>
-          <span>Mevcut GPS Konumumu Kullan</span>
+          <span data-i18n="btn_use_gps">Mevcut GPS Konumumu Kullan</span>
         </button>
         <button onclick="RotamFavorites.startMapPickSpecial()" class="w-full py-3 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center justify-center space-x-2 active:scale-95 transition-all">
           <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
-          <span>Haritada Dokunarak Seç</span>
+          <span data-i18n="btn_pick_map">Haritada Dokunarak Seç</span>
         </button>
       </div>
     </div>
@@ -4404,15 +4400,15 @@ service cloud.firestore {
 
   <!-- MANUEL DURAK EKLEME MODALI (#rotam-manual-waypoint-modal) -->
   <div id="rotam-manual-waypoint-modal" onclick="if(event.target===this) closeManualWaypointModal()" class="hidden fixed inset-0 z-[2100] bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
-    <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-5 w-full max-w-sm shadow-2xl space-y-4">
+    <div class="glass-card bg-slate-900/98 border border-slate-700/90 rounded-3xl p-5 w-full max-w-sm shadow-2xl space-y-4 max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
           <span class="w-8 h-8 rounded-xl bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-teal-400">
             <i data-lucide="map-pin" class="w-4 h-4"></i>
           </span>
           <div>
-            <h3 class="text-sm font-black text-white">Manuel Durak Ekle</h3>
-            <p class="text-[10px] text-slate-400">Haritada nokta seçin veya koordinat girin</p>
+            <h3 class="text-sm font-black text-white" data-i18n="manual_wp_title">Manuel Durak Ekle</h3>
+            <p class="text-[10px] text-slate-400" data-i18n="manual_wp_sub">Haritada nokta seçin veya koordinat girin</p>
           </div>
         </div>
         <button onclick="closeManualWaypointModal()" class="modal-close-btn" title="Kapat">
@@ -4424,7 +4420,7 @@ service cloud.firestore {
       <div class="space-y-2">
         <button onclick="addManualWaypointFromMap()" class="w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white text-xs font-bold flex items-center justify-center space-x-2 shadow-lg shadow-teal-600/25 active:scale-95 transition-all">
           <i data-lucide="crosshair" class="w-4 h-4"></i>
-          <span>Haritada Dokunarak Nokta Seç</span>
+          <span data-i18n="manual_wp_pick_btn">Haritada Dokunarak Nokta Seç</span>
         </button>
 
         <button onclick="addCurrentGPSAsWaypoint()" class="w-full py-2 px-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700 text-emerald-400 border border-slate-700/80 text-xs font-semibold flex items-center justify-center space-x-2 active:scale-95 transition-all">
