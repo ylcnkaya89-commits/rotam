@@ -1011,9 +1011,10 @@ body.sunlight-mode .leaflet-container {
   animation: popoverScaleIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   max-height: calc(100vh - 120px);
   overflow-y: auto;
-  z-index: 2050 !important;
+  z-index: 2100 !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  pointer-events: auto !important;
 }
 
 #live-nav-tools-grid button {
@@ -1346,12 +1347,15 @@ html, body {
 
   /* Yatay Modda Araçlar Popover'ı */
   #live-nav-tools-popover {
-    position: absolute !important;
-    right: 3.75rem !important;
+    position: fixed !important;
+    right: 4.5rem !important;
+    left: auto !important;
+    bottom: auto !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
     max-height: 85vh !important;
     overflow-y: auto !important;
+    z-index: 2100 !important;
   }
 
   /* Bildirim Kapsülleri: Üst Ortada Kompakt */

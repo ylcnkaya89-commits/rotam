@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v115 (Remove Road Incident & Hazard Reporting Features)
-const CACHE_NAME = 'rotam-cache-v115';
+// Rotam PWA Service Worker - v116 (Fix Live Navigation Riding Tools Popover Stacking & Layer/POI Handlers)
+const CACHE_NAME = 'rotam-cache-v116';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 

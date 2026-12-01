@@ -13227,6 +13227,26 @@ const LiveNavigation = {
     }
   },
 
+  isolateHudOverlayEvents() {
+    if (typeof L === 'undefined' || !L.DomEvent) return;
+    const isolateIds = [
+      'live-nav-tools-popover',
+      'live-nav-tools-backdrop',
+      'live-nav-right-toolbar',
+      'live-nav-top-panel',
+      'live-nav-bottom-cockpit-container',
+      'live-nav-speedo-cluster'
+    ];
+    isolateIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && !el._leafletEventsBound) {
+        L.DomEvent.disableClickPropagation(el);
+        L.DomEvent.disableScrollPropagation(el);
+        el._leafletEventsBound = true;
+      }
+    });
+  },
+
   toggleToolsPopover(show, e) {
     if (e && e.stopPropagation) {
       e.stopPropagation();
@@ -13235,16 +13255,7 @@ const LiveNavigation = {
     const backdrop = document.getElementById('live-nav-tools-backdrop');
     if (!popover) return;
 
-    // Harita etkileşimlerinin menü üzerinden sızmasını engelle (Leaflet event izolasyonu)
-    if (typeof L !== 'undefined' && L.DomEvent && !popover._leafletEventsBound) {
-      L.DomEvent.disableClickPropagation(popover);
-      L.DomEvent.disableScrollPropagation(popover);
-      if (backdrop) {
-        L.DomEvent.disableClickPropagation(backdrop);
-        L.DomEvent.disableScrollPropagation(backdrop);
-      }
-      popover._leafletEventsBound = true;
-    }
+    this.isolateHudOverlayEvents();
 
     const isCurrentlyHidden = popover.classList.contains('hidden');
     const shouldShow = (show === undefined) ? isCurrentlyHidden : Boolean(show);
@@ -13394,8 +13405,9 @@ const LiveNavigation = {
 
   cycleLayer() {
     const layers = ['day', 'yandex', 'sat', 'dark'];
-    const cur = (typeof currentTile !== 'undefined') ? currentTile : 'day';
-    const nextIdx = (layers.indexOf(cur) + 1) % layers.length;
+    const cur = (window.state && window.state.activeTileLayer) ? window.state.activeTileLayer : 'day';
+    const curIdx = layers.indexOf(cur);
+    const nextIdx = (curIdx === -1 ? 0 : (curIdx + 1) % layers.length);
     const nextTile = layers[nextIdx];
     if (typeof switchTile === 'function') {
       switchTile(nextTile);
@@ -13504,6 +13516,7 @@ const LiveNavigation = {
     if (overlay) overlay.classList.remove('hidden');
 
     this.hideCollidingControlsForLiveRide();
+    this.isolateHudOverlayEvents();
 
     this.requestWakeLock();
     this.isManualZoom = false;
@@ -13634,6 +13647,7 @@ const LiveNavigation = {
     if (overlay) overlay.classList.remove('hidden');
 
     this.hideCollidingControlsForLiveRide();
+    this.isolateHudOverlayEvents();
 
     // Request screen wake lock
     this.requestWakeLock();
@@ -14447,12 +14461,15 @@ const LiveNavigation = {
   },
 
   findNearestFuelStop() {
-    if (!this.lastCoord) {
+    const coord = this.lastCoord
+      || (state.userLocation && state.userLocation.lat ? [state.userLocation.lat, state.userLocation.lon] : null)
+      || (map ? [map.getCenter().lat, map.getCenter().lng] : null);
+    if (!coord) {
       const isEn = (window.state && window.state.lang === 'en');
       showToast(isEn ? 'Determining location...' : 'Konumunuz belirleniyor...', 'info');
       return;
     }
-    const [lat, lon] = this.lastCoord;
+    const [lat, lon] = coord;
     let pool = [];
 
     const stationCategories = ['fuel', 'ev_charge', 'cafe', 'gastronomy'];
@@ -14488,12 +14505,15 @@ const LiveNavigation = {
   },
 
   findNearestServiceStop() {
-    if (!this.lastCoord) {
+    const coord = this.lastCoord
+      || (state.userLocation && state.userLocation.lat ? [state.userLocation.lat, state.userLocation.lon] : null)
+      || (map ? [map.getCenter().lat, map.getCenter().lng] : null);
+    if (!coord) {
       const isEn = (window.state && window.state.lang === 'en');
       showToast(isEn ? 'Determining location...' : 'Konumunuz belirleniyor...', 'info');
       return;
     }
-    const [lat, lon] = this.lastCoord;
+    const [lat, lon] = coord;
     let pool = [];
 
     const serviceCategories = ['service', 'repair'];
@@ -14586,7 +14606,8 @@ const LiveNavigation = {
     };
 
     state.waypoints.splice(insertIdx, 0, newWp);
-    if (typeof renderWaypoints === 'function') renderWaypoints();
+    if (typeof updateWaypointsListUI === 'function') updateWaypointsListUI();
+    if (typeof updateWaypointMarkers === 'function') updateWaypointMarkers();
 
     try {
       await calculateRouteMain();
@@ -15004,6 +15025,13 @@ const LiveNavigation = {
           map.fitBounds(state.routeLayer.getBounds(), { padding: [60, 60], animate: true, duration: 1.0 });
         } catch (e) {
           // ignore
+        }
+      } else if (map) {
+        const curCoord = this.lastCoord || (state.userLocation && state.userLocation.lat ? [state.userLocation.lat, state.userLocation.lon] : null);
+        if (curCoord) {
+          map.setView(curCoord, 13, { animate: true });
+        } else {
+          map.setZoom(Math.min(map.getZoom(), 13));
         }
       }
       setTimeout(() => {
