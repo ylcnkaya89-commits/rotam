@@ -431,9 +431,6 @@ function initMap() {
   map.on('moveend', () => {
     const filterBar = document.getElementById('map-category-filter-bar');
     if (filterBar) filterBar.classList.remove('map-moving-dim');
-    if (typeof RotamCommunity !== 'undefined' && RotamCommunity.layerVisible) {
-      RotamCommunity.renderOnMap();
-    }
   });
 
   setupElevationCanvas();
@@ -473,11 +470,6 @@ function initMap() {
   // If a saved user location was restored from localStorage, show pulse marker immediately while GPS refreshes
   if (state.userLocation && state.userLocation.lat && map) {
     showUserLocationPulseMarker(state.userLocation.lat, state.userLocation.lon, state.userLocation.accuracy || 15);
-  }
-
-  // Initialize Real-time Community Live Hazard & Road Alert Network
-  if (typeof RotamCommunity !== 'undefined') {
-    RotamCommunity.init();
   }
 
   // Initialize Real-time Rotam Cultural & Historic Audio Whisper Guide
@@ -1445,13 +1437,6 @@ function toggleMobileLayersPopover() {
   const popover = document.getElementById('mobile-layers-popover');
   if (popover) {
     popover.classList.toggle('hidden');
-    if (!popover.classList.contains('hidden')) {
-      const statusEl = document.getElementById('mobile-community-status');
-      if (statusEl && window.RotamCommunity) {
-        statusEl.textContent = RotamCommunity.layerVisible ? 'Aktif' : 'Kapalı';
-        statusEl.className = RotamCommunity.layerVisible ? 'text-[10px] text-emerald-400' : 'text-[10px] text-slate-500';
-      }
-    }
   }
 }
 
@@ -3854,16 +3839,6 @@ async function handleMapClick(lat, lon) {
       openAdminModal(true);
       switchAdminTab('places');
       showToast(`Mekan konumu seçildi: ${friendlyName} (${latFormatted}, ${lonFormatted}) 📍`, 'success');
-    } else if (target === 'hazard') {
-      const latEl = document.getElementById('admin-hazard-lat');
-      const lonEl = document.getElementById('admin-hazard-lon');
-      const formEl = document.getElementById('admin-hazard-form');
-      if (latEl) latEl.value = latFormatted;
-      if (lonEl) lonEl.value = lonFormatted;
-      if (formEl) formEl.classList.remove('hidden');
-      openAdminModal(true);
-      switchAdminTab('hazards');
-      showToast(`Tehlike konumu seçildi: (${latFormatted}, ${lonFormatted}) ⚠️`, 'success');
     }
     return;
   }
@@ -5613,11 +5588,6 @@ async function calculateRouteMain() {
       RotamTelemetry.recordRoute(validPoints, activeRoute);
     }
 
-    // Refresh community hazard markers for new route corridor
-    if (typeof RotamCommunity !== 'undefined') {
-      RotamCommunity.renderOnMap();
-    }
-
     // Clear initial highlight pins when active route takes over
     clearHighlightMarkers();
 
@@ -6162,9 +6132,6 @@ function selectAlternativeRoute(idx) {
   fetchAndDisplayElevation(activeRoute.geometry.coordinates);
   generateSmartStopRecommendations(activeRoute);
   renderJourneyTimeline();
-  if (typeof RotamCommunity !== 'undefined') {
-    RotamCommunity.renderOnMap();
-  }
 }
 
 // Clear On-Map Alternative Route Time Pills
@@ -7698,7 +7665,6 @@ document.addEventListener('keydown', (e) => {
     if (isVisible('modal-admin-change-pass') && typeof closeChangeAdminPasswordModal === 'function') return closeChangeAdminPasswordModal();
     if (isVisible('rotam-set-special-modal') && window.RotamFavorites?.closeSpecialModal) return window.RotamFavorites.closeSpecialModal();
     if (isVisible('rotam-manual-waypoint-modal') && typeof closeManualWaypointModal === 'function') return closeManualWaypointModal();
-    if (isVisible('modal-incident-report') && window.LiveNavigation?.closeIncidentReportModal) return window.LiveNavigation.closeIncidentReportModal();
     if (isVisible('modal-admin-auth') && typeof closeAdminAuthModal === 'function') return closeAdminAuthModal();
     if (isVisible('modal-admin') && typeof closeAdminModal === 'function') return closeAdminModal();
     if (isVisible('modal-user-auth') && typeof closeUserAuthModal === 'function') return closeUserAuthModal();
@@ -9078,7 +9044,7 @@ function deleteSavedRoute(index) {
 
 // MODAL: YÖNETİM & VERİ YÖNETİMİ PANELİ (ADMIN & JSON BACKUP)
 function switchAdminTab(tab) {
-  const tabs = ['places', 'presets', 'hazards', 'analytics', 'system', 'backup', 'firebase'];
+  const tabs = ['places', 'presets', 'analytics', 'system', 'backup', 'firebase'];
   tabs.forEach(tName => {
     const tabEl = document.getElementById(`admin-tab-${tName}`);
     const btnEl = document.getElementById(`admin-tab-btn-${tName}`);
@@ -9104,8 +9070,6 @@ function switchAdminTab(tab) {
     renderAdminPlacesList();
   } else if (tab === 'presets') {
     renderAdminPresetsList();
-  } else if (tab === 'hazards') {
-    renderAdminHazardsList();
   } else if (tab === 'analytics') {
     RotamTelemetry.renderAdminUI();
   } else if (tab === 'system') {
@@ -9197,9 +9161,6 @@ function handleAdminLogin(event) {
     } catch (e) {}
     closeAdminAuthModal();
     openAdminModal(true, 'analytics');
-    if (typeof RotamCommunity !== 'undefined') {
-      RotamCommunity.renderOnMap();
-    }
     showToast('Yetkili giriş başarılı! Günlük ziyaretçi ve analitik paneli açıldı.', 'success');
   } else {
     if (err) err.classList.remove('hidden');
@@ -9215,9 +9176,6 @@ function logoutAdmin() {
     sessionStorage.removeItem(ADMIN_CONFIG.SESSION_KEY);
   } catch (e) {}
   closeAdminModal();
-  if (typeof RotamCommunity !== 'undefined') {
-    RotamCommunity.renderOnMap();
-  }
   showToast('Yönetici oturumu kapatıldı. Harita standart sürücü moduna geçti.', 'info');
 }
 
@@ -10102,19 +10060,6 @@ function updateAdminStats() {
   if (custPresetsEl) custPresetsEl.textContent = customPresets.length;
   if (sysPresetsEl) sysPresetsEl.textContent = PRESET_ROUTES.length;
 
-  // Hazards count
-  if (typeof RotamCommunity !== 'undefined' && RotamCommunity.incidents) {
-    const incidents = RotamCommunity.incidents;
-    const totHazardsEl = document.getElementById('admin-stat-hazards-total');
-    const radEl = document.getElementById('admin-stat-hazards-radar');
-    const wrkEl = document.getElementById('admin-stat-hazards-work');
-    const crsEl = document.getElementById('admin-stat-hazards-crash');
-    if (totHazardsEl) totHazardsEl.textContent = incidents.length;
-    if (radEl) radEl.textContent = incidents.filter(i => i.type === 'radar').length;
-    if (wrkEl) wrkEl.textContent = incidents.filter(i => i.type === 'work').length;
-    if (crsEl) crsEl.textContent = incidents.filter(i => i.type === 'crash').length;
-  }
-
   // Render Real Telemetry Metrics
   RotamTelemetry.renderAdminUI();
 }
@@ -10557,379 +10502,6 @@ function deleteAdminPreset(id) {
     }
   } catch (e) {
     showToast('Silme işlemi başarısız.', 'error');
-  }
-}
-
-// ==========================================
-// YOL BİLDİRİMLERİ & MODERASYON (TAB 3)
-// ==========================================
-function renderAdminHazardsList() {
-  initFirebaseAdminUI();
-  const container = document.getElementById('admin-hazards-list');
-  if (!container) return;
-
-  const incidents = (typeof RotamCommunity !== 'undefined' && RotamCommunity.incidents) ? RotamCommunity.incidents : [];
-
-  // Update counts
-  const totEl = document.getElementById('admin-stat-hazards-total');
-  const radEl = document.getElementById('admin-stat-hazards-radar');
-  const wrkEl = document.getElementById('admin-stat-hazards-work');
-  const crsEl = document.getElementById('admin-stat-hazards-crash');
-
-  if (totEl) totEl.textContent = incidents.length;
-  if (radEl) radEl.textContent = incidents.filter(i => i.type === 'radar').length;
-  if (wrkEl) wrkEl.textContent = incidents.filter(i => i.type === 'work').length;
-  if (crsEl) crsEl.textContent = incidents.filter(i => i.type === 'crash').length;
-
-  if (incidents.length === 0) {
-    container.innerHTML = `
-      <div class="text-center py-8 text-slate-500 text-xs">
-        <i data-lucide="check-circle" class="w-8 h-8 text-emerald-500/50 mx-auto mb-1.5"></i>
-        <p>Şu anda aktif yol tehlikesi bildirimi bulunmuyor. Yollar temiz!</p>
-      </div>
-    `;
-    initIcons();
-    return;
-  }
-
-  const now = Date.now();
-  container.innerHTML = incidents.map(inc => {
-    const remainingMins = Math.max(0, Math.round((inc.expiresAt - now) / 60000));
-    const isOfficial = !!inc.isOfficial;
-    return `
-      <div class="glass-card p-3 rounded-xl border border-slate-800/80 hover:border-slate-700 bg-slate-900/80 flex items-center justify-between text-xs gap-2 transition-all">
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center space-x-1.5 flex-wrap">
-            <span class="text-sm">${inc.emoji || '⚠️'}</span>
-            <span class="font-bold text-white truncate max-w-[220px]">${escapeHtml(inc.title || 'Yol Bildirimi')}</span>
-            ${isOfficial ? '<span class="text-[9px] bg-rose-500/20 text-rose-300 border border-rose-500/30 px-1.5 py-0.2 rounded-full font-bold">Resmi Uyarı</span>' : '<span class="text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.2 rounded-full font-bold">Kullanıcı Bildirimi</span>'}
-            <span class="text-[10px] text-slate-400">👍 ${inc.upvotes || 0} onay</span>
-          </div>
-          <p class="text-[11px] text-slate-300 truncate mt-0.5 font-medium">${escapeHtml(inc.note || (inc.lat.toFixed(4) + ', ' + inc.lon.toFixed(4)))}</p>
-          <div class="flex items-center space-x-2 text-[10px] text-slate-500 mt-1">
-            <span>Kalan Süre: <strong class="text-slate-300 font-mono">${remainingMins} dk</strong></span>
-            <span>•</span>
-            <span class="font-mono">${Number(inc.lat).toFixed(4)}, ${Number(inc.lon).toFixed(4)}</span>
-          </div>
-        </div>
-        <div class="flex items-center space-x-1 shrink-0">
-          <button onclick="focusHazardOnMapFromAdmin(${inc.lat}, ${inc.lon})" class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800 transition-colors" title="Haritada Odaklan">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-          </button>
-          <button onclick="upvoteAdminHazard('${inc.id}')" class="px-2 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold flex items-center space-x-1 transition-all" title="Yönetici Olarak Onayla">
-            <i data-lucide="check" class="w-3 h-3"></i>
-            <span>Onayla</span>
-          </button>
-          <button onclick="deleteAdminHazard('${inc.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors" title="Sil">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  initIcons();
-}
-
-function toggleAdminHazardForm() {
-  document.getElementById('admin-hazard-form')?.classList.toggle('hidden');
-}
-
-function submitAdminHazard() {
-  const type = document.getElementById('admin-hazard-type')?.value || 'radar';
-  const durationHours = parseInt(document.getElementById('admin-hazard-duration')?.value, 10) || 3;
-  const lat = parseFloat(document.getElementById('admin-hazard-lat')?.value);
-  const lon = parseFloat(document.getElementById('admin-hazard-lon')?.value);
-  const note = document.getElementById('admin-hazard-note')?.value.trim();
-
-  if (isNaN(lat) || isNaN(lon)) {
-    showToast('Lütfen geçerli enlem ve boylam koordinatı girin.', 'warning');
-    return;
-  }
-
-  const typeConfig = {
-    radar: { title: 'Radar / Polis Kontrolü', emoji: '🚔' },
-    work: { title: 'Yol Çalışması & Asfalt', emoji: '🚧' },
-    crash: { title: 'Trafik Kazası', emoji: '💥' },
-    oil: { title: 'Kaygan Zemin / Yağ Sızıntısı', emoji: '⚠️' },
-    hazard: { title: 'Yol Kapalı / Engel', emoji: '🛑' }
-  };
-  const cfg = typeConfig[type] || typeConfig.radar;
-  const now = Date.now();
-
-  const officialIncident = {
-    id: 'official_' + now + '_' + Math.random().toString(36).substr(2, 6),
-    type,
-    title: cfg.title,
-    emoji: cfg.emoji,
-    lat,
-    lon,
-    reportedAt: now,
-    expiresAt: now + (durationHours * 60 * 60 * 1000),
-    upvotes: 20,
-    downvotes: 0,
-    isOfficial: true,
-    note: note || 'Resmi Yönetici Uyarısı'
-  };
-
-  if (typeof RotamCommunity !== 'undefined') {
-    RotamCommunity.incidents.unshift(officialIncident);
-    RotamCommunity.saveLocal();
-    RotamCommunity.renderOnMap();
-  }
-
-  toggleAdminHazardForm();
-  renderAdminHazardsList();
-  showToast('Resmi yol uyarısı haritada yayınlandı! 🚨', 'success');
-}
-
-function upvoteAdminHazard(id) {
-  if (typeof RotamCommunity !== 'undefined') {
-    const inc = RotamCommunity.incidents.find(i => i.id === id);
-    if (inc) {
-      inc.upvotes = (inc.upvotes || 0) + 10;
-      inc.downvotes = 0;
-      inc.isOfficial = true;
-      RotamCommunity.saveLocal();
-      RotamCommunity.renderOnMap();
-      renderAdminHazardsList();
-      showToast('Bildirim onaylandı ve güvenilirliği yükseltildi! 👍', 'success');
-    }
-  }
-}
-
-function deleteAdminHazard(id) {
-  if (typeof RotamCommunity !== 'undefined') {
-    RotamCommunity.incidents = RotamCommunity.incidents.filter(i => i.id !== id);
-    RotamCommunity.saveLocal();
-    RotamCommunity.renderOnMap();
-    if (typeof RotamCommunity.deleteRemoteIncident === 'function') {
-      RotamCommunity.deleteRemoteIncident(id);
-    }
-    renderAdminHazardsList();
-    showToast('Yol bildirimi kaldırıldı.', 'info');
-  }
-}
-
-function focusHazardOnMapFromAdmin(lat, lon) {
-  if (!map) return;
-  closeAdminModal();
-  map.setView([lat, lon], 15, { animate: true });
-  showToast('Tehlike konumu haritada gösteriliyor 📍', 'info');
-}
-
-function pickHazardCoordOnMap() {
-  state.adminCoordPickTarget = 'hazard';
-  closeAdminModal();
-  showToast('Haritada tehlike konumuna tıklayın ⚠️', 'info');
-}
-
-// Firebase Canlı Senkronizasyon Yapılandırması (Admin)
-function toggleFirebaseHelpGuide() {
-  document.getElementById('firebase-help-guide')?.classList.toggle('hidden');
-}
-
-// Firebase URL Temizleme & Akıllı Çözümleme Yardımcısı
-function sanitizeFirebaseDbUrl(raw) {
-  if (!raw || typeof raw !== 'string') return '';
-  let url = raw.trim().replace(/^["']|["']$/g, '');
-  if (!url) return '';
-
-  // 1. Firebase Console URL tespiti (Örn: console.firebase.google.com/project/rotam-live/database/rotam-live-default-rtdb/rules)
-  const dbMatch = url.match(/database\/([a-zA-Z0-9_\-]+)/i);
-  if (dbMatch && dbMatch[1]) {
-    return `https://${dbMatch[1]}.firebaseio.com`;
-  }
-  const projMatch = url.match(/console\.firebase\.google\.com\/(?:u\/\d+\/)?project\/([a-zA-Z0-9_\-]+)/i);
-  if (projMatch && projMatch[1]) {
-    return `https://${projMatch[1]}-default-rtdb.firebaseio.com`;
-  }
-
-  // 2. Eksik protokol tamamlama (https://)
-  if (!/^https?:\/\//i.test(url)) {
-    if (url.includes('.')) {
-      url = 'https://' + url;
-    } else {
-      url = `https://${url}.firebaseio.com`;
-    }
-  } else if (url.startsWith('http://')) {
-    url = 'https://' + url.slice(7);
-  }
-
-  // 3. Alt yolları temizleme (/rules, /data, /incidents, /incidents.json vb.)
-  url = url.replace(/\/+$/, '');
-  const subpaths = ['/rules.json', '/rules', '/data.json', '/data', '/incidents.json', '/incidents'];
-  for (const sp of subpaths) {
-    if (url.toLowerCase().endsWith(sp)) {
-      url = url.slice(0, -sp.length);
-    }
-  }
-  url = url.replace(/\/+$/, '');
-
-  // 4. Bölgesel yanlış yönlendirme düzeltme (rotam-live europe-west1 -> firebaseio.com)
-  if (url.includes('rotam-live-default-rtdb.europe-west1.firebasedatabase.app')) {
-    url = 'https://rotam-live-default-rtdb.firebaseio.com';
-  }
-
-  return url;
-}
-
-function copyFirebaseRulesToClipboard() {
-  const rules = '{\n  "rules": {\n    "incidents": {\n      ".read": true,\n      ".write": true\n    }\n  }\n}';
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(rules).then(() => {
-      showToast('Firebase kuralları panoya kopyalandı! 📋', 'success');
-    }).catch(() => {
-      prompt('Lütfen aşağıdaki kuralları kopyalayın:', rules);
-    });
-  } else {
-    prompt('Lütfen aşağıdaki kuralları kopyalayın:', rules);
-  }
-}
-
-function fillDefaultFirebaseUrl() {
-  const urlInp = document.getElementById('admin-firebase-url');
-  if (urlInp) {
-    urlInp.value = 'https://rotam-live-default-rtdb.firebaseio.com';
-    testAndSaveFirebaseEndpoint();
-  }
-}
-
-function initFirebaseAdminUI() {
-  const urlInp = document.getElementById('admin-firebase-url');
-  const badge = document.getElementById('firebase-sync-badge');
-  const msg = document.getElementById('firebase-sync-status-msg');
-  if (!urlInp || !badge) return;
-
-  let currentEp = '';
-  try {
-    currentEp = localStorage.getItem('rotam_firebase_endpoint') || '';
-  } catch (e) {}
-
-  if (!currentEp && typeof RotamCommunity !== 'undefined' && RotamCommunity.getRawEndpoint) {
-    currentEp = RotamCommunity.getRawEndpoint();
-  }
-  if (!currentEp) {
-    currentEp = 'https://rotam-live-default-rtdb.firebaseio.com';
-  }
-
-  currentEp = sanitizeFirebaseDbUrl(currentEp);
-  urlInp.value = currentEp;
-
-  if (currentEp && !currentEp.includes('rotam-community-live-default-rtdb')) {
-    badge.textContent = '🟢 Aktif / Bağlı';
-    badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono';
-    if (msg) msg.textContent = 'Canlı bulut akışı aktif! Yeni yol uyarıları tüm sürücülerin ekranına SSE ile anında yansır.';
-  } else {
-    badge.textContent = '🟡 Yapılandırma Bekleniyor';
-    badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono';
-    if (msg) msg.textContent = 'Tüm sürücülerin birbirini anında (1 saniyede) görmesi için Firebase Realtime Database URL\'nizi bağlayın.';
-  }
-}
-
-async function testAndSaveFirebaseEndpoint() {
-  const urlInp = document.getElementById('admin-firebase-url');
-  const badge = document.getElementById('firebase-sync-badge');
-  const msg = document.getElementById('firebase-sync-status-msg');
-  if (!urlInp) return;
-
-  let rawUrl = (urlInp.value || '').trim();
-  if (!rawUrl) {
-    localStorage.removeItem('rotam_firebase_endpoint');
-    showToast('Firebase adresi kaldırıldı. Yalnızca yerel mod aktif.', 'info');
-    initFirebaseAdminUI();
-    return;
-  }
-
-  // Akıllı URL çözümleme ve otomatik formatlama
-  let cleanUrl = sanitizeFirebaseDbUrl(rawUrl);
-  urlInp.value = cleanUrl;
-
-  if (badge) {
-    badge.textContent = 'Test ediliyor...';
-    badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 font-mono';
-  }
-  if (msg) {
-    msg.textContent = 'Firebase veritabanına bağlanılıyor ve izinler test ediliyor...';
-  }
-
-  try {
-    let testUrl = `${cleanUrl}/incidents.json`;
-    let res = await fetch(testUrl, { method: 'GET', mode: 'cors' });
-
-    // Firebase bölgesel yönlendirme ipucu (Örn: europe-west1 404 dönüp correctUrl veriyorsa)
-    if (res.status === 404) {
-      try {
-        const errBody = await res.json();
-        if (errBody && errBody.correctUrl) {
-          cleanUrl = sanitizeFirebaseDbUrl(errBody.correctUrl);
-          urlInp.value = cleanUrl;
-          testUrl = `${cleanUrl}/incidents.json`;
-          res = await fetch(testUrl, { method: 'GET', mode: 'cors' });
-        }
-      } catch (e) {}
-    }
-
-    if (res.ok) {
-      // Okuma testi başarılı! Şimdi yazma (write) yetkisini doğrula
-      let writeOk = false;
-      try {
-        const pingUrl = `${cleanUrl}/incidents/_ping_check.json`;
-        const pingRes = await fetch(pingUrl, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ping: true, t: Date.now() })
-        });
-        if (pingRes.ok) {
-          writeOk = true;
-          fetch(pingUrl, { method: 'DELETE' }).catch(() => {});
-        }
-      } catch (e) {
-        writeOk = false;
-      }
-
-      localStorage.setItem('rotam_firebase_endpoint', cleanUrl);
-      if (typeof RotamCommunity !== 'undefined') {
-        RotamCommunity.syncCloud();
-        RotamCommunity.startLiveStream();
-      }
-
-      if (writeOk) {
-        if (badge) {
-          badge.textContent = '🟢 Aktif (Okuma & Yazma & SSE)';
-          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono';
-        }
-        if (msg) msg.textContent = 'Harika! Firebase Realtime Database tam yetkiyle bağlandı. Yol uyarıları anında tüm sürücülere yansır.';
-        showToast('Firebase canlı bulut bağlantısı başarılı! 🔥', 'success');
-      } else {
-        if (badge) {
-          badge.textContent = '🟡 Kısmi Bağlantı (Yalnızca Okuma)';
-          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono';
-        }
-        if (msg) {
-          msg.innerHTML = '<span class="text-amber-300 font-semibold">Okuma aktif, ancak yazma izni kilitli (.write: false).</span> Sürücülerin uyarı ekleyebilmesi için Firebase Rules sekmesinde <code>{ "rules": { "incidents": { ".read": true, ".write": true } } }</code> kuralını ekleyip Publish edin.';
-        }
-        showToast('Firebase okundu ancak yazma izni kilitli! Rules ayarını güncelleyin.', 'warning');
-      }
-    } else if (res.status === 401 || res.status === 403) {
-      if (badge) {
-        badge.textContent = '🔴 Yetki Hatası (Okuma Kilitli)';
-        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 font-mono';
-      }
-      if (msg) msg.textContent = 'Firebase Rules hatası! Lütfen Firebase konsolunda Realtime Database > Rules bölümünden { "rules": { "incidents": { ".read": true, ".write": true } } } kuralını ekleyip Publish edin.';
-      showToast('Firebase erişim izni hatası (Rules kapalı)!', 'error');
-    } else {
-      throw new Error(`HTTP ${res.status}`);
-    }
-  } catch (err) {
-    if (badge) {
-      badge.textContent = '🔴 Bağlantı Hatası';
-      badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 font-mono';
-    }
-    if (msg) {
-      msg.innerHTML = `Hata: ${err.message}. Lütfen doğru adresin <code>https://rotam-live-default-rtdb.firebaseio.com</code> olduğunu kontrol edin.`;
-    }
-    showToast('Firebase bağlantısı kurulamadı: ' + err.message, 'error');
   }
 }
 
@@ -12086,38 +11658,6 @@ const RotamIntercom = {
     if (typeof RotamSpeech !== 'undefined') {
       RotamSpeech.speak(text, options);
     }
-  },
-
-  // Yol üzerindeki radar, polis, yağ döküntüsü ve tehlike yaklaşma kontrolü (500 metre)
-  checkHazardProximity(lat, lon) {
-    if (!lat || !lon || (typeof RotamCommunity === 'undefined')) return;
-    const hazards = RotamCommunity.hazards || [];
-    if (hazards.length === 0) return;
-
-    const now = Date.now();
-    if (now - this.lastHazardAlertTime < 15000) return; // 15 sn throttle
-
-    for (const h of hazards) {
-      if (this.notifiedHazards.has(h.id)) continue;
-
-      const distM = haversineMeters(lat, lon, h.lat, h.lon);
-      if (distM <= 500 && distM >= 60) {
-        this.notifiedHazards.add(h.id);
-        this.lastHazardAlertTime = now;
-
-        let title = 'yol tehlikesi';
-        if (h.type === 'radar') title = 'radar ve polis kontrolü';
-        else if (h.type === 'oil') title = 'kaygan zemin ve yağ döküntüsü';
-        else if (h.type === 'work') title = 'yol çalışması ve asfalt bozukluğu';
-        else if (h.type === 'crash') title = 'trafik kazası';
-        else if (h.type === 'hazard') title = 'yol engeli';
-
-        const distRound = Math.round(distM / 50) * 50;
-        const msg = `Dikkat: ${distRound} metre ileride ${title} bildirildi!`;
-        this.speak(msg, { urgent: true });
-        break;
-      }
-    }
   }
 };
 
@@ -13187,7 +12727,6 @@ const LiveNavigation = {
   compassMode: 'heading',
   currentMapRotation: 0,
   isOverviewMode: false,
-  incidentMarkers: [],
   currentSpeedLimit: 90,
   manualSpeedLimit: null,
   lastOverspeedWarningTime: 0,
@@ -14202,15 +13741,6 @@ const LiveNavigation = {
     this.dismissAlertBanner();
     this.dismissFuelBanner();
     this.toggleToolsPopover(false);
-    document.getElementById('live-nav-hazard-banner')?.classList.add('hidden');
-
-    // Remove incident markers
-    if (this.incidentMarkers && this.incidentMarkers.length > 0) {
-      this.incidentMarkers.forEach(m => {
-        if (map && map.hasLayer(m)) map.removeLayer(m);
-      });
-      this.incidentMarkers = [];
-    }
     this.isOverviewMode = false;
     this.isManualZoom = false;
     this.manualZoomLevel = null;
@@ -14683,12 +14213,6 @@ const LiveNavigation = {
     // Route Progress & Turn-by-turn guidance (runs in foreground & background)
     this.updateRouteProgress(lat, lon);
     this.checkProximityAlerts(lat, lon);
-    if (typeof RotamCommunity !== 'undefined') {
-      RotamCommunity.checkProximity(lat, lon);
-    }
-    if (typeof RotamIntercom !== 'undefined') {
-      RotamIntercom.checkHazardProximity(lat, lon);
-    }
     if (typeof RotamWeather !== 'undefined') {
       RotamWeather.checkApproachingWindRisk(lat, lon);
     }
@@ -15499,28 +15023,6 @@ const LiveNavigation = {
       this.updateMapHeading(this.lastHeading || 0);
     }
     if (typeof initIcons === 'function') initIcons();
-  },
-
-  openIncidentReportModal() {
-    const modal = document.getElementById('modal-incident-report');
-    if (modal) modal.classList.remove('hidden');
-    if (typeof initIcons === 'function') initIcons();
-  },
-
-  closeIncidentReportModal() {
-    const modal = document.getElementById('modal-incident-report');
-    if (modal) modal.classList.add('hidden');
-  },
-
-  submitIncidentReport(type) {
-    this.closeIncidentReportModal();
-    const coord = (this.lastCoord && this.lastCoord.length >= 2)
-      ? { lat: this.lastCoord[0], lon: this.lastCoord[1] }
-      : (state.userLocation || (state.waypoints[0]?.lat ? { lat: state.waypoints[0].lat, lon: state.waypoints[0].lon } : { lat: 41.0082, lon: 28.9784 }));
-
-    if (typeof RotamCommunity !== 'undefined') {
-      RotamCommunity.reportIncident(type, coord);
-    }
   }
 };
 
@@ -15549,592 +15051,6 @@ window.addEventListener('offline', () => {
   const isEn = (window.state && window.state.lang === 'en');
   showToast(isEn ? '📡 You are offline' : '📡 Çevrimdışı moddasınız', 'info');
 });
-
-// ==========================================
-// ROTAM COMMUNITY LIVE HAZARD & INCIDENT NETWORK (WAZE STYLE REALTIME SYNC)
-// ==========================================
-const RotamCommunity = {
-  incidents: [],
-  markers: {},
-  activeHazardAlert: null,
-  dismissedHazardIds: new Set(),
-  layerVisible: true,
-  eventSource: null,
-  cloudEndpoint: '',
-
-  // Pre-seeded realistic community hazards across Turkey routes
-  seedDefaults: [
-    {
-      id: 'seed-1',
-      type: 'radar',
-      title: 'Radar / Polis Denetimi',
-      emoji: '🚔',
-      lat: 41.0560,
-      lon: 29.0200,
-      reportedAt: Date.now() - 14 * 60 * 1000,
-      expiresAt: Date.now() + 60 * 60 * 1000,
-      upvotes: 4,
-      downvotes: 0,
-      note: 'Boğaziçi Köprüsü çıkışı mobil radar aracı'
-    },
-    {
-      id: 'seed-2',
-      type: 'oil',
-      title: 'Kaygan Zemin / Yağ Sızıntısı',
-      emoji: '⚠️',
-      lat: 41.1350,
-      lon: 29.4120,
-      reportedAt: Date.now() - 22 * 60 * 1000,
-      expiresAt: Date.now() + 75 * 60 * 1000,
-      upvotes: 6,
-      downvotes: 0,
-      note: 'Şile yolu virajında mazot birikintisi, dikkat!'
-    },
-    {
-      id: 'seed-3',
-      type: 'crash',
-      title: 'Trafik Kazası',
-      emoji: '💥',
-      lat: 40.9850,
-      lon: 28.8720,
-      reportedAt: Date.now() - 10 * 60 * 1000,
-      expiresAt: Date.now() + 50 * 60 * 1000,
-      upvotes: 3,
-      downvotes: 0,
-      note: 'D100 Avcılar yönü sol şerit kapalı'
-    },
-    {
-      id: 'seed-4',
-      type: 'work',
-      title: 'Yol Çalışması / Asfalt',
-      emoji: '🚧',
-      lat: 40.8520,
-      lon: 29.3520,
-      reportedAt: Date.now() - 35 * 60 * 1000,
-      expiresAt: Date.now() + 180 * 60 * 1000,
-      upvotes: 5,
-      downvotes: 0,
-      note: 'Kuzey Marmara Otoyolu gişeler öncesi şerit daralması'
-    },
-    {
-      id: 'seed-5',
-      type: 'radar',
-      title: 'Polis Kontrol Noktası',
-      emoji: '🚔',
-      lat: 36.9850,
-      lon: 28.3240,
-      reportedAt: Date.now() - 18 * 60 * 1000,
-      expiresAt: Date.now() + 80 * 60 * 1000,
-      upvotes: 5,
-      downvotes: 0,
-      note: 'Marmaris - Sakar Geçidi inişi radar kontrolü'
-    }
-  ],
-
-  getRawEndpoint() {
-    try {
-      return localStorage.getItem('rotam_firebase_endpoint') || '';
-    } catch (e) {
-      return '';
-    }
-  },
-
-  getEndpoint() {
-    const raw = this.getRawEndpoint();
-    if (!raw) return '';
-    const ep = sanitizeFirebaseDbUrl(raw);
-    return ep ? ep + '/incidents' : '';
-  },
-
-  init() {
-    this.loadLocalIncidents();
-    const ep = this.getEndpoint();
-    if (ep) {
-      this.syncCloud();
-      this.startLiveStream();
-      // Background polling fallback every 60 seconds only when configured
-      setInterval(() => this.syncCloud(), 60000);
-    }
-  },
-
-  startLiveStream() {
-    if (typeof EventSource === 'undefined') return;
-    if (this.eventSource) {
-      try { this.eventSource.close(); } catch(e){}
-      this.eventSource = null;
-    }
-
-    const ep = this.getEndpoint();
-    if (!ep || ep.includes('rotam-community-live-default-rtdb')) return;
-
-    try {
-      this.eventSource = new EventSource(`${ep}.json`);
-
-      this.eventSource.addEventListener('put', (e) => {
-        try {
-          const parsed = JSON.parse(e.data);
-          if (parsed) {
-            if (parsed.path === '/' && parsed.data && typeof parsed.data === 'object') {
-              Object.values(parsed.data).forEach(r => {
-                if (!r || !r.id) return;
-                const idx = this.incidents.findIndex(i => i.id === r.id);
-                if (idx >= 0) this.incidents[idx] = { ...this.incidents[idx], ...r };
-                else this.incidents.push(r);
-              });
-              this.cleanExpired();
-              this.renderOnMap();
-            } else if (parsed.data && parsed.data.id) {
-              const r = parsed.data;
-              const idx = this.incidents.findIndex(i => i.id === r.id);
-              if (idx >= 0) this.incidents[idx] = { ...this.incidents[idx], ...r };
-              else this.incidents.unshift(r);
-              this.cleanExpired();
-              this.renderOnMap();
-            }
-          }
-        } catch (err) {}
-      });
-
-      this.eventSource.addEventListener('patch', (e) => {
-        try {
-          const parsed = JSON.parse(e.data);
-          if (parsed && parsed.data && parsed.path) {
-            const key = parsed.path.replace(/^\//, '');
-            const idx = this.incidents.findIndex(i => i.id === key);
-            if (idx >= 0) {
-              this.incidents[idx] = { ...this.incidents[idx], ...parsed.data };
-              this.cleanExpired();
-              this.renderOnMap();
-            }
-          }
-        } catch (err) {}
-      });
-    } catch (err) {
-      console.warn('Firebase EventSource stream connection error:', err);
-    }
-  },
-
-  loadLocalIncidents() {
-    try {
-      const stored = localStorage.getItem('rotam_community_incidents');
-      if (stored) {
-        this.incidents = JSON.parse(stored);
-      }
-    } catch (e) {}
-
-    if (!this.incidents || this.incidents.length === 0) {
-      this.incidents = [...this.seedDefaults];
-      this.saveLocal();
-    }
-    this.cleanExpired();
-  },
-
-  saveLocal() {
-    try {
-      localStorage.setItem('rotam_community_incidents', JSON.stringify(this.incidents));
-    } catch (e) {}
-  },
-
-  cleanExpired() {
-    const now = Date.now();
-    this.incidents = this.incidents.filter(inc => {
-      return (inc.expiresAt > now) && (inc.downvotes < 3);
-    });
-    this.saveLocal();
-  },
-
-  async syncCloud() {
-    this.cleanExpired();
-    const ep = this.getEndpoint();
-    try {
-      const res = await fetch(`${ep}.json`, { method: 'GET' });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && typeof data === 'object') {
-          const remoteList = Object.keys(data).map(k => ({ ...data[k], cloudKey: k }));
-          remoteList.forEach(r => {
-            const idx = this.incidents.findIndex(i => i.id === r.id);
-            if (idx >= 0) {
-              this.incidents[idx] = { ...this.incidents[idx], ...r };
-            } else {
-              this.incidents.push(r);
-            }
-          });
-          this.cleanExpired();
-        }
-      }
-    } catch (e) {
-      // Offline fallback: keep running smoothly with local storage
-    }
-    this.renderOnMap();
-  },
-
-  async reportIncident(type, coord, note = '') {
-    if (!coord || !coord.lat || !coord.lon) {
-      coord = state.userLocation || { lat: 41.0082, lon: 28.9784 };
-    }
-
-    const typeConfig = {
-      radar: { title: 'Radar / Polis Denetimi', emoji: '🚔', ttlMs: 90 * 60 * 1000 },
-      crash: { title: 'Trafik Kazası', emoji: '💥', ttlMs: 60 * 60 * 1000 },
-      oil: { title: 'Kaygan Zemin / Yağ Sızıntısı', emoji: '⚠️', ttlMs: 120 * 60 * 1000 },
-      work: { title: 'Yol Çalışması / Asfalt', emoji: '🚧', ttlMs: 240 * 60 * 1000 },
-      blocked: { title: 'Yol Kapalı / Heyelan', emoji: '⛔', ttlMs: 90 * 60 * 1000 },
-      fuel: { title: 'Yakıt / Dinlenme İstasyonu', emoji: '⛽', ttlMs: 360 * 60 * 1000 },
-      camper: { title: 'Karavan Su / Kamp Alanı', emoji: '🚐', ttlMs: 720 * 60 * 1000 }
-    };
-
-    const cfg = typeConfig[type] || typeConfig.radar;
-    const now = Date.now();
-    const newInc = {
-      id: 'inc_' + now + '_' + Math.random().toString(36).substr(2, 6),
-      type: type,
-      title: cfg.title,
-      emoji: cfg.emoji,
-      lat: coord.lat,
-      lon: coord.lon,
-      reportedAt: now,
-      expiresAt: now + cfg.ttlMs,
-      upvotes: 1,
-      downvotes: 0,
-      note: note || ''
-    };
-
-    this.incidents.unshift(newInc);
-    this.saveLocal();
-    this.renderOnMap();
-
-    // Broadcast async to cloud (Firebase RTDB)
-    const ep = this.getEndpoint();
-    try {
-      fetch(`${ep}/${newInc.id}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newInc)
-      }).catch(() => {});
-    } catch (e) {}
-
-    const isEn = (window.state && window.state.lang === 'en');
-    showToast(isEn ? `Reported: ${cfg.title} (Live to all riders)` : `Tüm sürücülerle paylaşıldı: ${cfg.title} 📢`, 'success');
-    return newInc;
-  },
-
-  async voteIncident(id, isUpvote) {
-    const inc = this.incidents.find(i => i.id === id);
-    if (!inc) return;
-
-    const isAdm = typeof isAdminAuthenticated === 'function' && isAdminAuthenticated();
-    let userDistM = Infinity;
-    if (state.userLocation && state.userLocation.lat && state.userLocation.lon) {
-      userDistM = haversineMeters(state.userLocation.lat, state.userLocation.lon, inc.lat, inc.lon);
-    }
-
-    // Harita üzerinden sadece admin tüm noktalara oylama verebilir; normal kullanıcılar sadece yakınsa (<= 1.5 km) oy verebilir
-    if (!isAdm && userDistM > 1500) {
-      showToast('Harita üzerinden yalnızca Yönetici tüm noktalara oy verebilir. Oylamak için noktaya 1.5 km yakın olmalısınız.', 'warning');
-      return;
-    }
-
-    if (isAdm) {
-      if (isUpvote) {
-        inc.upvotes = (inc.upvotes || 0) + 3;
-        inc.expiresAt += 30 * 60 * 1000; // Extend by 30 mins
-        showToast('👑 Yönetici onayı kaydedildi (+30 dk)! 👍', 'success');
-      } else {
-        inc.downvotes = (inc.downvotes || 0) + 3;
-        showToast('👑 Yönetici bildirimi temizledi ❌', 'info');
-      }
-    } else {
-      if (isUpvote) {
-        inc.upvotes = (inc.upvotes || 0) + 1;
-        inc.expiresAt += 30 * 60 * 1000;
-        showToast('Bildirim doğrulandı! Teşekkürler 👍', 'success');
-      } else {
-        inc.downvotes = (inc.downvotes || 0) + 1;
-        showToast('Yolun temizlendiği bildirildi ❌', 'info');
-      }
-    }
-
-    this.cleanExpired();
-    this.renderOnMap();
-
-    // Sync vote to cloud (Firebase RTDB)
-    const ep = this.getEndpoint();
-    try {
-      fetch(`${ep}/${id}.json`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ upvotes: inc.upvotes, downvotes: inc.downvotes, expiresAt: inc.expiresAt })
-      }).catch(() => {});
-    } catch (e) {}
-  },
-
-  async deleteRemoteIncident(id) {
-    const ep = this.getEndpoint();
-    try {
-      fetch(`${ep}/${id}.json`, {
-        method: 'DELETE'
-      }).catch(() => {});
-    } catch (e) {}
-  },
-
-  // Kullanıcılar sadece yakın olan noktalardaki uyarıları görebilsin; Admin tüm noktaları görsün
-  isHazardVisibleToCurrentViewer(inc) {
-    // 1. Yönetici ise haritadaki TÜM noktalar eksiksiz gösterilir
-    if (typeof isAdminAuthenticated === 'function' && isAdminAuthenticated()) {
-      return true;
-    }
-
-    // 2. Kullanıcının aktif GPS konumu varsa (40 km mesafe)
-    if (state.userLocation && state.userLocation.lat && state.userLocation.lon) {
-      const dUser = haversineMeters(state.userLocation.lat, state.userLocation.lon, inc.lat, inc.lon);
-      if (dUser <= 40000) return true;
-    }
-
-    // 3. Kullanıcının aktif çizilmiş bir rotası varsa (koridor boyunca 15 km)
-    if (state.routeData?.geometry?.coordinates && typeof minDistanceToRoute === 'function') {
-      const dRoute = minDistanceToRoute(inc.lat, inc.lon, state.routeData.geometry.coordinates);
-      if (dRoute <= 15000) return true;
-    }
-
-    // 4. Rota durakları varsa (GPS açılmamış olsa bile başlangıç/varış çevresi 30 km)
-    if (state.waypoints && state.waypoints.length > 0) {
-      for (const wp of state.waypoints) {
-        if (wp.lat !== null && wp.lon !== null) {
-          const dWp = haversineMeters(wp.lat, wp.lon, inc.lat, inc.lon);
-          if (dWp <= 30000) return true;
-        }
-      }
-    }
-
-    // 5. Harita odağı: Kullanıcı belirli bir bölgeye odaklandıysa (Zoom >= 11, merkezden 25 km)
-    if (typeof map !== 'undefined' && map && map.getZoom && map.getZoom() >= 11) {
-      const center = map.getCenter();
-      const dCenter = haversineMeters(center.lat, center.lng, inc.lat, inc.lon);
-      if (dCenter <= 25000) return true;
-    }
-
-    // Diğer uzak şehirlerdeki noktalar normal sürücü haritasında gizlenir
-    return false;
-  },
-
-  renderOnMap() {
-    if (!map) return;
-
-    // Remove old markers
-    Object.values(this.markers).forEach(m => {
-      if (map.hasLayer(m)) map.removeLayer(m);
-    });
-    this.markers = {};
-
-    if (!this.layerVisible) return;
-
-    const isAdm = typeof isAdminAuthenticated === 'function' && isAdminAuthenticated();
-
-    this.incidents.forEach(inc => {
-      // Sadece yakın olanlar (Admin için tümü)
-      if (!this.isHazardVisibleToCurrentViewer(inc)) return;
-
-      const minAgo = Math.max(1, Math.round((Date.now() - inc.reportedAt) / 60000));
-
-      let userDistM = Infinity;
-      if (state.userLocation && state.userLocation.lat && state.userLocation.lon) {
-        userDistM = haversineMeters(state.userLocation.lat, state.userLocation.lon, inc.lat, inc.lon);
-      }
-      const isCloseEnough = userDistM <= 1500; // 1.5 km içinde mi?
-
-      const iconHtml = `
-        <div class="community-hazard-pin hazard-${inc.type} ${isAdm ? 'ring-2 ring-cyan-400' : ''}">
-          <span class="hazard-emoji">${inc.emoji || '⚠️'}</span>
-          <span class="hazard-pulse"></span>
-        </div>
-      `;
-
-      const customIcon = L.divIcon({
-        className: 'community-hazard-divicon',
-        html: iconHtml,
-        iconSize: [36, 36],
-        iconAnchor: [18, 18],
-        popupAnchor: [0, -20]
-      });
-
-      let voteSectionHtml = '';
-      if (isAdm) {
-        const distStr = userDistM < Infinity ? (userDistM > 1000 ? (userDistM / 1000).toFixed(1) + ' km' : Math.round(userDistM) + 'm') : 'Uzak nokta';
-        voteSectionHtml = `
-          <div class="mt-2 pt-2 border-t border-slate-700/80">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[9px] font-bold text-cyan-400 font-mono flex items-center space-x-1">
-                <span>👑</span>
-                <span>YÖNETİCİ OYLAMASI</span>
-              </span>
-              <span class="text-[9px] text-slate-400 font-mono">${distStr}</span>
-            </div>
-            <div class="flex items-center space-x-1.5 mb-1.5">
-              <button onclick="RotamCommunity.voteIncident('${inc.id}', true)" class="flex-1 py-1 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 font-bold text-[10px] border border-emerald-500/30 flex items-center justify-center space-x-1 active:scale-95 transition-all">
-                <span>👍 Onayla (+30dk)</span>
-              </button>
-              <button onclick="RotamCommunity.voteIncident('${inc.id}', false)" class="flex-1 py-1 px-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 font-bold text-[10px] border border-amber-500/30 flex items-center justify-center space-x-1 active:scale-95 transition-all">
-                <span>❌ Temizle</span>
-              </button>
-            </div>
-            <button onclick="deleteAdminHazard('${inc.id}')" class="w-full py-1 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 text-[9px] font-semibold border border-rose-800/40 flex items-center justify-center space-x-1 transition-all">
-              <span>🗑️ Bildirimi Doğrudan Kaldır</span>
-            </button>
-          </div>
-        `;
-      } else if (isCloseEnough) {
-        voteSectionHtml = `
-          <div class="mt-2 pt-2 border-t border-slate-700/80">
-            <div class="flex items-center justify-between mb-1 text-[9px] text-emerald-400 font-semibold font-mono">
-              <span>📍 Yakındasınız (~${Math.round(userDistM)}m)</span>
-              <span>Oylayabilirsiniz</span>
-            </div>
-            <div class="flex items-center space-x-1.5">
-              <button onclick="RotamCommunity.voteIncident('${inc.id}', true)" class="flex-1 py-1 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 font-bold text-[10px] border border-emerald-500/30 flex items-center justify-center space-x-1 active:scale-95 transition-all">
-                <span>👍 Hala Var</span>
-              </button>
-              <button onclick="RotamCommunity.voteIncident('${inc.id}', false)" class="flex-1 py-1 px-2 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-300 font-bold text-[10px] border border-red-500/30 flex items-center justify-center space-x-1 active:scale-95 transition-all">
-                <span>❌ Yol Temiz</span>
-              </button>
-            </div>
-          </div>
-        `;
-      } else {
-        const distStr = userDistM < Infinity ? `${(userDistM / 1000).toFixed(1)} km uzaktasınız` : 'Konumunuz uzak';
-        voteSectionHtml = `
-          <div class="mt-2 pt-2 border-t border-slate-700/80">
-            <div class="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800 text-[10px] text-slate-400 text-center space-y-0.5">
-              <div class="flex items-center justify-center space-x-1 text-slate-300 font-semibold">
-                <span>🔒 Harita Oylaması Kilitli</span>
-              </div>
-              <p class="text-[9px] text-slate-500 leading-tight">Harita üzerinden sadece Yönetici tüm noktalara oy verebilir. Oylama için tehlikeye 1.5 km yakın olmalısınız (${distStr}).</p>
-            </div>
-          </div>
-        `;
-      }
-
-      const popupHtml = `
-        <div class="p-2 text-slate-100 max-w-[220px]">
-          <div class="flex items-center space-x-2 mb-1.5">
-            <span class="text-xl">${inc.emoji || '⚠️'}</span>
-            <div class="min-w-0 flex-1">
-              <span class="font-bold text-xs text-white block truncate">${inc.title}</span>
-              ${inc.isOfficial ? '<span class="inline-block px-1.5 py-0.2 rounded text-[8px] bg-red-500/20 text-red-300 border border-red-500/30 font-bold">Resmi Bildirim</span>' : ''}
-            </div>
-          </div>
-          <p class="text-[10px] text-slate-400 mb-1 font-mono">${minAgo} dakika önce bildirildi</p>
-          ${inc.note ? `<p class="text-[11px] text-amber-200 mb-2 italic bg-amber-500/10 p-1.5 rounded-lg border border-amber-500/20">${inc.note}</p>` : ''}
-          <div class="flex items-center justify-between text-[10px] text-slate-300 pt-1 border-t border-slate-700/60 mb-1">
-            <span>👍 ${inc.upvotes || 1} onay</span>
-            <span>👎 ${inc.downvotes || 0}</span>
-          </div>
-          ${voteSectionHtml}
-        </div>
-      `;
-
-      const m = L.marker([inc.lat, inc.lon], { icon: customIcon, zIndexOffset: 800 })
-        .bindPopup(popupHtml, { className: 'rotam-popup', maxWidth: 240 })
-        .addTo(map);
-
-      this.markers[inc.id] = m;
-    });
-  },
-
-  checkProximity(userLat, userLon) {
-    if (!userLat || !userLon) return;
-    const banner = document.getElementById('live-nav-hazard-banner');
-    if (!banner) return;
-
-    const ALERT_RADIUS_M = 750;
-    let closestHazard = null;
-    let closestDist = Infinity;
-
-    this.incidents.forEach(inc => {
-      if (this.dismissedHazardIds.has(inc.id)) return;
-      const d = haversineMeters(userLat, userLon, inc.lat, inc.lon);
-      if (d < ALERT_RADIUS_M && d < closestDist) {
-        closestDist = d;
-        closestHazard = inc;
-      }
-    });
-
-    if (closestHazard) {
-      this.activeHazardAlert = closestHazard;
-      const titleEl = document.getElementById('live-hazard-title');
-      const subEl = document.getElementById('live-hazard-sub');
-      const iconEl = document.getElementById('live-hazard-icon');
-
-      if (titleEl) titleEl.textContent = `🚨 ${Math.round(closestDist)}m İleride ${closestHazard.title}!`;
-      const minAgo = Math.max(1, Math.round((Date.now() - closestHazard.reportedAt) / 60000));
-      if (subEl) subEl.textContent = `Topluluk: 👍 ${closestHazard.upvotes || 1} sürücü onayladı (${minAgo} dk önce)`;
-      if (iconEl) iconEl.textContent = closestHazard.emoji || '⚠️';
-
-      banner.classList.remove('hidden');
-
-      // Sesli Kask Tehlike & Radar Anonsu (90 sn soğuma payı)
-      const now = Date.now();
-      this.spokenHazardTimestamps = this.spokenHazardTimestamps || {};
-      if (!this.spokenHazardTimestamps[closestHazard.id] || (now - this.spokenHazardTimestamps[closestHazard.id] > 90000)) {
-        this.spokenHazardTimestamps[closestHazard.id] = now;
-        let voiceText = `Dikkat! ${Math.round(closestDist)} metre ileride ${closestHazard.title}!`;
-        if (closestHazard.type === 'oil') {
-          voiceText = `Dikkat! ${Math.round(closestDist)} metre ileride kaygan asfalt ve mıcır tehlikesi, lütfen yavaşlayın!`;
-        } else if (closestHazard.type === 'radar') {
-          voiceText = `Dikkat! ${Math.round(closestDist)} metre ileride hız kontrol radarı ve polis denetimi!`;
-        } else if (closestHazard.type === 'crash') {
-          voiceText = `Dikkat! ${Math.round(closestDist)} metre ileride trafik kazası, yavaşlayın!`;
-        } else if (closestHazard.type === 'work') {
-          voiceText = `Dikkat! ${Math.round(closestDist)} metre ileride yol çalışması ve şerit daralması!`;
-        }
-        if (typeof RotamSpeech !== 'undefined' && RotamSpeech.speak) {
-          RotamSpeech.speak(voiceText, 'warning');
-        }
-      }
-
-      try {
-        if ('vibrate' in navigator) navigator.vibrate([200, 100, 200]);
-      } catch (e) {}
-    } else {
-      if (!this.activeHazardAlert) {
-        banner.classList.add('hidden');
-      }
-    }
-  },
-
-  confirmActiveHazard(isConfirmed) {
-    const banner = document.getElementById('live-nav-hazard-banner');
-    if (this.activeHazardAlert) {
-      this.dismissedHazardIds.add(this.activeHazardAlert.id);
-      this.voteIncident(this.activeHazardAlert.id, isConfirmed);
-      this.activeHazardAlert = null;
-    }
-    if (banner) banner.classList.add('hidden');
-  },
-
-  toggleLayer() {
-    this.layerVisible = !this.layerVisible;
-    this.renderOnMap();
-    const btn = document.getElementById('btn-toggle-community-hazards');
-    if (btn) btn.classList.toggle('active', this.layerVisible);
-    const mobileStatus = document.getElementById('mobile-community-status');
-    if (mobileStatus) {
-      mobileStatus.textContent = this.layerVisible ? 'Aktif' : 'Kapalı';
-      mobileStatus.className = this.layerVisible ? 'text-[10px] text-emerald-400 font-bold' : 'text-[10px] text-slate-500 font-bold';
-    }
-    const desktopStatus = document.getElementById('desktop-community-status-badge');
-    if (desktopStatus) {
-      desktopStatus.textContent = this.layerVisible ? 'Aktif' : 'Kapalı';
-      desktopStatus.className = this.layerVisible ? 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400' : 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-400';
-    }
-    const isEn = (window.state && window.state.lang === 'en');
-    showToast(this.layerVisible ? '🚨 Canlı Topluluk Uyarıları Açık' : 'Topluluk Uyarıları Gizlendi', 'info');
-  }
-};
-window.RotamCommunity = RotamCommunity;
-window.openCommunityReportModal = function() {
-  LiveNavigation.openIncidentReportModal();
-};
 
 // Global hooks for HTML button triggers
 window.handleMobileNavRideStart = handleMobileNavRideStart;

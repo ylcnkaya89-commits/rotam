@@ -1288,27 +1288,6 @@
             <span class="text-sm">⚠️</span>
           </div>
 
-          <!-- CANLI TOPLULUK TEHLİKE UYARISI (#live-nav-hazard-banner - Waze Style) -->
-          <div id="live-nav-hazard-banner" class="hidden glass-card bg-red-950/95 border-2 border-red-500 rounded-2xl p-3 shadow-2xl backdrop-blur-xl flex items-center justify-between animate-pulse text-white self-center w-full max-w-lg">
-            <div class="flex items-center space-x-2.5 min-w-0">
-              <div id="live-hazard-icon" class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center shrink-0 text-2xl border border-red-500/40">
-                🚔
-              </div>
-              <div class="truncate">
-                <span id="live-hazard-title" class="text-xs font-black text-red-200 block truncate">500m İleride Radar / Polis!</span>
-                <p id="live-hazard-sub" class="text-[10px] text-slate-300 truncate">Topluluk: 4 sürücü bildirdi (12 dk önce)</p>
-              </div>
-            </div>
-            <div class="flex items-center space-x-1.5 shrink-0 ml-2">
-              <button onclick="RotamCommunity.confirmActiveHazard(true)" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/50 border border-emerald-400 text-emerald-200 text-xs font-bold flex items-center space-x-1 active:scale-95 transition-all" title="Hala orada, doğru">
-                <span>👍 Var</span>
-              </button>
-              <button onclick="RotamCommunity.confirmActiveHazard(false)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs font-bold active:scale-95 transition-all" title="Yol temiz / Yok">
-                <span>❌ Yok</span>
-              </button>
-            </div>
-          </div>
-
           <!-- CANLI YAN RÜZGAR & FIRTINA UYARISI (#live-nav-wind-banner) -->
           <div id="live-nav-wind-banner" class="hidden glass-card bg-amber-950/95 border-2 border-amber-500 rounded-2xl p-3 shadow-2xl backdrop-blur-xl flex items-center justify-between animate-pulse text-white self-center w-full max-w-lg">
             <div class="flex items-center space-x-2.5 min-w-0">
@@ -1576,14 +1555,6 @@
               </div>
             </div>
           </div>
-
-          <!-- 5. Olay & Durum Bildir Kapsülü ([ ⚠️ Bildir ]) -->
-          <button onclick="LiveNavigation.openIncidentReportModal()" class="px-3.5 py-2 rounded-full gmaps-report-pill flex items-center space-x-1.5 cursor-pointer active:scale-95 transition-all text-white shadow-xl mt-1" title="Radar, Kaza, Yol Çalışması Bildir">
-            <div class="w-4 h-4 rounded-full bg-white/20 text-white flex items-center justify-center">
-              <i data-lucide="triangle-alert" class="w-3.5 h-3.5 text-white stroke-[2.5]"></i>
-            </div>
-            <span class="text-xs font-black tracking-wide" data-i18n="live_nav_report">Bildir</span>
-          </button>
         </div>
 
         <!-- SOL ALT YÜZEN HIZ VE HIZ LİMİTİ GÖSTERGESİ (SPEEDOMETER & SPEED LIMIT SIGN) -->
@@ -1932,27 +1903,6 @@
               <p class="text-[10px] text-slate-400 px-1 leading-relaxed" data-i18n="layers_theme_auto_desc">Gündoğumu ve günbatımı saatlerine göre haritayı gündüz ve gece temasına otomatik geçirir.</p>
             </div>
           </div>
-
-          <!-- 3. Akordiyon Bölüm: Canlı Topluluk & Güvenlik Radarı -->
-          <div class="accordion-section rounded-xl bg-slate-950/70 border border-slate-800/90 overflow-hidden">
-            <button onclick="toggleAccordionSection('acc-body-community')" class="w-full px-3 py-2 flex items-center justify-between text-xs font-bold text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">
-              <span class="flex items-center space-x-1.5">
-                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400"></i>
-                <span data-i18n="layers_community_title">Canlı Topluluk & Radar</span>
-              </span>
-              <i id="icon-acc-body-community" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
-            </button>
-            <div id="acc-body-community" class="hidden p-2.5 pt-0 space-y-1.5">
-              <button id="btn-toggle-community-hazards" onclick="RotamCommunity.toggleLayer()" class="w-full px-2.5 py-2 rounded-xl text-xs font-semibold text-amber-400 bg-slate-900 hover:bg-slate-800 flex items-center justify-between border border-amber-500/20 transition-all">
-                <span class="flex items-center space-x-2">
-                  <span>🚨</span>
-                  <span data-i18n="layers_comm_hazards">Topluluk Tehlike Katmanı</span>
-                </span>
-                <span id="desktop-community-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400">Aktif</span>
-              </button>
-              <p class="text-[10px] text-slate-400 px-1 leading-relaxed" data-i18n="layers_comm_hazards_desc">Sürücülerin bildirdiği radar, kaza, yol çalışması ve tehlikeleri harita üzerinde canlı gösterir.</p>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -1965,7 +1915,7 @@
 
         <!-- Katman Seçici FAB & Popover -->
         <div class="relative">
-          <button onclick="toggleMobileLayersPopover()" class="mobile-map-fab" title="Harita Katmanları & Topluluk">
+          <button onclick="toggleMobileLayersPopover()" class="mobile-map-fab" title="Harita Katmanları">
             <i data-lucide="layers" class="w-5 h-5 text-amber-400"></i>
           </button>
 
@@ -2004,12 +1954,6 @@
               <span class="text-[10px] text-cyan-400 font-mono">Düzelt</span>
             </button>
             <div class="h-px bg-slate-800 my-1"></div>
-            <button onclick="RotamCommunity.toggleLayer(); toggleMobileLayersPopover()" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-bold text-amber-400 hover:bg-amber-500/10 flex items-center justify-between">
-              <span class="flex items-center space-x-1.5">
-                <span>🚨</span> <span data-i18n="mobile_layer_community">Topluluk</span>
-              </span>
-              <span id="mobile-community-status" class="text-[10px] text-emerald-400">Aktif</span>
-            </button>
             <button onclick="RotamDisplay.toggleSunlightMode(); toggleMobileLayersPopover()" class="w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-bold text-amber-300 hover:bg-amber-500/10 flex items-center justify-between">
               <span class="flex items-center space-x-1.5">
                 <span>☀️</span> <span data-i18n="mobile_layer_sunlight">Gündüz / Güneş</span>
@@ -2393,17 +2337,6 @@
               </div>
             </div>
             <span class="px-2 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold border border-cyan-500/30 shrink-0">CANLI AĞ</span>
-          </button>
-
-          <button onclick="LiveNavigation.openIncidentReportModal(); closeDriverHubModal();" class="w-full p-3 rounded-2xl bg-slate-950/80 hover:bg-slate-800/90 border border-slate-800 hover:border-amber-500/40 text-left flex items-center justify-between transition-all group">
-            <div class="flex items-center space-x-3 min-w-0">
-              <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg shrink-0">⚠️</span>
-              <div class="min-w-0">
-                <span class="font-extrabold text-sm text-white group-hover:text-amber-300 block truncate">Yol Durumu & Olay Bildir</span>
-                <span class="text-xs text-slate-400 block truncate">Radar, mıcır, yol çalışması, kaza ve sis uyarıları</span>
-              </div>
-            </div>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-amber-400 transition-transform shrink-0"></i>
           </button>
 
           <button onclick="filterMapOnlyCamping(); closeDriverHubModal();" class="w-full p-3 rounded-2xl bg-slate-950/80 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 text-left flex items-center justify-between transition-all group">
@@ -2939,84 +2872,6 @@
     </div>
   </div>
 
-  <!-- MODAL: OLAY & YOL DURUMU BİLDİRİMİ (GOOGLE MAPS INCIDENT REPORT) -->
-  <div id="modal-incident-report" onclick="if(event.target===this) LiveNavigation.closeIncidentReportModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col relative animate-fade-in text-white">
-      <!-- Header -->
-      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
-        <div class="flex items-center space-x-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
-            <i data-lucide="triangle-alert" class="w-5 h-5 text-amber-400"></i>
-          </div>
-          <div>
-            <h3 class="text-sm sm:text-base font-black text-white" data-i18n="incident_report_title">Yol Durumu & Olay Bildir</h3>
-            <p class="text-[11px] text-slate-400">Diğer sürücüleri ve rota kullanıcılarını uyarın</p>
-          </div>
-        </div>
-        <button onclick="LiveNavigation.closeIncidentReportModal()" class="modal-close-btn" title="Kapat">
-          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
-        </button>
-      </div>
-
-      <!-- 6 Incident Options -->
-      <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <!-- Radar -->
-        <button onclick="LiveNavigation.submitIncidentReport('radar')" class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800/80 active:scale-95 transition-all flex items-center space-x-3 text-left cursor-pointer">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 text-xl">🚔</div>
-          <div>
-            <p class="text-xs font-bold text-white" data-i18n="incident_radar">Radar / Polis Denetimi</p>
-            <span class="text-[10px] text-slate-400">Hız veya çevirme kontrolü</span>
-          </div>
-        </button>
-
-        <!-- Kaza -->
-        <button onclick="LiveNavigation.submitIncidentReport('crash')" class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-red-500/50 hover:bg-slate-800/80 active:scale-95 transition-all flex items-center space-x-3 text-left cursor-pointer">
-          <div class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center shrink-0 text-xl">💥</div>
-          <div>
-            <p class="text-xs font-bold text-white" data-i18n="incident_crash">Trafik Kazası</p>
-            <span class="text-[10px] text-slate-400">Yavaşlayan veya duran trafik</span>
-          </div>
-        </button>
-
-        <!-- Yağ / Kaygan Zemin (Motosiklet için) -->
-        <button onclick="LiveNavigation.submitIncidentReport('oil')" class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-amber-500/50 hover:bg-slate-800/80 active:scale-95 transition-all flex items-center space-x-3 text-left cursor-pointer">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 text-xl">⚠️</div>
-          <div>
-            <p class="text-xs font-bold text-white">Yağ / Kaygan Asfalt</p>
-            <span class="text-[10px] text-slate-400">Motosiklet için viraj tehlikesi</span>
-          </div>
-        </button>
-
-        <!-- Yol Çalışması -->
-        <button onclick="LiveNavigation.submitIncidentReport('work')" class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-orange-500/50 hover:bg-slate-800/80 active:scale-95 transition-all flex items-center space-x-3 text-left cursor-pointer">
-          <div class="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0 text-xl">🚧</div>
-          <div>
-            <p class="text-xs font-bold text-white" data-i18n="incident_work">Yol Çalışması / Asfalt</p>
-            <span class="text-[10px] text-slate-400">Şerit daralması veya mıcır</span>
-          </div>
-        </button>
-
-        <!-- Engel / Yol Kapalı -->
-        <button onclick="LiveNavigation.submitIncidentReport('blocked')" class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-rose-500/50 hover:bg-slate-800/80 active:scale-95 transition-all flex items-center space-x-3 text-left cursor-pointer">
-          <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 text-xl">⛔</div>
-          <div>
-            <p class="text-xs font-bold text-white" data-i18n="incident_blocked">Yol Kapalı / Heyelan</p>
-            <span class="text-[10px] text-slate-400">Geçilemeyen kapalı güzergah</span>
-          </div>
-        </button>
-
-        <!-- Karavan Su / Park Noktası -->
-        <button onclick="LiveNavigation.submitIncidentReport('camper')" class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 hover:border-emerald-500/50 hover:bg-slate-800/80 active:scale-95 transition-all flex items-center space-x-3 text-left cursor-pointer">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xl">🚐</div>
-          <div>
-            <p class="text-xs font-bold text-white">Karavan Su / Kamp Alanı</p>
-            <span class="text-[10px] text-slate-400">Temiz su çeşmesi veya güvenli konaklama</span>
-          </div>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL: KULLANICI BULUT HESABI & FIREBASE ENTEGRASYONU -->
   <div id="modal-user-auth" onclick="if(event.target===this) closeUserAuthModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl p-5 sm:p-6 flex flex-col space-y-4 relative animate-fade-in max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
@@ -3216,10 +3071,6 @@
           <button id="admin-tab-btn-presets" onclick="switchAdminTab('presets')" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white flex items-center space-x-1 shrink-0" data-i18n="admin_tab_presets">
             <i data-lucide="route" class="w-3.5 h-3.5"></i>
             <span>Hazır Rotalar</span>
-          </button>
-          <button id="admin-tab-btn-hazards" onclick="switchAdminTab('hazards')" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white flex items-center space-x-1 shrink-0" data-i18n="admin_tab_hazards">
-            <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
-            <span>Yol Bildirimleri</span>
           </button>
           <button id="admin-tab-btn-system" onclick="switchAdminTab('system')" class="px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white flex items-center space-x-1 shrink-0" data-i18n="admin_tab_system">
             <i data-lucide="activity" class="w-3.5 h-3.5"></i>
@@ -3439,143 +3290,6 @@
         </div>
 
         <div class="p-4 overflow-y-auto space-y-2 flex-1 min-h-0" id="admin-presets-list">
-          <!-- JS tarafından doldurulur -->
-        </div>
-      </div>
-
-      <!-- SEKME 3: YOL BİLDİRİMLERİ & MODERASYON -->
-      <div id="admin-tab-hazards" class="hidden flex-col flex-1 overflow-hidden min-h-0">
-        <div class="p-3 bg-slate-950/80 border-b border-slate-800 grid grid-cols-4 gap-2 text-xs shrink-0">
-          <div class="p-2 rounded-xl bg-slate-900 border border-slate-800">
-            <span class="text-[10px] text-slate-400 uppercase">Aktif Bildirim</span>
-            <p id="admin-stat-hazards-total" class="text-base font-bold text-amber-400 mt-0.5">0</p>
-          </div>
-          <div class="p-2 rounded-xl bg-slate-900 border border-slate-800">
-            <span class="text-[10px] text-slate-400 uppercase">Radarlar</span>
-            <p id="admin-stat-hazards-radar" class="text-base font-bold text-cyan-400 mt-0.5">0</p>
-          </div>
-          <div class="p-2 rounded-xl bg-slate-900 border border-slate-800">
-            <span class="text-[10px] text-slate-400 uppercase">Çalışmalar</span>
-            <p id="admin-stat-hazards-work" class="text-base font-bold text-orange-400 mt-0.5">0</p>
-          </div>
-          <div class="p-2 rounded-xl bg-slate-900 border border-slate-800">
-            <span class="text-[10px] text-slate-400 uppercase">Kazalar</span>
-            <p id="admin-stat-hazards-crash" class="text-base font-bold text-rose-400 mt-0.5">0</p>
-          </div>
-        </div>
-
-        <div class="p-2 sm:p-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 text-xs shrink-0">
-          <span class="text-slate-400">Kullanıcıların bildirdiği yol tehlikelerini onaylayın veya silin:</span>
-          <button onclick="toggleAdminHazardForm()" class="bg-rose-600 hover:bg-rose-500 text-white px-3 py-1.5 rounded-lg font-semibold flex items-center justify-center space-x-1 shadow transition-colors shrink-0">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span>Resmi Uyarı Ekle</span>
-          </button>
-        </div>
-
-        <!-- Firebase Canlı Senkronizasyon & Veritabanı Kartı -->
-        <div class="p-3 bg-slate-950/70 border-b border-slate-800 space-y-2 text-xs shrink-0">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-              <span class="text-sm">🔥</span>
-              <span class="font-bold text-white text-xs">Firebase Canlı Bulut Senkronizasyonu (Waze Modeli)</span>
-            </div>
-            <span id="firebase-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-400 font-mono">Kontrol ediliyor...</span>
-          </div>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input type="text" id="admin-firebase-url" value="https://rotam-live-default-rtdb.firebaseio.com" placeholder="https://rotam-live-default-rtdb.firebaseio.com" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-cyan-500">
-            <div class="flex items-center space-x-1.5 shrink-0">
-              <button onclick="testAndSaveFirebaseEndpoint()" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center space-x-1 transition-all shadow">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                <span>Bağla & Senkronize Et</span>
-              </button>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 pt-0.5">
-            <button type="button" onclick="fillDefaultFirebaseUrl()" class="px-2 py-0.5 rounded-md bg-slate-900 hover:bg-slate-800 text-cyan-300 text-[10px] font-medium border border-slate-800 transition-colors">⚡ rotam-live Otomatik Doldur</button>
-            <button type="button" onclick="copyFirebaseRulesToClipboard()" class="px-2 py-0.5 rounded-md bg-slate-900 hover:bg-slate-800 text-emerald-300 text-[10px] font-medium border border-slate-800 transition-colors">📋 Güvenli Kural Kodunu Kopyala</button>
-          </div>
-          <div class="flex items-center justify-between text-[11px] text-slate-400">
-            <span id="firebase-sync-status-msg">Tüm sürücülerin birbirini anında (1 saniyede) görmesi için Firebase Realtime Database URL'nizi bağlayın.</span>
-            <button type="button" onclick="toggleFirebaseHelpGuide()" class="text-cyan-400 hover:underline shrink-0 ml-2 text-[10px] font-semibold">Nasıl Kurulur? (3 Adım) 💡</button>
-          </div>
-          <!-- 3 Adımlı Kurulum Rehberi (Açılır/Kapanır) -->
-          <div id="firebase-help-guide" class="hidden mt-2 p-3 rounded-xl bg-slate-900/95 border border-slate-800 text-[11px] text-slate-300 space-y-2">
-            <div class="flex items-center justify-between">
-              <p class="font-bold text-white text-xs">🔥 Firebase Realtime Database Kurulum Rehberi:</p>
-              <button type="button" onclick="toggleFirebaseHelpGuide()" class="text-slate-400 hover:text-white text-xs font-bold px-1.5 py-0.5">✕</button>
-            </div>
-            <ol class="list-decimal list-inside space-y-1.5 text-slate-400">
-              <li><strong class="text-slate-200">Kullanılacak Bağlantı Adresi:</strong><br>
-                <code class="text-cyan-300 font-mono bg-slate-950 px-2 py-0.5 rounded select-all">https://rotam-live-default-rtdb.firebaseio.com</code>
-                <span class="text-[10px] text-slate-500 block mt-0.5">(Konsol linki yapıştırsanız dahi sistem otomatik olarak düzeltir)</span>
-              </li>
-              <li><strong class="text-slate-200">Firebase Güvenlik Uyarısı ve Kuralı:</strong><br>
-                Firebase konsolunda <strong class="text-slate-200">Realtime Database &gt; Rules</strong> sekmesine girin. "Public rules" uyarısını çözmek ve yazma izni vermek için aşağıdaki kuralı yapıştırıp <strong class="text-emerald-400">Publish</strong> butonuna basın:
-                <pre class="mt-1 p-2 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[10px] text-emerald-300 overflow-x-auto">{
-  "rules": {
-    "incidents": {
-      ".read": true,
-      ".write": true
-    }
-  }
-}</pre>
-                <button type="button" onclick="copyFirebaseRulesToClipboard()" class="mt-1 px-2 py-1 rounded bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-[10px] font-semibold transition-colors">📋 Bu Kuralı Panoya Kopyala</button>
-              </li>
-              <li><strong class="text-slate-200">Bağlantıyı Tamamla:</strong> Yukarıdaki "Bağla &amp; Senkronize Et" butonuna tıklayın. Yeşil ışık yandığında tüm sürücülerle 1 saniyede canlı iletişim başlar!</li>
-            </ol>
-          </div>
-        </div>
-
-        <!-- Resmi Tehlike Ekleme Formu -->
-        <div id="admin-hazard-form" class="hidden p-4 bg-slate-950 border-b border-slate-800 space-y-3 shrink-0 overflow-y-auto max-h-[50vh]">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[10px] text-slate-400 font-semibold mb-1 uppercase">Tehlike Türü</label>
-              <select id="admin-hazard-type" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none">
-                <option value="radar">🚔 Radar / Polis Kontrolü</option>
-                <option value="work">🚧 Yol Çalışması & Asfalt</option>
-                <option value="crash">💥 Trafik Kazası</option>
-                <option value="oil">⚠️ Kaygan Zemin / Yağ</option>
-                <option value="hazard">🛑 Yol Kapalı / Engel</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-400 font-semibold mb-1 uppercase">Geçerlilik Süresi</label>
-              <select id="admin-hazard-duration" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none">
-                <option value="1">1 Saat</option>
-                <option value="3" selected>3 Saat</option>
-                <option value="6">6 Saat</option>
-                <option value="24">24 Saat</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-[10px] text-slate-400 font-semibold mb-1 uppercase">Enlem (Lat)</label>
-              <input type="number" step="0.0001" id="admin-hazard-lat" placeholder="41.0082" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white font-mono focus:outline-none">
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-400 font-semibold mb-1 uppercase">Boylam (Lon)</label>
-              <input type="number" step="0.0001" id="admin-hazard-lon" placeholder="28.9784" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white font-mono focus:outline-none">
-            </div>
-            <div class="flex items-end">
-              <button type="button" onclick="pickHazardCoordOnMap()" class="w-full py-1.5 bg-cyan-600/30 hover:bg-cyan-600 border border-cyan-500/40 text-cyan-300 hover:text-white rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-                <span>Haritadan Seç</span>
-              </button>
-            </div>
-          </div>
-          <div>
-            <label class="block text-[10px] text-slate-400 font-semibold mb-1 uppercase">Konum Notu / Detay</label>
-            <input type="text" id="admin-hazard-note" placeholder="Örn: Yol çalışması nedeniyle şerit daralması" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none">
-          </div>
-          <div class="flex justify-end space-x-2">
-            <button onclick="toggleAdminHazardForm()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white bg-slate-800">İptal</button>
-            <button onclick="submitAdminHazard()" class="px-4 py-1.5 rounded-lg text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 shadow-md">Uyarıyı Yayınla</button>
-          </div>
-        </div>
-
-        <div class="p-4 overflow-y-auto space-y-2 flex-1 min-h-0" id="admin-hazards-list">
           <!-- JS tarafından doldurulur -->
         </div>
       </div>
@@ -4383,7 +4097,7 @@ service cloud.firestore {
               <span class="text-xs font-bold text-white" data-i18n="ride_choice_free_title">Serbest Sürüş (Rotasız Kokpit)</span>
               <span class="text-[9px] bg-cyan-400/20 text-cyan-300 px-1.5 py-0.5 rounded font-bold uppercase" data-i18n="ride_choice_badge_instant">Hemen Başla</span>
             </div>
-            <p class="text-[11px] text-slate-400 mt-0.5 leading-tight" data-i18n="ride_choice_free_desc">Mevcut konumunuza kilitlenir; hız, pusula, viraj ve radar uyarıları hemen aktif olur.</p>
+            <p class="text-[11px] text-slate-400 mt-0.5 leading-tight" data-i18n="ride_choice_free_desc">Mevcut konumunuza kilitlenir; hız, pusula ve viraj uyarıları hemen aktif olur.</p>
           </div>
         </button>
 

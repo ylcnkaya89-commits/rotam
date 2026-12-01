@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v114 (Automatic Live GPS Location Update on Initial Startup)
-const CACHE_NAME = 'rotam-cache-v114';
+// Rotam PWA Service Worker - v115 (Remove Road Incident & Hazard Reporting Features)
+const CACHE_NAME = 'rotam-cache-v115';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 

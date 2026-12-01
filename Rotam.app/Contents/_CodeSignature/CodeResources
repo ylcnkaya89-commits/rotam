@@ -10,7 +10,7 @@
 		</data>
 		<key>Resources/app.js</key>
 		<data>
-		/QhZ0omJLofccYifD/JXpjqVm/Q=
+		zqBrjAWZrRp6kchkHlSyXpgqdF4=
 		</data>
 		<key>Resources/database.py</key>
 		<data>
@@ -22,7 +22,7 @@
 		</data>
 		<key>Resources/index.html</key>
 		<data>
-		/JauJ0gT4SIcdMPke4Ru9X+Fxl0=
+		gfI/PgYgEprLsLPCzhV0AdMZkDw=
 		</data>
 		<key>Resources/manifest.json</key>
 		<data>
@@ -46,15 +46,15 @@
 		</data>
 		<key>Resources/styles.css</key>
 		<data>
-		88b6ACy4ssZ6ylbpAYiavpe3qqs=
+		mghkF3pS1sZVamgxjr9lLeZPLKM=
 		</data>
 		<key>Resources/sw.js</key>
 		<data>
-		QBNwn8okdJ+u6MDK7YtV7BJopE4=
+		hxA/AajnGrwzl0ftWJNUSKJ5hBE=
 		</data>
 		<key>Resources/translations.js</key>
 		<data>
-		bVpR0HUld2R8cwzZzLNMU9BW4J0=
+		fS7IoG8/OFUMgb34DagymNhJLKQ=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -70,7 +70,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			9m+b1cvyzCoN1hk+oDIv6xSl4FHfYvk0bIFbHnkT37o=
+			N7ot9jZ9xN03xr+fcD5bD1IUs6nvXGiWdKhtLbdhC1E=
 			</data>
 		</dict>
 		<key>Resources/database.py</key>
@@ -91,7 +91,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Lw+/24pnrKBzad5BnDdbyy9Qi3ci57+hIGn7OgVoikU=
+			ie5fZqagIqx3f9WRrAE2kfxldNR1lMBxyzo8t3Nvwxg=
 			</data>
 		</dict>
 		<key>Resources/manifest.json</key>
@@ -133,21 +133,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			bxiW3uiNAH5Q0CfwB/djDQqxnSxRetdpzfnpNNggLZM=
+			98eaNsIU3/VLpbihUpUHHUk9I88dXNcWlJ+OBPVy/r4=
 			</data>
 		</dict>
 		<key>Resources/sw.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0mj0EQAUQMH2DCgn4nSetHq2fyWx33TqxqFlaG2aasA=
+			fn1TKRkjfp/bH4yYg0n1t+NR83m7MH7nDQQPoOz1UOA=
 			</data>
 		</dict>
 		<key>Resources/translations.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			L/ZG39D/fF/7vFE76dm8qUKhuMuZxZtxQVClHQsR86k=
+			dhViM4Db0lPw8w+sukMqr0Gefz9pGtQZDI0z23d6E4I=
 			</data>
 		</dict>
 	</dict>

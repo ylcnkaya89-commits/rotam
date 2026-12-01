@@ -701,14 +701,12 @@ body.sunlight-mode .leaflet-container {
 }
 
 #modal-admin #admin-tab-places,
-#modal-admin #admin-tab-presets,
-#modal-admin #admin-tab-hazards {
+#modal-admin #admin-tab-presets {
   overflow: hidden !important;
 }
 
 #modal-admin #admin-places-list,
-#modal-admin #admin-presets-list,
-#modal-admin #admin-hazards-list {
+#modal-admin #admin-presets-list {
   min-height: 0 !important;
   flex: 1 1 0% !important;
   overflow-y: auto !important;
@@ -972,21 +970,6 @@ body.sunlight-mode .leaflet-container {
   -webkit-backdrop-filter: blur(16px);
 }
 
-/* Google Maps Incident Report Pill */
-.gmaps-report-pill {
-  background: linear-gradient(135deg, #d97706 0%, #ea580c 100%) !important;
-  border: 1.5px solid rgba(253, 224, 71, 0.7) !important;
-  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.45), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: #ffffff !important;
-}
-.gmaps-report-pill:hover {
-  background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%) !important;
-  border-color: #fef08a !important;
-  box-shadow: 0 10px 28px rgba(249, 115, 22, 0.6) !important;
-}
-
 /* Speed Limit Sign (Standard European / Turkish Round Red & White) */
 .gmaps-speed-limit-sign {
   background: #ffffff !important;
@@ -1051,7 +1034,6 @@ body.sunlight-mode .leaflet-container {
 /* Güneş & Yüksek Kontrast Modunda Sürüş Butonları */
 .sunlight-mode-active .gmaps-tool-btn,
 .sunlight-mode-active .gmaps-speedo-card,
-.sunlight-mode-active .gmaps-report-pill,
 .sunlight-mode-active #live-nav-zoom-control-pill,
 body.sunlight-mode #live-nav-zoom-control-pill {
   background: #000000 !important;
@@ -1120,78 +1102,6 @@ body.sunlight-mode #live-nav-zoom-control-pill button {
 .camper-preset-btn:not(.active):hover {
   border-color: rgba(148, 163, 184, 0.4);
   background: rgba(30, 41, 59, 0.8);
-}
-
-/* Community Hazard Map Pins (Waze Style) */
-.community-hazard-divicon {
-  background: transparent !important;
-  border: none !important;
-}
-
-.community-hazard-pin {
-  position: relative;
-  width: 36px;
-  height: 36px;
-  border-radius: 9999px;
-  background: #0f172a;
-  border: 2px solid #ef4444;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
-  cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.community-hazard-pin:hover {
-  transform: scale(1.18);
-}
-
-.community-hazard-pin.hazard-radar {
-  border-color: #06b6d4 !important;
-  box-shadow: 0 0 16px rgba(6, 182, 212, 0.65) !important;
-}
-
-.community-hazard-pin.hazard-crash {
-  border-color: #ef4444 !important;
-  box-shadow: 0 0 16px rgba(239, 68, 68, 0.65) !important;
-}
-
-.community-hazard-pin.hazard-oil {
-  border-color: #f59e0b !important;
-  box-shadow: 0 0 16px rgba(245, 158, 11, 0.65) !important;
-}
-
-.community-hazard-pin.hazard-work {
-  border-color: #f97316 !important;
-  box-shadow: 0 0 16px rgba(249, 115, 22, 0.55) !important;
-}
-
-.community-hazard-pin.hazard-camper {
-  border-color: #10b981 !important;
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.55) !important;
-}
-
-.community-hazard-pin .hazard-emoji {
-  font-size: 18px;
-  line-height: 1;
-}
-
-.community-hazard-pin .hazard-pulse {
-  position: absolute;
-  inset: -6px;
-  border-radius: 9999px;
-  border: 2px solid currentColor;
-  opacity: 0.75;
-  animation: hazard-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-  pointer-events: none;
-}
-
-@keyframes hazard-ping {
-  75%, 100% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
 }
 
 /* ==========================================
@@ -1445,7 +1355,6 @@ html, body {
   }
 
   /* Bildirim Kapsülleri: Üst Ortada Kompakt */
-  #live-nav-hazard-banner,
   #live-nav-story-banner,
   #live-nav-alert-banner,
   #live-nav-fuel-banner {
