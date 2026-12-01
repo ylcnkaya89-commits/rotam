@@ -3933,18 +3933,18 @@ function dropGmapsPin(lat, lon) {
       <div class="gmaps-pin-shadow"></div>
       <svg class="gmaps-drop-pin-svg" width="34" height="46" viewBox="0 0 34 46" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="gmaps-pin-grad" x1="17" y1="0" x2="17" y2="46" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#EF4444"/>
-            <stop offset="0.55" stop-color="#DC2626"/>
-            <stop offset="1" stop-color="#991B1B"/>
+          <linearGradient id="rotam-beacon-grad" x1="17" y1="0" x2="17" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FB923C"/>
+            <stop offset="0.55" stop-color="#F97316"/>
+            <stop offset="1" stop-color="#C2410C"/>
           </linearGradient>
           <filter id="gmaps-pin-glow" x="-20%" y="-10%" width="140%" height="130%">
-            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.5"/>
+            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.55"/>
           </filter>
         </defs>
-        <path d="M17 0C7.611 0 0 7.611 0 17C0 29.75 17 46 17 46C17 46 34 29.75 34 17C34 7.611 26.389 0 17 0Z" fill="url(#gmaps-pin-grad)" filter="url(#gmaps-pin-glow)"/>
-        <circle cx="17" cy="17" r="6" fill="#FFFFFF"/>
-        <circle cx="17" cy="17" r="2.8" fill="#B91C1C"/>
+        <path d="M17 1L32 16L17 45L2 16L17 1Z" fill="url(#rotam-beacon-grad)" stroke="#FEF3C7" stroke-width="2" filter="url(#gmaps-pin-glow)"/>
+        <circle cx="17" cy="17" r="6" fill="#0B1120"/>
+        <circle cx="17" cy="17" r="2.8" fill="#FBBF24"/>
       </svg>
     </div>
   `;
@@ -6050,19 +6050,23 @@ function drawRoutesOnMap(routes, activeIdx) {
     }
   });
 
-  // Draw active route with high-contrast dual glow
+  // Draw active route with ROTAM signature high-contrast dual glow
+  // Sunset Orange-Amber for touring/moto/car, Emerald Shield for Camper Safe
   const activeLatLngs = activeRoute.geometry.coordinates.map(c => [c[1], c[0]]);
+  const isCamperSafe = (state.currentVehicle === 'camper' && (activeRoute.type === 'camper-safe' || activeRoute.id === 'valhalla-camper-safe'));
+  const routeGlowColor = isCamperSafe ? '#047857' : '#c2410c';
+  const routeCoreColor = isCamperSafe ? '#10b981' : '#f97316';
 
   routeGlowPolyline = L.polyline(activeLatLngs, {
-    color: '#0284c7',
-    weight: 10,
+    color: routeGlowColor,
+    weight: 11,
     opacity: 0.45,
     lineCap: 'round',
     lineJoin: 'round'
   }).addTo(map);
 
   routePolyline = L.polyline(activeLatLngs, {
-    color: '#38bdf8',
+    color: routeCoreColor,
     weight: 5.5,
     opacity: 0.98,
     lineCap: 'round',
@@ -6200,19 +6204,19 @@ function renderGmapsRouteSelector(routes, activeIdx) {
     }
 
     const card = document.createElement('div');
-    card.className = `gmaps-route-card min-w-[145px] sm:min-w-[170px] p-2.5 sm:p-3 rounded-2xl border flex flex-col justify-between shrink-0 ${
+    card.className = `gmaps-route-card min-w-[145px] sm:min-w-[170px] p-2.5 sm:p-3 rounded-xl border flex flex-col justify-between shrink-0 ${
       isActive 
-        ? 'active bg-sky-950/40 border-sky-500 shadow-lg shadow-sky-500/20' 
+        ? 'active bg-amber-950/40 border-amber-500 shadow-lg shadow-orange-500/20' 
         : 'bg-slate-900/90 border-slate-700/80 hover:border-slate-600'
     }`;
     card.onclick = () => selectAlternativeRoute(idx);
 
     card.innerHTML = `
       <div class="flex items-center justify-between space-x-1 mb-1">
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-black border ${badgeClass}">
+        <span class="px-2 py-0.5 rounded-md text-[10px] font-black border ${badgeClass}">
           ${badgeText}
         </span>
-        ${isActive ? '<span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>' : ''}
+        ${isActive ? '<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>' : ''}
       </div>
       <div>
         <div class="text-sm sm:text-base font-black text-white tracking-tight">${durStr}</div>

@@ -831,7 +831,7 @@ body.sunlight-mode .leaflet-container {
 }
 
 /* ===================================================
-   LIVE NAVIGATION & RIDE TRACKING STYLES (GOOGLE MAPS UI)
+   ROTAM TOURING COCKPIT & LIVE NAVIGATION HUD
    =================================================== */
 .live-rider-marker {
   position: relative;
@@ -848,11 +848,11 @@ body.sunlight-mode .leaflet-container {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 54px;
-  height: 54px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  background: rgba(37, 99, 235, 0.28);
-  border: 1.5px solid rgba(59, 130, 246, 0.6);
+  background: rgba(249, 115, 22, 0.25);
+  border: 1.5px solid rgba(251, 146, 60, 0.75);
   animation: riderRadarPulse 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
   pointer-events: none;
 }
@@ -870,12 +870,12 @@ body.sunlight-mode .leaflet-container {
 
 .live-rider-icon {
   position: relative;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #1d4ed8;
-  border: 3px solid #ffffff;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), 0 0 16px rgba(37, 99, 235, 0.7);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7), 0 0 20px rgba(249, 115, 22, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -899,9 +899,9 @@ body.sunlight-mode .leaflet-container {
 }
 
 #live-nav-btn-compass.compass-heading-active {
-  border-color: rgba(6, 182, 212, 0.85) !important;
-  box-shadow: 0 0 16px rgba(6, 182, 212, 0.45) !important;
-  background: rgba(8, 47, 73, 0.95) !important;
+  border-color: rgba(249, 115, 22, 0.9) !important;
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.45) !important;
+  background: rgba(30, 20, 10, 0.95) !important;
 }
 
 #live-nav-overlay {
@@ -912,48 +912,50 @@ body.sunlight-mode .leaflet-container {
   pointer-events: auto;
 }
 
-/* Google Maps Top Green Maneuver Card */
+/* ROTAM Rallye Carbon & Sunset Amber Top Maneuver HUD */
 .gmaps-maneuver-card {
-  background: linear-gradient(135deg, #024b42 0%, #03665a 50%, #057d6e 100%) !important;
-  border: 1.5px solid rgba(52, 211, 153, 0.45) !important;
-  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.75), 0 0 24px rgba(4, 120, 87, 0.25) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(135deg, rgba(10, 15, 28, 0.96) 0%, rgba(19, 28, 49, 0.96) 65%, rgba(28, 39, 64, 0.96) 100%) !important;
+  border: 1.5px solid rgba(249, 115, 22, 0.55) !important;
+  border-left: 5px solid #f97316 !important;
+  box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.82), 0 0 28px rgba(249, 115, 22, 0.18) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .gmaps-next-pill {
-  background: rgba(2, 44, 38, 0.95) !important;
-  border: 1px solid rgba(52, 211, 153, 0.3) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  background: rgba(9, 14, 26, 0.95) !important;
+  border: 1px solid rgba(245, 158, 11, 0.35) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
-/* Google Maps Bottom Cockpit Sheet */
+/* ROTAM Floating Bottom Telemetry Dock */
 .gmaps-bottom-cockpit {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.98) 0%, rgba(9, 13, 22, 0.99) 100%) !important;
-  border-top: 1.5px solid rgba(51, 65, 85, 0.75) !important;
-  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: linear-gradient(180deg, rgba(12, 18, 34, 0.96) 0%, rgba(7, 10, 20, 0.98) 100%) !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.35) !important;
+  box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.85), 0 0 22px rgba(249, 115, 22, 0.12);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
 }
 
-/* Google Maps Right Toolbar Circular Buttons */
+/* ROTAM Right Toolbar Touring Squircle Buttons */
 .gmaps-tool-btn {
-  background: rgba(15, 23, 42, 0.94) !important;
-  border: 1.5px solid rgba(71, 85, 105, 0.75) !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6) !important;
+  background: rgba(11, 16, 29, 0.94) !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.32) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .gmaps-tool-btn:hover {
-  background: rgba(30, 41, 59, 0.98) !important;
-  border-color: rgba(56, 189, 248, 0.7) !important;
-  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25) !important;
+  background: rgba(24, 33, 54, 0.98) !important;
+  border-color: rgba(249, 115, 22, 0.85) !important;
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.28) !important;
 }
 
-/* Google Maps Nav HUD Zoom & Overview Pill */
+/* Nav HUD Zoom & Overview Pill */
 #live-nav-zoom-control-pill {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  border-color: rgba(245, 158, 11, 0.3) !important;
 }
 #live-nav-zoom-control-pill button {
   min-width: 40px !important;
@@ -961,11 +963,11 @@ body.sunlight-mode .leaflet-container {
   padding: 0 !important;
 }
 
-/* Google Maps Floating Speedometer */
+/* ROTAM Floating Digital Speedometer */
 .gmaps-speedo-card {
-  background: rgba(11, 15, 25, 0.95) !important;
-  border: 1.5px solid rgba(52, 211, 153, 0.45) !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7), 0 0 16px rgba(16, 185, 129, 0.2) !important;
+  background: rgba(9, 13, 24, 0.95) !important;
+  border: 1.5px solid rgba(249, 115, 22, 0.55) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75), 0 0 18px rgba(249, 115, 22, 0.22) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -1086,10 +1088,10 @@ body.sunlight-mode #live-nav-zoom-control-pill button {
   color: rgba(255, 255, 255, 0.4);
 }
 .gmaps-lane-box.lane-active {
-  background: #ffffff;
-  color: #04443f;
-  border-color: #ffffff;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  background: #f59e0b;
+  color: #090d16;
+  border-color: #fde68a;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
 }
 
 /* Camper (Karavan) Mode Styling */
@@ -1151,20 +1153,20 @@ body.sunlight-mode #live-nav-zoom-control-pill button {
     pointer-events: auto;
   }
 
-  /* Mobile Map FAB Stack */
+  /* Mobile Map FAB Stack (ROTAM Touring Squircle Buttons) */
   .mobile-map-fab {
     width: 44px;
     height: 44px;
-    border-radius: 9999px;
-    background: rgba(15, 23, 42, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 14px;
+    background: rgba(10, 15, 28, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(245, 158, 11, 0.35);
     color: #f1f5f9;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
     transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     cursor: pointer;
   }
@@ -1174,10 +1176,10 @@ body.sunlight-mode #live-nav-zoom-control-pill button {
   }
 
   .mobile-map-fab.fab-locate {
-    background: rgba(8, 145, 178, 0.25);
-    border-color: rgba(6, 182, 212, 0.6);
+    background: rgba(15, 23, 42, 0.94);
+    border-color: rgba(6, 182, 212, 0.75);
     color: #22d3ee;
-    box-shadow: 0 0 16px rgba(6, 182, 212, 0.3);
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.35);
   }
 }
 
@@ -1708,47 +1710,56 @@ body.sunlight-mode .gmaps-tool-btn {
   }
 }
 
-/* Floating Google Maps Top Search & Chips */
+/* Floating ROTAM Command Search & Discovery Dock */
 #gmaps-top-container {
   will-change: transform, opacity;
   transition: opacity 0.25s ease-out, transform 0.25s ease-out;
 }
 
 .gmaps-search-box {
-  background: rgba(15, 23, 42, 0.92);
+  background: rgba(9, 13, 24, 0.94);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(51, 65, 85, 0.7);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(245, 158, 11, 0.28);
+  border-left: 3.5px solid #f97316;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(255, 255, 255, 0.05);
 }
 
 .gmaps-search-box:focus-within {
-  border-color: rgba(249, 115, 22, 0.6);
-  box-shadow: 0 12px 30px -5px rgba(249, 115, 22, 0.2), 0 0 0 2px rgba(249, 115, 22, 0.15);
+  border-color: rgba(249, 115, 22, 0.85);
+  box-shadow: 0 12px 30px -5px rgba(249, 115, 22, 0.28), 0 0 0 2px rgba(249, 115, 22, 0.2);
 }
 
-/* Google Maps Category Chips */
+/* ROTAM Keşif Dock & Telemetry Tabs */
+.rotam-discovery-dock {
+  background: rgba(9, 13, 24, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(245, 158, 11, 0.28);
+  border-radius: 1rem;
+  padding: 0.25rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
 .gmaps-chip {
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(51, 65, 85, 0.7);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(71, 85, 105, 0.55);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
 }
 
 .gmaps-chip:hover {
-  background: rgba(30, 41, 59, 0.95);
-  border-color: rgba(148, 163, 184, 0.4);
+  background: rgba(51, 65, 85, 0.92);
+  border-color: rgba(249, 115, 22, 0.55);
   transform: translateY(-1px);
 }
 
 .gmaps-chip.active {
-  background: linear-gradient(135deg, rgba(249, 115, 22, 0.25), rgba(234, 88, 12, 0.35)) !important;
-  border-color: rgba(249, 115, 22, 0.8) !important;
-  color: #fed7aa !important;
-  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.35);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.32), rgba(217, 119, 6, 0.42)) !important;
+  border-color: rgba(249, 115, 22, 0.9) !important;
+  color: #fef3c7 !important;
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.4);
 }
 
 /* Category Accordion Cards */
@@ -1841,22 +1852,22 @@ body.sunlight-mode .gmaps-tool-btn {
    11. GOOGLE MAPS ALTERNATIVE ROUTES & AUTO THEME
    ========================================== */
 
-/* Interactive On-Map Route Time Badge Pills */
+/* Interactive On-Map ROTAM Route Telemetry Badges */
 .gmaps-route-time-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   padding: 0.35rem 0.65rem;
-  border-radius: 9999px;
+  border-radius: 10px;
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
   user-select: none;
   cursor: pointer;
-  background: rgba(15, 23, 42, 0.94);
+  background: rgba(10, 15, 28, 0.94);
   color: #cbd5e1;
   border: 1.5px solid #64748b;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1865,17 +1876,17 @@ body.sunlight-mode .gmaps-tool-btn {
 
 .gmaps-route-time-pill:hover {
   transform: translate(-50%, -50%) scale(1.08);
-  border-color: #38bdf8;
+  border-color: #f97316;
   color: #ffffff;
   background: rgba(15, 23, 42, 0.98);
-  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.45);
 }
 
 .gmaps-route-time-pill.active {
-  background: linear-gradient(135deg, #0284c7, #0369a1) !important;
+  background: linear-gradient(135deg, #ea580c, #d97706) !important;
   color: #ffffff !important;
-  border: 2px solid #38bdf8 !important;
-  box-shadow: 0 6px 22px rgba(14, 165, 233, 0.65) !important;
+  border: 2px solid #fdba74 !important;
+  box-shadow: 0 6px 22px rgba(249, 115, 22, 0.65) !important;
   transform: translate(-50%, -50%) scale(1.04);
 }
 
@@ -1901,15 +1912,15 @@ body.sunlight-mode .gmaps-tool-btn {
 }
 
 .gmaps-route-card:hover:not(.active) {
-  border-color: rgba(56, 189, 248, 0.5);
-  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(249, 115, 22, 0.5);
+  background: rgba(30, 41, 59, 0.85);
   transform: translateY(-2px);
 }
 
 .gmaps-route-card.active {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(2, 132, 199, 0.3)) !important;
-  border-color: #0ea5e9 !important;
-  box-shadow: 0 8px 24px -4px rgba(14, 165, 233, 0.4);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(217, 119, 6, 0.28)) !important;
+  border-color: #f97316 !important;
+  box-shadow: 0 8px 24px -4px rgba(249, 115, 22, 0.35);
 }
 
 /* ==========================================
@@ -1966,383 +1977,41 @@ body.sunlight-mode .gmaps-tool-btn {
 }
 
 /* ==========================================
-   13. GOOGLE MAPS DAY & HIGH-CONTRAST LIGHT MODE
-   Applied when body has .day-mode or .sunlight-mode
+   13. ROTAM SIGNATURE TOURING COCKPIT IN DAY MODE
+   Keep ROTAM's Obsidian Carbon + Amber identity crisp over bright daylight maps
+   instead of turning into white Google Maps pills.
    ========================================== */
-
-/* 1. Google Maps Top Search Box */
 body.day-mode .gmaps-search-box,
-body.sunlight-mode .gmaps-search-box {
-  background: #ffffff !important;
-  border: 1.5px solid #cbd5e1 !important;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.08) !important;
-  color: #0f172a !important;
-}
-
-body.day-mode .gmaps-search-box:focus-within,
-body.sunlight-mode .gmaps-search-box:focus-within {
-  border-color: #0284c7 !important;
-  box-shadow: 0 12px 30px -5px rgba(2, 132, 199, 0.25), 0 0 0 2px rgba(2, 132, 199, 0.2) !important;
-}
-
-body.day-mode #gmaps-search-input,
-body.sunlight-mode #gmaps-search-input {
-  color: #0f172a !important;
-}
-
-body.day-mode #gmaps-search-input::placeholder,
-body.sunlight-mode #gmaps-search-input::placeholder {
-  color: #64748b !important;
-}
-
-body.day-mode #gmaps-search-clear-btn,
-body.sunlight-mode #gmaps-search-clear-btn {
-  color: #64748b !important;
-}
-
-body.day-mode #gmaps-search-clear-btn:hover,
-body.sunlight-mode #gmaps-search-clear-btn:hover {
-  color: #0f172a !important;
-  background: #f1f5f9 !important;
-}
-
-body.day-mode #gmaps-voice-search-btn,
-body.sunlight-mode #gmaps-voice-search-btn {
-  color: #475569 !important;
-}
-
-body.day-mode #gmaps-voice-search-btn:hover,
-body.sunlight-mode #gmaps-voice-search-btn:hover {
-  color: #0284c7 !important;
-  background: #f1f5f9 !important;
-}
-
-body.day-mode #gmaps-vehicle-badge,
-body.sunlight-mode #gmaps-vehicle-badge {
-  background: #f8fafc !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-body.day-mode #gmaps-vehicle-label,
-body.sunlight-mode #gmaps-vehicle-label {
-  color: #0284c7 !important;
-}
-
-body.day-mode .gmaps-search-box button,
-body.sunlight-mode .gmaps-search-box button {
-  color: #334155 !important;
-}
-
-body.day-mode .gmaps-search-box button:hover,
-body.sunlight-mode .gmaps-search-box button:hover {
-  color: #0f172a !important;
-  background: #f1f5f9 !important;
-}
-
-/* 2. Google Maps Autocomplete & History Dropdown */
-body.day-mode #gmaps-search-dropdown,
-body.sunlight-mode #gmaps-search-dropdown {
-  background: #ffffff !important;
-  border: 1.5px solid #cbd5e1 !important;
-  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.22) !important;
-  color: #0f172a !important;
-}
-
-body.day-mode #gmaps-search-dropdown > div,
-body.sunlight-mode #gmaps-search-dropdown > div {
-  background: #f8fafc !important;
-  border-color: #e2e8f0 !important;
-}
-
-body.day-mode .gmaps-search-item,
-body.sunlight-mode .gmaps-search-item,
-body.day-mode .gmaps-history-item,
-body.sunlight-mode .gmaps-history-item {
-  background: transparent !important;
-  color: #0f172a !important;
-  border-bottom: 1px solid #f1f5f9 !important;
-}
-
-body.day-mode .gmaps-search-item:hover,
-body.sunlight-mode .gmaps-search-item:hover,
-body.day-mode .gmaps-history-item:hover,
-body.sunlight-mode .gmaps-history-item:hover {
-  background: #f1f5f9 !important;
-}
-
-body.day-mode .gmaps-search-item h4,
-body.sunlight-mode .gmaps-search-item h4,
-body.day-mode .gmaps-history-item h4,
-body.sunlight-mode .gmaps-history-item h4 {
-  color: #0f172a !important;
-}
-
-body.day-mode .gmaps-search-item p,
-body.sunlight-mode .gmaps-search-item p,
-body.day-mode .gmaps-history-item p,
-body.sunlight-mode .gmaps-history-item p {
-  color: #64748b !important;
-}
-
-body.day-mode .gmaps-history-delete-btn,
-body.sunlight-mode .gmaps-history-delete-btn {
-  color: #94a3b8 !important;
-}
-
-body.day-mode .gmaps-history-delete-btn:hover,
-body.sunlight-mode .gmaps-history-delete-btn:hover {
-  color: #ef4444 !important;
-  background: rgba(239, 68, 68, 0.12) !important;
-}
-
-/* 3. Search Shortcut Pills (Home, Work, Favorites) */
-body.day-mode .gmaps-shortcut-pill,
-body.sunlight-mode .gmaps-shortcut-pill {
-  background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #0f172a !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
-}
-
-body.day-mode .gmaps-shortcut-pill:hover,
-body.sunlight-mode .gmaps-shortcut-pill:hover {
-  background: #f1f5f9 !important;
-  border-color: #94a3b8 !important;
-}
-
-body.day-mode .gmaps-shortcut-pill span,
-body.sunlight-mode .gmaps-shortcut-pill span {
-  color: #0f172a !important;
-}
-
-/* 4. Category Filter Chips */
-body.day-mode .gmaps-chip,
-body.sunlight-mode .gmaps-chip {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border: 1.5px solid #cbd5e1 !important;
-  color: #1e293b !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
-}
-
-body.day-mode .gmaps-chip:hover,
-body.sunlight-mode .gmaps-chip:hover {
-  background: #ffffff !important;
-  border-color: #0284c7 !important;
-  color: #0284c7 !important;
-}
-
-/* 5. Google Maps Bottom Place Sheet */
-body.day-mode #gmaps-place-sheet .glass-card,
-body.sunlight-mode #gmaps-place-sheet .glass-card {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border: 1.5px solid #cbd5e1 !important;
-  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.25) !important;
-  color: #0f172a !important;
-}
-
-body.day-mode #gmaps-sheet-title,
-body.sunlight-mode #gmaps-sheet-title {
-  color: #0f172a !important;
-}
-
-body.day-mode #gmaps-sheet-desc,
-body.sunlight-mode #gmaps-sheet-desc {
-  color: #475569 !important;
-}
-
-body.day-mode #gmaps-sheet-region,
-body.sunlight-mode #gmaps-sheet-region {
-  color: #64748b !important;
-}
-
-body.day-mode #gmaps-sheet-eta-box,
-body.sunlight-mode #gmaps-sheet-eta-box {
-  color: #334155 !important;
-}
-
-body.day-mode #gmaps-sheet-eta-box .text-slate-300,
-body.sunlight-mode #gmaps-sheet-eta-box .text-slate-300 {
-  color: #334155 !important;
-}
-
-body.day-mode #gmaps-sheet-btn-route,
-body.sunlight-mode #gmaps-sheet-btn-route,
-body.day-mode #gmaps-sheet-btn-add,
-body.sunlight-mode #gmaps-sheet-btn-add,
-body.day-mode #gmaps-sheet-btn-fav,
-body.sunlight-mode #gmaps-sheet-btn-fav,
-body.day-mode #gmaps-sheet-btn-details,
-body.sunlight-mode #gmaps-sheet-btn-details {
-  background: #f1f5f9 !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #1e293b !important;
-}
-
-body.day-mode #gmaps-sheet-btn-route:hover,
-body.sunlight-mode #gmaps-sheet-btn-route:hover,
-body.day-mode #gmaps-sheet-btn-add:hover,
-body.sunlight-mode #gmaps-sheet-btn-add:hover,
-body.day-mode #gmaps-sheet-btn-fav:hover,
-body.sunlight-mode #gmaps-sheet-btn-fav:hover {
-  background: #e2e8f0 !important;
-}
-
-/* 6. Alternative Route Selector Container */
-body.day-mode #gmaps-route-selector-container .glass-card,
-body.sunlight-mode #gmaps-route-selector-container .glass-card {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border: 1.5px solid #cbd5e1 !important;
-  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.25) !important;
-  color: #0f172a !important;
-}
-
-body.day-mode #gmaps-route-alt-count-title,
-body.sunlight-mode #gmaps-route-alt-count-title {
-  color: #0f172a !important;
-}
-
-body.day-mode .gmaps-route-card,
-body.sunlight-mode .gmaps-route-card {
-  background: #f8fafc !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-body.day-mode .gmaps-route-card .text-white,
-body.sunlight-mode .gmaps-route-card .text-white {
-  color: #0f172a !important;
-}
-
-body.day-mode .gmaps-route-card .text-slate-400,
-body.sunlight-mode .gmaps-route-card .text-slate-400 {
-  color: #64748b !important;
-}
-
-body.day-mode .gmaps-route-card.active,
-body.sunlight-mode .gmaps-route-card.active {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(2, 132, 199, 0.22)) !important;
-  border-color: #0284c7 !important;
-  box-shadow: 0 8px 24px -4px rgba(2, 132, 199, 0.3) !important;
-}
-
-/* 7. Home/Work Setup Modal */
-body.day-mode #rotam-set-special-modal .glass-card,
-body.sunlight-mode #rotam-set-special-modal .glass-card {
-  background: #ffffff !important;
-  border: 1.5px solid #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-body.day-mode #set-special-title,
-body.sunlight-mode #set-special-title {
-  color: #0f172a !important;
-}
-
-body.day-mode #set-special-desc,
-body.sunlight-mode #set-special-desc {
-  color: #475569 !important;
-}
-
-/* 8. Floating Map Controls & Mobile Layers Popover */
+body.day-mode .rotam-discovery-dock,
 body.day-mode #floating-map-controls .glass-panel,
-body.sunlight-mode #floating-map-controls .glass-panel,
-body.day-mode #mobile-layers-popover,
-body.sunlight-mode #mobile-layers-popover,
-body.day-mode #map-hint,
-body.sunlight-mode #map-hint {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
-  color: #0f172a !important;
-}
-
-body.day-mode #map-hint span,
-body.sunlight-mode #map-hint span {
-  color: #1e293b !important;
-}
-
-body.day-mode #floating-map-controls .glass-panel button,
-body.sunlight-mode #floating-map-controls .glass-panel button,
-body.day-mode #floating-map-controls #desktop-active-layer-name,
-body.sunlight-mode #floating-map-controls #desktop-active-layer-name {
-  color: #0f172a !important;
-}
-
-body.day-mode #floating-map-controls .h-4.w-px,
-body.sunlight-mode #floating-map-controls .h-4.w-px {
-  background-color: #cbd5e1 !important;
-}
-
 body.day-mode #desktop-layers-accordion,
-body.sunlight-mode #desktop-layers-accordion {
-  background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15) !important;
-  color: #0f172a !important;
+body.day-mode #mobile-layers-popover,
+body.day-mode #map-hint {
+  background: rgba(10, 15, 28, 0.92) !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.38) !important;
+  box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.42) !important;
 }
 
-body.day-mode #desktop-layers-accordion .bg-slate-950\/70,
-body.sunlight-mode #desktop-layers-accordion .bg-slate-950\/70 {
-  background: #f8fafc !important;
-  border-color: #e2e8f0 !important;
+body.day-mode #gmaps-search-dropdown {
+  background: rgba(10, 15, 28, 0.97) !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.4) !important;
+  box-shadow: 0 18px 42px -8px rgba(0, 0, 0, 0.5) !important;
 }
 
-body.day-mode #desktop-layers-accordion button,
-body.sunlight-mode #desktop-layers-accordion button {
-  color: #0f172a !important;
+body.day-mode #gmaps-place-sheet .glass-card,
+body.day-mode #gmaps-route-selector-container .glass-card,
+body.day-mode #rotam-staging-sheet .glass-card {
+  border: 1.5px solid rgba(245, 158, 11, 0.35) !important;
+  box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.45) !important;
 }
 
-body.day-mode .tile-btn,
-body.sunlight-mode .tile-btn,
-body.day-mode #mobile-layers-popover button,
-body.sunlight-mode #mobile-layers-popover button {
-  color: #334155 !important;
-}
-
-body.day-mode .tile-btn:hover,
-body.sunlight-mode .tile-btn:hover,
-body.day-mode #mobile-layers-popover button:hover,
-body.sunlight-mode #mobile-layers-popover button:hover {
-  background: #f1f5f9 !important;
-  color: #0f172a !important;
-}
-
-/* 9. Dropdown Inner Panels & Sub-elements */
-body.day-mode #gmaps-search-dropdown .bg-slate-950\/70,
-body.sunlight-mode #gmaps-search-dropdown .bg-slate-950\/70 {
-  background: #f8fafc !important;
-  border-bottom-color: #e2e8f0 !important;
-}
-
-body.day-mode #gmaps-search-dropdown .text-amber-400,
-body.sunlight-mode #gmaps-search-dropdown .text-amber-400 {
-  color: #b45309 !important;
-}
-
-body.day-mode #gmaps-search-dropdown .text-amber-300,
-body.sunlight-mode #gmaps-search-dropdown .text-amber-300 {
-  color: #92400e !important;
-}
-
-body.day-mode #gmaps-search-dropdown .text-cyan-400,
-body.sunlight-mode #gmaps-search-dropdown .text-cyan-400 {
-  color: #0284c7 !important;
-}
-
-body.day-mode #gmaps-search-dropdown .text-slate-400,
-body.sunlight-mode #gmaps-search-dropdown .text-slate-400 {
-  color: #475569 !important;
-}
-
-body.day-mode #gmaps-search-dropdown .divide-slate-800\/60 > *,
-body.sunlight-mode #gmaps-search-dropdown .divide-slate-800\/60 > * {
-  border-color: #f1f5f9 !important;
-}
-
-body.day-mode #gmaps-search-dropdown .divide-slate-800\/80 > *,
-body.sunlight-mode #gmaps-search-dropdown .divide-slate-800\/80 > * {
-  border-color: #f1f5f9 !important;
+/* Outdoor Sunlight High-Contrast Boost */
+body.sunlight-mode .gmaps-search-box,
+body.sunlight-mode .rotam-discovery-dock,
+body.sunlight-mode #floating-map-controls .glass-panel {
+  background: #050811 !important;
+  border: 2px solid #facc15 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6) !important;
 }
 
 /* ==========================================
@@ -2515,48 +2184,6 @@ body.sunlight-mode #gmaps-search-dropdown .divide-slate-800\/80 > * {
 .hub-tab-btn {
   user-select: none;
   cursor: pointer;
-}
-
-body.day-mode #rotam-staging-sheet .glass-card,
-body.sunlight-mode #rotam-staging-sheet .glass-card {
-  background: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.25) !important;
-}
-
-body.day-mode #rotam-staging-sheet h3,
-body.sunlight-mode #rotam-staging-sheet h3,
-body.day-mode #rotam-staging-sheet #staging-route-dist,
-body.sunlight-mode #rotam-staging-sheet #staging-route-dist {
-  color: #0f172a !important;
-}
-
-body.day-mode #rotam-staging-sheet .bg-slate-950\/70,
-body.sunlight-mode #rotam-staging-sheet .bg-slate-950\/70 {
-  background: #f1f5f9 !important;
-  border-color: #e2e8f0 !important;
-}
-
-body.day-mode #modal-driver-hub .bg-slate-900,
-body.sunlight-mode #modal-driver-hub .bg-slate-900 {
-  background: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-body.day-mode #modal-driver-hub .bg-slate-950\/80,
-body.sunlight-mode #modal-driver-hub .bg-slate-950\/80 {
-  background: #f8fafc !important;
-  border-color: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-
-body.day-mode #modal-driver-hub h3,
-body.sunlight-mode #modal-driver-hub h3,
-body.day-mode #modal-driver-hub span.text-white,
-body.sunlight-mode #modal-driver-hub span.text-white {
-  color: #0f172a !important;
 }
 
 /* ==========================================================================

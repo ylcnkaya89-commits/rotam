@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v116 (Fix Live Navigation Riding Tools Popover Stacking & Layer/POI Handlers)
-const CACHE_NAME = 'rotam-cache-v116';
+// Rotam PWA Service Worker - v117 (ROTAM Distinct Touring Cockpit Visual Identity)
+const CACHE_NAME = 'rotam-cache-v117';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 

@@ -115,7 +115,7 @@
   </div>
 
   <!-- TOP NAVIGATION & OMNI SEARCH BAR -->
-  <header id="app-header" class="relative z-[1200] shrink-0 w-full bg-slate-900/95 border-b border-slate-800/80 backdrop-blur-xl">
+  <header id="app-header" class="relative z-[1200] shrink-0 w-full bg-slate-950/95 border-b border-amber-500/25 backdrop-blur-xl shadow-lg shadow-black/40">
     <div class="h-14 sm:h-16 px-2.5 sm:px-4 flex items-center justify-between max-w-full gap-2">
       <!-- 1. Sol: Logo & Başlık -->
       <div class="flex items-center space-x-2 cursor-pointer shrink-0" onclick="showHomepagePlanner()">
@@ -130,10 +130,10 @@
         </div>
       </div>
 
-      <!-- 2. Orta: Floating Omni-Search Kapsülü -->
+      <!-- 2. Orta: ROTAM Komuta & Arama Çubuğu -->
       <div class="flex-1 max-w-xl mx-auto relative min-w-0">
-        <div class="gmaps-search-box rounded-2xl flex items-center px-2.5 sm:px-3 py-1.5 sm:py-2 space-x-2 text-white">
-          <i data-lucide="search" class="w-4 h-4 text-brand-400 shrink-0"></i>
+        <div class="gmaps-search-box rounded-xl flex items-center px-2.5 sm:px-3 py-1.5 sm:py-2 space-x-2 text-white">
+          <i data-lucide="search" class="w-4 h-4 text-amber-400 shrink-0"></i>
           
           <!-- Search Input -->
           <div class="flex-1 min-w-0 relative">
@@ -850,57 +850,57 @@
       <!-- LEAFLET HARİTA DİVİ -->
       <div id="map" class="w-full h-full dark-map"></div>
 
-      <!-- GOOGLE MAPS FLOATING QUICK DISCOVERY CHIPS & CATEGORIES (#gmaps-top-container) -->
-      <div id="gmaps-top-container" class="absolute top-2.5 left-2.5 right-2.5 sm:left-4 sm:right-4 z-[950] pointer-events-none flex flex-col space-y-2">
-        <!-- Primary Quick Discovery Chips Row -->
-        <div id="gmaps-category-chips" class="pointer-events-auto flex items-center space-x-1.5 py-1 overflow-x-auto no-scrollbar max-w-full">
+      <!-- ROTAM KEŞİF & TELEMETRİ DOCK ÇUBUĞU (#gmaps-top-container) -->
+      <div id="gmaps-top-container" class="absolute top-2.5 left-2.5 right-2.5 sm:left-4 sm:right-4 z-[950] pointer-events-none flex flex-col items-start space-y-2">
+        <!-- Segmented Touring Discovery Dock -->
+        <div id="gmaps-category-chips" class="rotam-discovery-dock pointer-events-auto inline-flex items-center space-x-1 overflow-x-auto no-scrollbar max-w-full">
           <!-- 1. Efsane Rotalar (14 Küratör Güzergah) -->
-          <button onclick="openPresetsModal()" class="gmaps-chip px-3 py-1.5 rounded-full text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 flex items-center space-x-1.5 shrink-0 active:scale-95 shadow-md" title="14 Küratör Motosiklet & Seyahat Rotası">
-            <span class="w-5 h-5 rounded-full bg-amber-500/20 flex items-center justify-center text-xs">🏍️</span>
+          <button onclick="openPresetsModal()" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold text-amber-300 bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 border border-amber-500/50 flex items-center space-x-1.5 shrink-0 active:scale-95 shadow-md" title="14 Küratör Motosiklet & Seyahat Rotası">
+            <span class="w-5 h-5 rounded-lg bg-amber-500/25 flex items-center justify-center text-xs">🏍️</span>
             <span data-i18n="gmaps_chip_legendary">Efsane Rotalar</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-amber-500/30 text-amber-200">14</span>
+            <span class="px-1.5 py-0.2 rounded-md text-[9px] font-black bg-amber-500 text-slate-950">14</span>
           </button>
 
           <!-- 2. Benzin & Şarj -->
-          <button onclick="quickFilterCategory('fuel')" id="gmaps-chip-fuel" data-cat="fuel" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-slate-200 flex items-center space-x-1.5 shrink-0 active:scale-95" title="Akaryakıt & EV Şarj">
-            <span class="w-5 h-5 rounded-full bg-cyan-500/20 flex items-center justify-center text-xs">⛽</span>
+          <button onclick="quickFilterCategory('fuel')" id="gmaps-chip-fuel" data-cat="fuel" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 flex items-center space-x-1.5 shrink-0 active:scale-95" title="Akaryakıt & EV Şarj">
+            <span class="w-5 h-5 rounded-lg bg-cyan-500/20 flex items-center justify-center text-xs">⛽</span>
             <span data-i18n="gmaps_chip_fuel">Benzin</span>
           </button>
 
           <!-- 3. Motosiklet & Araç Servisi, Tamirci, Lastikçi -->
-          <button onclick="quickFilterCategory('service')" id="gmaps-chip-service" data-cat="service" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-slate-200 flex items-center space-x-1.5 shrink-0 active:scale-95" title="Motosiklet & Araç Servisi, Lastikçi, Yol Yardım">
-            <span class="w-5 h-5 rounded-full bg-orange-500/20 flex items-center justify-center text-xs">🔧</span>
+          <button onclick="quickFilterCategory('service')" id="gmaps-chip-service" data-cat="service" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 flex items-center space-x-1.5 shrink-0 active:scale-95" title="Motosiklet & Araç Servisi, Lastikçi, Yol Yardım">
+            <span class="w-5 h-5 rounded-lg bg-orange-500/20 flex items-center justify-center text-xs">🔧</span>
             <span data-i18n="gmaps_chip_service">Tamir & Servis</span>
           </button>
 
           <!-- 4. Mola & Kafe -->
-          <button onclick="quickFilterCategory('gastronomy')" id="gmaps-chip-rest" data-cat="gastronomy" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-slate-200 flex items-center space-x-1.5 shrink-0 active:scale-95" title="Mola Yerleri & Kafe">
-            <span class="w-5 h-5 rounded-full bg-rose-500/20 flex items-center justify-center text-xs">☕</span>
+          <button onclick="quickFilterCategory('gastronomy')" id="gmaps-chip-rest" data-cat="gastronomy" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 flex items-center space-x-1.5 shrink-0 active:scale-95" title="Mola Yerleri & Kafe">
+            <span class="w-5 h-5 rounded-lg bg-rose-500/20 flex items-center justify-center text-xs">☕</span>
             <span data-i18n="gmaps_chip_rest">Mola</span>
           </button>
 
           <!-- 5. Tarihi Yerler & Antik Kent -->
-          <button onclick="quickFilterCategory('historic')" id="gmaps-chip-historic" data-cat="historic" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-slate-200 flex items-center space-x-1.5 shrink-0 active:scale-95" title="Tarihi Yerler & Antik Kentler">
-            <span class="w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center text-xs">🏛️</span>
+          <button onclick="quickFilterCategory('historic')" id="gmaps-chip-historic" data-cat="historic" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 flex items-center space-x-1.5 shrink-0 active:scale-95" title="Tarihi Yerler & Antik Kentler">
+            <span class="w-5 h-5 rounded-lg bg-indigo-500/20 flex items-center justify-center text-xs">🏛️</span>
             <span data-i18n="gmaps_chip_historic">Tarih</span>
           </button>
 
           <!-- 6. Canlı Konvoy Sürüşü -->
-          <button onclick="RotamConvoy.openModal()" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/40 flex items-center space-x-1.5 shrink-0 active:scale-95 shadow-sm" title="Canlı Grup Sürüşü (Konvoy)">
-            <span class="w-5 h-5 rounded-full bg-cyan-500/20 flex items-center justify-center text-xs">👥</span>
+          <button onclick="RotamConvoy.openModal()" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold text-cyan-300 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 flex items-center space-x-1.5 shrink-0 active:scale-95 shadow-sm" title="Canlı Grup Sürüşü (Konvoy)">
+            <span class="w-5 h-5 rounded-lg bg-cyan-500/20 flex items-center justify-center text-xs">👥</span>
             <span data-i18n="gmaps_chip_convoy">Konvoy</span>
           </button>
 
           <!-- 7. Akordiyon / Tüm Kategorileri Genişlet Butonu -->
-          <button id="btn-categories-accordion-toggle" onclick="toggleCategoriesAccordion()" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-slate-300 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 flex items-center space-x-1.5 shrink-0 active:scale-95 transition-all" title="Tüm Keşif & Mola Kategorileri">
-            <span class="w-5 h-5 rounded-full bg-slate-800 flex items-center justify-center text-xs">📂</span>
+          <button id="btn-categories-accordion-toggle" onclick="toggleCategoriesAccordion()" class="gmaps-chip px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold text-slate-200 bg-slate-800/90 hover:bg-slate-700 border border-slate-600/80 flex items-center space-x-1.5 shrink-0 active:scale-95 transition-all" title="Tüm Keşif & Mola Kategorileri">
+            <span class="w-5 h-5 rounded-lg bg-slate-700/80 flex items-center justify-center text-xs">🧭</span>
             <span id="category-accordion-btn-text" data-i18n="gmaps_chip_explore">Keşfet</span>
-            <span id="category-active-count-badge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-500 text-slate-950">0</span>
-            <i id="category-accordion-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"></i>
+            <span id="category-active-count-badge" class="hidden px-1.5 py-0.2 rounded-md text-[10px] font-bold bg-amber-500 text-slate-950">0</span>
+            <i id="category-accordion-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-amber-400 transition-transform duration-200"></i>
           </button>
 
           <!-- 8. Filtreleri Temizle Butonu (Aktif filtre olunca görünür) -->
-          <button id="btn-clear-category-filters" onclick="clearAllCategoryFilters()" class="hidden gmaps-chip px-2.5 py-1.5 rounded-full text-xs font-semibold text-rose-300 bg-rose-950/70 hover:bg-rose-900/90 border border-rose-500/40 flex items-center space-x-1 shrink-0 active:scale-95 transition-all" title="Filtreleri Temizle">
+          <button id="btn-clear-category-filters" onclick="clearAllCategoryFilters()" class="hidden gmaps-chip px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-300 bg-rose-950/70 hover:bg-rose-900/90 border border-rose-500/40 flex items-center space-x-1 shrink-0 active:scale-95 transition-all" title="Filtreleri Temizle">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
             <span class="text-[11px]">Temizle</span>
           </button>
@@ -1139,8 +1139,8 @@
 
           <!-- Alt Buton: Canlı Sürüşü Başlat -->
           <div class="flex items-center space-x-2 pt-1 border-t border-slate-800/80">
-            <button onclick="startLiveRide()" class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-600 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-white text-xs sm:text-sm font-black flex items-center justify-center space-x-2 shadow-xl shadow-emerald-600/35 active:scale-95 transition-all border border-emerald-400/40">
-              <i data-lucide="play" class="w-4 h-4 fill-white text-white"></i>
+            <button onclick="startLiveRide()" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-400 hover:to-amber-400 text-slate-950 text-xs sm:text-sm font-black flex items-center justify-center space-x-2 shadow-xl shadow-orange-600/35 active:scale-95 transition-all border border-amber-300/60">
+              <i data-lucide="play" class="w-4 h-4 fill-slate-950 text-slate-950"></i>
               <span class="tracking-wider" data-i18n="btn_start_live_ride">SEÇİLİ ROTAYI BAŞLAT</span>
             </button>
             <button onclick="openInGoogleMaps()" class="py-3 px-3 bg-slate-800 hover:bg-slate-700 text-emerald-400 rounded-2xl text-xs font-bold border border-slate-700 flex items-center space-x-1 active:scale-95 transition-all shadow-md" title="Google Maps'e Aktar">
@@ -1197,10 +1197,10 @@
 
           <!-- BÜYÜK VE NET HERO AKSİYON: SÜRÜŞÜ BAŞLAT -->
           <div class="pt-1">
-            <button onclick="startLiveRideFromStaging()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-white text-sm sm:text-base font-black flex items-center justify-center space-x-2.5 shadow-xl shadow-emerald-600/35 active:scale-[0.98] transition-all border border-emerald-300/40">
-              <i data-lucide="play" class="w-5 h-5 fill-white text-white"></i>
+            <button onclick="startLiveRideFromStaging()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-400 hover:to-amber-400 text-slate-950 text-sm sm:text-base font-black flex items-center justify-center space-x-2.5 shadow-xl shadow-orange-600/35 active:scale-[0.98] transition-all border border-amber-300/60">
+              <i data-lucide="play" class="w-5 h-5 fill-slate-950 text-slate-950"></i>
               <span class="tracking-wider uppercase" data-i18n="staging_btn_start">SÜRÜŞÜ BAŞLAT</span>
-              <span class="text-[10px] bg-white/20 text-white px-2 py-0.5 rounded-full font-bold ml-1">CANLI HUD</span>
+              <span class="text-[10px] bg-slate-950/20 text-slate-950 px-2 py-0.5 rounded-md font-extrabold ml-1">ROTAM HUD</span>
             </button>
           </div>
 
@@ -1369,47 +1369,47 @@
             </div>
           </div>
 
-          <!-- Manevra Kartı -->
-          <div class="gmaps-maneuver-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 text-white shadow-2xl relative overflow-hidden">
+          <!-- Manevra Kartı (ROTAM Telemetry HUD) -->
+          <div class="gmaps-maneuver-card rounded-2xl p-3.5 sm:p-4 text-white shadow-2xl relative overflow-hidden">
             <div class="flex items-center space-x-3 sm:space-x-4">
               <!-- Sol: Büyük Yön / Dönüş Oku -->
-              <div class="w-13 h-13 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-950/40 backdrop-blur-md">
-                <span id="live-nav-maneuver-icon" class="text-3xl sm:text-4xl font-black text-white leading-none drop-shadow">↑</span>
+              <div class="w-13 h-13 sm:w-16 sm:h-16 rounded-xl bg-amber-500/15 border border-amber-500/50 flex items-center justify-center shrink-0 shadow-lg shadow-orange-950/50 backdrop-blur-md">
+                <span id="live-nav-maneuver-icon" class="text-3xl sm:text-4xl font-black text-amber-400 leading-none drop-shadow">↑</span>
               </div>
 
               <!-- Orta/Sağ: Mesafe ve Sokak/Cadde İsmi -->
               <div class="flex-1 min-w-0 flex flex-col justify-center">
                 <div class="flex items-baseline space-x-1.5">
-                  <span id="live-nav-maneuver-dist" class="text-2xl sm:text-3xl font-black tracking-tight text-white">-- m</span>
-                  <span id="live-nav-maneuver-suffix" class="text-xs sm:text-sm font-bold text-emerald-200 tracking-wider">sonra</span>
+                  <span id="live-nav-maneuver-dist" class="text-2xl sm:text-3xl font-black tracking-tight text-amber-400 font-mono">-- m</span>
+                  <span id="live-nav-maneuver-suffix" class="text-xs sm:text-sm font-bold text-amber-200/90 tracking-wider">sonra</span>
                 </div>
                 <h2 id="live-nav-street-name" class="text-base sm:text-lg font-black text-white truncate leading-snug tracking-tight">Rota Başlatılıyor...</h2>
-                <p id="live-nav-street-sub" class="text-xs text-emerald-100/90 truncate font-medium">yönüne doğru</p>
+                <p id="live-nav-street-sub" class="text-xs text-slate-300 truncate font-medium">yönüne doğru</p>
               </div>
 
               <!-- Sağ Köşe: GPS Modu Rozeti -->
               <div class="shrink-0 self-start">
-                <span id="live-nav-mode-badge" class="inline-flex items-center space-x-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/40 text-emerald-300 border border-emerald-400/30">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <span id="live-nav-mode-badge" class="inline-flex items-center space-x-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-950/80 text-amber-300 border border-amber-500/35 font-mono">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
                   <span id="live-nav-mode-text" data-i18n="live_nav_gps">GPS Canlı</span>
                 </span>
               </div>
             </div>
 
             <!-- Şerit Yönlendirmesi (Lane Guidance) -->
-            <div id="live-nav-lanes-bar" class="hidden mt-2.5 pt-2 border-t border-white/15 flex items-center space-x-1.5 justify-start">
-              <span class="text-[9px] font-bold text-emerald-200/80 uppercase tracking-wider mr-1">ŞERİT:</span>
+            <div id="live-nav-lanes-bar" class="hidden mt-2.5 pt-2 border-t border-slate-700/70 flex items-center space-x-1.5 justify-start">
+              <span class="text-[9px] font-bold text-amber-400/90 uppercase tracking-wider mr-1">ŞERİT:</span>
               <div id="live-nav-lanes-container" class="flex items-center space-x-1"></div>
             </div>
 
             <!-- Sonraki Manevra Bilgi Şeridi ("Sonra ↱") -->
-            <div id="live-nav-next-step-pill" class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between text-xs text-emerald-100">
+            <div id="live-nav-next-step-pill" class="mt-2.5 pt-2 border-t border-slate-700/70 flex items-center justify-between text-xs text-slate-200">
               <div class="flex items-center space-x-2 truncate">
-                <span class="font-bold text-emerald-300 uppercase text-[10px] tracking-wider" data-i18n="live_nav_then">Sonra</span>
-                <span id="live-nav-sub-arrow" class="font-bold text-white text-base leading-none">↱</span>
+                <span class="font-bold text-amber-400 uppercase text-[10px] tracking-wider" data-i18n="live_nav_then">Sonra</span>
+                <span id="live-nav-sub-arrow" class="font-bold text-amber-300 text-base leading-none">↱</span>
                 <span id="live-nav-sub-street" class="truncate font-semibold text-white">İlerideki Cadde</span>
               </div>
-              <div class="text-[10px] text-emerald-200/80 shrink-0 ml-2 font-mono" id="live-nav-sub-dist">1.2 km</div>
+              <div class="text-[10px] text-cyan-300 shrink-0 ml-2 font-mono font-bold" id="live-nav-sub-dist">1.2 km</div>
             </div>
           </div>
 
@@ -1504,10 +1504,10 @@
           </div>
         </div>
 
-        <!-- SAĞ ÜST/ORTA YÜZEN ARAÇ ÇUBUĞU (GOOGLE MAPS FLOATING TOOLBAR) -->
+        <!-- SAĞ ÜST/ORTA YÜZEN ARAÇ ÇUBUĞU (ROTAM TOURING TOOLBAR) -->
         <div id="live-nav-right-toolbar" class="hud-interactive absolute right-3 sm:right-5 top-28 sm:top-32 flex flex-col items-center space-y-2.5 z-30 pointer-events-auto">
           <!-- 1. Pusula / Yön (Tıklayınca Kuzey / Sürüş Yönü Değişir) -->
-          <button id="live-nav-btn-compass" onclick="LiveNavigation.toggleCompassOrientation()" class="w-12 h-12 rounded-full gmaps-tool-btn flex items-center justify-center cursor-pointer active:scale-95 transition-all text-white shadow-xl" title="Pusula / Yön Modu">
+          <button id="live-nav-btn-compass" onclick="LiveNavigation.toggleCompassOrientation()" class="w-12 h-12 rounded-2xl gmaps-tool-btn flex items-center justify-center cursor-pointer active:scale-95 transition-all text-white shadow-xl" title="Pusula / Yön Modu">
             <div id="live-nav-compass-needle" class="w-6 h-6 flex items-center justify-center transition-transform duration-300">
               <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none">
                 <!-- Kuzey İğnesi (Kırmızı) -->
@@ -1522,37 +1522,37 @@
           </button>
 
           <!-- 2. Sesli Rehber (Hoparlör Açık/Kapalı) -->
-          <button id="live-nav-voice-btn" onclick="LiveNavigation.toggleVoice()" class="w-12 h-12 rounded-full gmaps-tool-btn flex items-center justify-center cursor-pointer active:scale-95 transition-all text-emerald-400 hover:text-emerald-300 shadow-xl" title="Sesli Yönlendirme">
+          <button id="live-nav-voice-btn" onclick="LiveNavigation.toggleVoice()" class="w-12 h-12 rounded-2xl gmaps-tool-btn flex items-center justify-center cursor-pointer active:scale-95 transition-all text-amber-400 hover:text-amber-300 shadow-xl" title="Sesli Yönlendirme">
             <i id="live-nav-voice-icon" data-lucide="volume-2" class="w-5 h-5"></i>
           </button>
 
           <!-- 3. Güneş & Açık Hava Yüksek Kontrast Modu (Mobilde 3-Nokta Menüsünde, Geniş Ekranda Doğrudan Çubukta) -->
-          <button id="live-nav-btn-sun" onclick="RotamDisplay.toggleSunlightMode()" class="hidden md:flex w-12 h-12 rounded-full gmaps-tool-btn items-center justify-center cursor-pointer active:scale-95 transition-all text-amber-300 hover:text-amber-200 shadow-xl border border-amber-500/30" title="Güneş & Açık Hava Yüksek Kontrast Modu">
+          <button id="live-nav-btn-sun" onclick="RotamDisplay.toggleSunlightMode()" class="hidden md:flex w-12 h-12 rounded-2xl gmaps-tool-btn items-center justify-center cursor-pointer active:scale-95 transition-all text-amber-300 hover:text-amber-200 shadow-xl border border-amber-500/30" title="Güneş & Açık Hava Yüksek Kontrast Modu">
             <span class="text-lg">☀️</span>
           </button>
 
           <!-- 4. Navigasyon Zoom In (+) & Zoom Out (-) & Genel Bakış Kapsülü (Mobilde çimdikle/jestle zoom kullanılır, geniş ekranda görünür) -->
-          <div id="live-nav-zoom-control-pill" class="hidden md:flex flex-col items-center bg-slate-900/95 border border-slate-700/80 rounded-2xl shadow-2xl p-1 space-y-1 backdrop-blur-xl">
+          <div id="live-nav-zoom-control-pill" class="hidden md:flex flex-col items-center bg-slate-950/95 border border-amber-500/30 rounded-2xl shadow-2xl p-1 space-y-1 backdrop-blur-xl">
             <!-- Zoom In (+) -->
-            <button id="live-nav-btn-zoom-in" onclick="LiveNavigation.zoomIn()" class="w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-white flex items-center justify-center cursor-pointer transition-all shadow-sm" title="Yaklaş (+)">
+            <button id="live-nav-btn-zoom-in" onclick="LiveNavigation.zoomIn()" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white flex items-center justify-center cursor-pointer transition-all shadow-sm" title="Yaklaş (+)">
               <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
             </button>
             <div class="w-6 h-px bg-slate-700/70"></div>
             <!-- Zoom Out (-) -->
-            <button id="live-nav-btn-zoom-out" onclick="LiveNavigation.zoomOut()" class="w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-white flex items-center justify-center cursor-pointer transition-all shadow-sm" title="Uzaklaş (-)">
+            <button id="live-nav-btn-zoom-out" onclick="LiveNavigation.zoomOut()" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white flex items-center justify-center cursor-pointer transition-all shadow-sm" title="Uzaklaş (-)">
               <i data-lucide="minus" class="w-4 h-4 stroke-[2.5]"></i>
             </button>
             <div class="w-6 h-px bg-slate-700/70"></div>
             <!-- Rota Genel Bakış / Hızlı Tüm Rota -->
-            <button id="live-nav-btn-overview-quick" onclick="LiveNavigation.toggleOverviewOrRecenter()" class="w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-sky-400 hover:text-sky-300 flex items-center justify-center cursor-pointer transition-all shadow-sm" title="Rota Genel Bakış (Tüm Rota)">
+            <button id="live-nav-btn-overview-quick" onclick="LiveNavigation.toggleOverviewOrRecenter()" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-amber-400 hover:text-amber-300 flex items-center justify-center cursor-pointer transition-all shadow-sm" title="Rota Genel Bakış (Tüm Rota)">
               <i id="live-nav-quick-overview-icon" data-lucide="map" class="w-4 h-4"></i>
             </button>
           </div>
 
           <!-- 5. Diğer Araçlar & Menü Popover -->
           <div class="relative">
-            <button id="live-nav-btn-tools" onclick="event.stopPropagation(); LiveNavigation.toggleToolsPopover(undefined, event);" class="w-12 h-12 rounded-full gmaps-tool-btn flex items-center justify-center cursor-pointer active:scale-90 transition-all text-slate-200 hover:text-white shadow-xl border border-slate-600/50 touch-manipulation pointer-events-auto" title="Sürüş Menüsü & Araçlar">
-              <i data-lucide="more-vertical" class="w-5 h-5 pointer-events-none"></i>
+            <button id="live-nav-btn-tools" onclick="event.stopPropagation(); LiveNavigation.toggleToolsPopover(undefined, event);" class="w-12 h-12 rounded-2xl gmaps-tool-btn flex items-center justify-center cursor-pointer active:scale-90 transition-all text-amber-300 hover:text-white shadow-xl border border-amber-500/45 touch-manipulation pointer-events-auto" title="Sürüş Menüsü & Araçlar">
+              <i data-lucide="sliders-horizontal" class="w-5 h-5 pointer-events-none"></i>
             </button>
           </div>
         </div>
@@ -1572,32 +1572,33 @@
           </div>
         </div>
 
-        <!-- ALT GOOGLE MAPS KOKPİT ÇEKMECESİ (#live-nav-bottom-cockpit) -->
-        <div id="live-nav-bottom-cockpit-container" class="hud-interactive w-full max-w-xl mx-auto pointer-events-auto z-30">
-          <div class="gmaps-bottom-cockpit rounded-t-3xl pt-2 pb-5 px-4 sm:px-6 flex flex-col text-white shadow-2xl">
-            <!-- Üst Çekmece Çubuğu -->
-            <div class="w-10 h-1 bg-slate-600/70 rounded-full mx-auto mb-2.5"></div>
-
+        <!-- ALT ROTAM YÜZEN KOKPİT KONSOLU (#live-nav-bottom-cockpit) -->
+        <div id="live-nav-bottom-cockpit-container" class="hud-interactive w-full max-w-xl mx-auto pointer-events-auto z-30 mb-1 sm:mb-2">
+          <div class="gmaps-bottom-cockpit rounded-2xl py-3 px-4 sm:px-5 flex flex-col text-white shadow-2xl">
             <!-- Kokpit Ana Satırı: Süre, Kalan Mesafe • Varış Saati & Çıkış -->
             <div class="flex items-center justify-between gap-3">
               <!-- Sol: Kalan Süre, Kalan Km ve Tahmini Varış Saati (ETA) -->
-              <div class="flex flex-col min-w-0">
-                <div class="flex items-center space-x-1.5">
-                  <span id="live-nav-rem-time" class="text-2xl sm:text-3xl font-black text-emerald-400 tracking-tight drop-shadow-sm">-- dk.</span>
-                  <span class="text-emerald-400 text-lg">🍃</span>
+              <div class="flex items-center space-x-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center shrink-0 text-lg">
+                  🏁
                 </div>
-                <div class="flex items-center space-x-1.5 text-xs sm:text-sm font-semibold text-slate-300 mt-0.5">
-                  <span id="live-nav-rem-dist">-- km</span>
-                  <span class="text-slate-500">•</span>
-                  <span id="live-nav-eta-time" class="text-sky-300 font-mono">--:--</span>
+                <div class="flex flex-col min-w-0">
+                  <div class="flex items-baseline space-x-2">
+                    <span id="live-nav-rem-time" class="text-xl sm:text-2xl font-black text-amber-400 tracking-tight font-mono drop-shadow-sm">-- dk.</span>
+                    <span class="text-slate-600">•</span>
+                    <span id="live-nav-rem-dist" class="text-sm sm:text-base font-bold text-white font-mono">-- km</span>
+                  </div>
+                  <div class="flex items-center space-x-1.5 text-[11px] font-semibold text-slate-400">
+                    <span>Varış:</span>
+                    <span id="live-nav-eta-time" class="text-cyan-300 font-mono font-bold">--:--</span>
+                  </div>
                 </div>
               </div>
 
-              <!-- Sağ: Kırmızı ÇIKIŞ Butonu -->
+              <!-- Sağ: ROTAM Bitir Butonu -->
               <div class="flex items-center space-x-2 shrink-0">
-                <!-- Kırmızı Çıkış Butonu (Google Maps Red Exit Pill) -->
-                <button onclick="LiveNavigation.stop()" class="px-5 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 active:scale-95 text-white font-black text-xs sm:text-sm rounded-full shadow-lg shadow-red-600/50 border border-red-400/40 flex items-center space-x-1.5 transition-all cursor-pointer">
-                  <i data-lucide="x" class="w-4 h-4 stroke-[3]"></i>
+                <button onclick="LiveNavigation.stop()" class="px-4 sm:px-5 py-2.5 bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 active:scale-95 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-rose-600/40 border border-rose-400/40 flex items-center space-x-1.5 transition-all cursor-pointer">
+                  <i data-lucide="power" class="w-4 h-4 stroke-[2.5]"></i>
                   <span data-i18n="live_nav_exit">Çıkış</span>
                 </button>
               </div>
@@ -1783,10 +1784,11 @@
 
       <!-- HARİTA ÜSTÜ FLOATING KONTROLLER & AKORDİYON MENÜ (MASAÜSTÜ & TABLET) -->
       <div id="floating-map-controls" class="hidden sm:flex absolute top-14 right-3 sm:top-14 sm:right-4 z-[900] flex-col items-end">
-        <!-- Kompakt Cam Kapsül (Trigger Bar) -->
-        <div class="glass-panel p-1 rounded-2xl shadow-2xl flex items-center space-x-1 border border-slate-700/80 bg-slate-900/90 backdrop-blur-xl">
+        <!-- ROTAM Telemetri & Katman Kapsülü -->
+        <div class="glass-panel p-1 rounded-2xl shadow-2xl flex items-center space-x-1 border border-amber-500/30 bg-slate-950/90 backdrop-blur-xl">
           <!-- Hızlı Konum Butonu (1 Tıkla Konumuma Git) -->
-          <button id="btn-floating-locate" onclick="flyToCurrentLocation()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 flex items-center space-x-1.5 transition-all active:scale-95" title="Mevcut Konumuma Yaklaş">
+          <button id="btn-floating-locate" onclick="flyToCurrentLocation()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-cyan-300 hover:text-cyan-200 hover:bg-cyan-500/15 flex items-center space-x-1.5 transition-all active:scale-95" title="Mevcut Konumuma Yaklaş">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
             <i data-lucide="crosshair" class="w-3.5 h-3.5 text-cyan-400"></i>
             <span class="hidden md:inline" data-i18n="btn_locate_me">Konumum</span>
           </button>
