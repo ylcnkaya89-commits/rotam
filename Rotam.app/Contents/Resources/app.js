@@ -941,6 +941,11 @@ function proactivelyWarmUserLocation() {
     } else {
       notifyStartupLocation();
     }
+
+    // Start passive motion-triggered road focus watcher in background
+    if (typeof RotamMotionFocus !== 'undefined') {
+      RotamMotionFocus.start();
+    }
   };
 
   // Tier 1: High accuracy hardware GPS
@@ -966,6 +971,173 @@ function proactivelyWarmUserLocation() {
     { enableHighAccuracy: true, timeout: 9000, maximumAge: 10000 }
   );
 }
+
+// Shared Road Look-Ahead Projection Helper (places vehicle in lower third when moving)
+function computeRoadLookAhead(lat, lon, headingDeg, speedKmH, targetZoom, isRotating = false) {
+  if (!map || !speedKmH || speedKmH < 5 || typeof destinationPoint !== 'function') {
+    return [lat, lon];
+  }
+  try {
+    const zoom = targetZoom || (map.getZoom ? map.getZoom() : 17);
+    const metersPerPx = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / Math.pow(2, zoom);
+    const scaleFactor = isRotating ? 1.55 : 1.0;
+    const viewportH = (map.getSize && map.getSize().y) ? map.getSize().y : 680;
+    const desiredOffsetPx = Math.min(130, Math.max(45, (viewportH * 0.16) / scaleFactor));
+    const lookAheadM = desiredOffsetPx * metersPerPx;
+    return destinationPoint(lat, lon, lookAheadM, headingDeg || 0);
+  } catch (e) {
+    return [lat, lon];
+  }
+}
+
+// Passive Motion-Triggered Road Focus Controller (main map auto-focus when vehicle starts moving)
+const RotamMotionFocus = {
+  watchId: null,
+  lastCoord: null,
+  lastTimestamp: 0,
+  lastHeading: 0,
+  stationaryAnchor: null,
+  movingPings: 0,
+  isRoadFocused: false,
+  userPausedByDrag: false,
+  dragBound: false,
+
+  isUiBlocking() {
+    const blockingIds = [
+      'homepage-hero-overlay', 'modal-driver-hub', 'modal-presets',
+      'modal-admin', 'modal-discover', 'modal-user-auth'
+    ];
+    for (const id of blockingIds) {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains('hidden')) return true;
+    }
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar && window.innerWidth < 768 && !sidebar.classList.contains('hidden')) return true;
+    return false;
+  },
+
+  resumeOnLocate() {
+    this.userPausedByDrag = false;
+    this.isRoadFocused = true;
+  },
+
+  start() {
+    if (this.watchId !== null) return;
+    if (typeof navigator === 'undefined' || !navigator.geolocation) return;
+
+    if (map && !this.dragBound) {
+      map.on('dragstart', () => {
+        if (typeof LiveNavigation === 'undefined' || !LiveNavigation.isActive) {
+          this.userPausedByDrag = true;
+        }
+      });
+      this.dragBound = true;
+    }
+
+    this.watchId = navigator.geolocation.watchPosition(
+      (pos) => this.onPosition(pos),
+      () => {},
+      { enableHighAccuracy: true, maximumAge: 3000, timeout: 12000 }
+    );
+  },
+
+  onPosition(pos) {
+    if (typeof LiveNavigation !== 'undefined' && LiveNavigation.isActive) return;
+    if (state.userLocation && state.userLocation.isManual === true) return;
+
+    const rawLat = pos.coords.latitude;
+    const rawLon = pos.coords.longitude;
+    const acc = Math.round(pos.coords.accuracy || 15);
+    const now = pos.timestamp || Date.now();
+
+    let speedKmH = (pos.coords.speed !== null && !isNaN(pos.coords.speed) && pos.coords.speed >= 0)
+      ? (pos.coords.speed * 3.6)
+      : 0;
+
+    let heading = (pos.coords.heading !== null && !isNaN(pos.coords.heading))
+      ? pos.coords.heading
+      : this.lastHeading;
+
+    if (this.lastCoord && this.lastTimestamp > 0) {
+      const dt = Math.max(0.5, (now - this.lastTimestamp) / 1000);
+      const distM = haversineMeters(this.lastCoord[0], this.lastCoord[1], rawLat, rawLon);
+      if (!pos.coords.speed && acc <= 35 && distM >= 10) {
+        speedKmH = (distM / dt) * 3.6;
+      }
+      if ((pos.coords.heading === null || isNaN(pos.coords.heading)) && distM >= 8 && typeof calculateBearing === 'function') {
+        heading = calculateBearing(this.lastCoord[0], this.lastCoord[1], rawLat, rawLon);
+      }
+    }
+
+    if (!this.stationaryAnchor || acc <= 25) {
+      if (!this.stationaryAnchor) this.stationaryAnchor = [rawLat, rawLon];
+    }
+
+    // Road snap when an active route is displayed on the map
+    let displayLat = rawLat;
+    let displayLon = rawLon;
+    if (state.routeData?.geometry?.coordinates && typeof RotamGpsOptimizer !== 'undefined') {
+      const snap = RotamGpsOptimizer.snapToRoute(rawLat, rawLon, state.routeData.geometry.coordinates);
+      if (snap && snap.isSnapped) {
+        displayLat = snap.lat;
+        displayLon = snap.lon;
+        heading = snap.roadBearing || heading;
+      }
+    }
+
+    this.lastCoord = [rawLat, rawLon];
+    this.lastTimestamp = now;
+    this.lastHeading = heading || 0;
+
+    state.userLocation = {
+      lat: displayLat,
+      lon: displayLon,
+      accuracy: acc,
+      isManual: false,
+      isFallback: false,
+      name: state.userLocation?.name || '',
+      timestamp: now
+    };
+
+    if (map) {
+      showUserLocationPulseMarker(displayLat, displayLon, acc);
+    }
+
+    const anchorDist = this.stationaryAnchor
+      ? haversineMeters(this.stationaryAnchor[0], this.stationaryAnchor[1], rawLat, rawLon)
+      : 0;
+
+    const genuinelyMoving = (speedKmH >= 6 && acc <= 55) || (anchorDist >= 30 && speedKmH >= 4.5 && acc <= 40);
+
+    if (genuinelyMoving) {
+      this.movingPings++;
+    } else if (speedKmH < 2.5) {
+      this.movingPings = 0;
+      this.stationaryAnchor = [rawLat, rawLon];
+    }
+
+    // Trigger automatic road focus once movement starts (2 pings or clear >30m rollout)
+    if (map && !this.userPausedByDrag && !this.isUiBlocking() && (this.movingPings >= 2 || (anchorDist >= 30 && speedKmH >= 6))) {
+      const targetZoom = speedKmH > 80 ? 16 : 17;
+      const focusCoord = computeRoadLookAhead(displayLat, displayLon, heading, speedKmH, targetZoom, false);
+
+      if (!this.isRoadFocused) {
+        this.isRoadFocused = true;
+        map.flyTo(focusCoord, targetZoom, { duration: 0.95, easeLinearity: 0.25 });
+        const isEn = (window.state && window.state.lang === 'en');
+        if (typeof showToast === 'function') {
+          showToast(isEn ? '🛣️ Motion detected: Road focused automatically' : '🛣️ Hareket algılandı: Yol otomatik odaklandı', 'info');
+        }
+      } else {
+        if (Math.abs((map.getZoom ? map.getZoom() : targetZoom) - targetZoom) >= 1) {
+          map.setZoom(targetZoom, { animate: true });
+        }
+        map.panTo(focusCoord, { animate: true, duration: 0.6 });
+      }
+    }
+  }
+};
+window.RotamMotionFocus = RotamMotionFocus;
 
 // Map Floating Control: Fly to current location & zoom in at street level (zoom 18)
 let nonNavLocationMarker = null;
@@ -1049,6 +1221,10 @@ function flyToCurrentLocation() {
         }
       } else {
         showUserLocationPulseMarker(lat, lon, acc);
+        if (typeof RotamMotionFocus !== 'undefined') {
+          RotamMotionFocus.resumeOnLocate();
+          RotamMotionFocus.start();
+        }
       }
 
       // Reverse-geocode in real-time to save the exact street/district and persist
@@ -13513,6 +13689,7 @@ const LiveNavigation = {
     this.currentStepIndex = 0;
     this.compassMode = 'heading';
     this.isOverviewMode = false;
+    this._wasMoving = false;
     this.steps = [];
 
     // Show Live HUD overlay
@@ -13627,6 +13804,7 @@ const LiveNavigation = {
     this.currentStepIndex = 0;
     this.compassMode = 'heading';
     this.isOverviewMode = false;
+    this._wasMoving = false;
     this.initRouteSteps();
 
     // Find active step if starting mid-route, otherwise start at 0
@@ -13761,6 +13939,7 @@ const LiveNavigation = {
     this.toggleToolsPopover(false);
     this.isOverviewMode = false;
     this.isManualZoom = false;
+    this._wasMoving = false;
     this.manualZoomLevel = null;
     this.programmaticZooming = false;
     this.steps = [];
@@ -14148,31 +14327,47 @@ const LiveNavigation = {
         iconElem.style.transform = `rotate(${Math.round(this.lastHeading)}deg)`;
       }
 
-      // Automatically zoom in & center on user's current location when journey starts!
+      // Automatically focus onto the road when journey starts or when transitioning into motion!
+      const isRotatingCamera = (this.compassMode === 'heading' && !this.isOverviewMode);
+      const roadZoom = speed > 85 ? 16 : (speed > 40 ? 17 : 18);
+      const justStartedMoving = (speed >= 5 && !this._wasMoving);
+      if (speed >= 5) {
+        this._wasMoving = true;
+      } else if (speed < 2) {
+        this._wasMoving = false;
+      }
+
       if (!this.hasCenteredOnCurrentLocation || isInitialFix) {
         this.hasCenteredOnCurrentLocation = true;
         this.programmaticZooming = true;
+        const focusTarget = computeRoadLookAhead(lat, lon, this.lastHeading || 0, speed, roadZoom, isRotatingCamera);
         if (map) {
-          map.flyTo([lat, lon], 18, { duration: 1.2, easeLinearity: 0.25 });
+          map.flyTo(focusTarget, roadZoom, { duration: 1.1, easeLinearity: 0.25 });
         }
-        setTimeout(() => { this.programmaticZooming = false; }, 1400);
+        setTimeout(() => { this.programmaticZooming = false; }, 1300);
         const isEn = (window.state && window.state.lang === 'en');
         showToast(isEn ? '📍 Centered on your current location' : '📍 Bulunduğunuz konuma yaklaşıldı', 'success');
+      } else if (justStartedMoving && !this.isOverviewMode && map) {
+        // Motion-triggered automatic road lock & forward look-ahead focus
+        this.autoCenter = true;
+        this.isManualZoom = false;
+        this.programmaticZooming = true;
+        document.getElementById('live-nav-recenter-pill-box')?.classList.add('hidden');
+        const focusTarget = computeRoadLookAhead(lat, lon, this.lastHeading || 0, speed, roadZoom, isRotatingCamera);
+        map.flyTo(focusTarget, roadZoom, { duration: 0.85, easeLinearity: 0.25 });
+        setTimeout(() => { this.programmaticZooming = false; }, 950);
+        const isEn = (window.state && window.state.lang === 'en');
+        showToast(isEn ? '🛣️ Motion detected — Road focused' : '🛣️ Hareket algılandı — Yol ve sürüş yönü odaklandı', 'info');
       } else if (this.autoCenter && !this.isOverviewMode && map) {
         // Dynamic Speed-Adaptive Camera Zoom ONLY when user has NOT set a manual zoom level!
-        if (!this.isManualZoom) {
-          let targetZoom = 18;
-          if (this.speedKmH > 85) targetZoom = 16;
-          else if (this.speedKmH > 40) targetZoom = 17;
-          else targetZoom = 18;
-
-          if (map.getZoom() !== targetZoom) {
-            this.programmaticZooming = true;
-            map.setZoom(targetZoom, { animate: true });
-            setTimeout(() => { this.programmaticZooming = false; }, 300);
-          }
+        const activeZoom = !this.isManualZoom ? roadZoom : (map.getZoom ? map.getZoom() : roadZoom);
+        if (!this.isManualZoom && map.getZoom() !== roadZoom) {
+          this.programmaticZooming = true;
+          map.setZoom(roadZoom, { animate: true });
+          setTimeout(() => { this.programmaticZooming = false; }, 300);
         }
-        map.panTo([lat, lon], { animate: true, duration: 0.5 });
+        const focusTarget = computeRoadLookAhead(lat, lon, this.lastHeading || 0, speed, activeZoom, isRotatingCamera);
+        map.panTo(focusTarget, { animate: true, duration: 0.5 });
       }
 
       // Dönen Harita (Heading-Up Navigation Camera Mode)
@@ -14723,7 +14918,10 @@ const LiveNavigation = {
     if (quickIcon) quickIcon.setAttribute('data-lucide', 'map');
 
     if (this.lastCoord && map) {
-      map.flyTo(this.lastCoord, 18, { duration: 0.8 });
+      const roadZoom = (this.speedKmH > 85) ? 16 : ((this.speedKmH > 40) ? 17 : 18);
+      const isRotatingCamera = (this.compassMode === 'heading');
+      const focusTarget = computeRoadLookAhead(this.lastCoord[0], this.lastCoord[1], this.lastHeading || 0, this.speedKmH || 0, roadZoom, isRotatingCamera);
+      map.flyTo(focusTarget, roadZoom, { duration: 0.8 });
       if (this.compassMode === 'heading') {
         this.updateMapHeading(this.lastHeading || 0);
       }

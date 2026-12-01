@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v117 (ROTAM Distinct Touring Cockpit Visual Identity)
-const CACHE_NAME = 'rotam-cache-v117';
+// Rotam PWA Service Worker - v118 (Motion-Triggered Road Focus & Forward Look-Ahead Camera)
+const CACHE_NAME = 'rotam-cache-v118';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 
