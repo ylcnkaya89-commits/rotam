@@ -361,7 +361,7 @@ function initMap() {
   tileLayers = createTileLayers();
   const defaultTile = tileLayers.dark || tileLayers.yandex;
 
-  // Center on saved verified user location if available, otherwise Turkey center
+  // Center on saved user location if available (instant viewport while live GPS updates), otherwise Turkey center
   let initialCenter = [39.0, 35.2];
   let initialZoom = 6;
   try {
@@ -374,11 +374,11 @@ function initMap() {
         state.userLocation = {
           lat: s.lat,
           lon: s.lon,
-          accuracy: 5,
-          isManual: true,
+          accuracy: s.accuracy || 15,
+          isManual: s.isManual === true,
           isFallback: false,
           name: s.name || 'Kayıtlı Konumum',
-          timestamp: Date.now()
+          timestamp: s.timestamp || Date.now()
         };
       }
     }
@@ -460,12 +460,19 @@ function initMap() {
   renderCorridorPoiMarkers();
   initMapFilterBarState();
 
-  // Proactively warm GPS user location cache in background for instant navigation startup
+  // Track user map drag so auto-startup GPS won't override manual exploration
+  map.on('dragstart', () => {
+    if (!_startupGpsCompleted) {
+      _userMovedMapBeforeStartupGps = true;
+    }
+  });
+
+  // Automatically acquire/refresh live GPS location on initial app startup
   proactivelyWarmUserLocation();
 
-  // If a verified user location was restored from localStorage, show pulse marker
-  if (state.userLocation && state.userLocation.isManual && map) {
-    showUserLocationPulseMarker(state.userLocation.lat, state.userLocation.lon, 5);
+  // If a saved user location was restored from localStorage, show pulse marker immediately while GPS refreshes
+  if (state.userLocation && state.userLocation.lat && map) {
+    showUserLocationPulseMarker(state.userLocation.lat, state.userLocation.lon, state.userLocation.accuracy || 15);
   }
 
   // Initialize Real-time Community Live Hazard & Road Alert Network
@@ -581,12 +588,13 @@ function setUserLocationManually(lat, lon, customName = null) {
     timestamp: Date.now()
   };
 
-  // Persist to localStorage so the user never gets placed in the wrong city again!
+  // Persist to localStorage so manual pin survives restarts
   try {
     localStorage.setItem('rotam_verified_user_location', JSON.stringify({
       lat,
       lon,
       name: locName,
+      isManual: true,
       timestamp: Date.now()
     }));
   } catch (e) {}
@@ -640,17 +648,22 @@ function openLocationPickerModal() {
   const text = document.getElementById('loc-picker-current-text');
   const clearBtn = document.getElementById('btn-clear-saved-loc');
 
-  let savedRaw = null;
-  try { savedRaw = localStorage.getItem('rotam_verified_user_location'); } catch (e) {}
+  let savedManual = null;
+  try {
+    const savedRaw = localStorage.getItem('rotam_verified_user_location');
+    if (savedRaw) {
+      const parsed = JSON.parse(savedRaw);
+      if (parsed && parsed.isManual === true) savedManual = parsed;
+    }
+  } catch (e) {}
 
-  if (savedRaw) {
-    const s = JSON.parse(savedRaw);
+  if (savedManual) {
     if (badge) {
-      badge.textContent = isEn ? 'Verified / Saved' : 'Doğrulanmış & Kayıtlı';
+      badge.textContent = isEn ? 'Verified / Manual' : 'Doğrulanmış & Sabit';
       badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
     }
     if (text) {
-      text.textContent = `📍 ${s.name || 'Sabit Konum'} (${s.lat.toFixed(4)}, ${s.lon.toFixed(4)})`;
+      text.textContent = `📍 ${savedManual.name || 'Sabit Konum'} (${savedManual.lat.toFixed(4)}, ${savedManual.lon.toFixed(4)})`;
     }
     if (clearBtn) clearBtn.classList.remove('hidden');
   } else if (state.userLocation && state.userLocation.lat) {
@@ -662,7 +675,8 @@ function openLocationPickerModal() {
         : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
     }
     if (text) {
-      text.textContent = `🌐 ${state.userLocation.lat.toFixed(4)}, ${state.userLocation.lon.toFixed(4)}`;
+      const locPrefix = state.userLocation.name ? `${state.userLocation.name} • ` : '';
+      text.textContent = `🛰️ ${locPrefix}${state.userLocation.lat.toFixed(4)}, ${state.userLocation.lon.toFixed(4)}`;
     }
     if (clearBtn) clearBtn.classList.add('hidden');
   } else {
@@ -804,13 +818,18 @@ window.forceRecheckGPS = forceRecheckGPS;
 window.clearSavedVerifiedLocation = clearSavedVerifiedLocation;
 window.handleLocationPickerSearch = handleLocationPickerSearch;
 
-// Proactive user location cache warmer (High accuracy satellite query)
+// Startup Automatic GPS Acquisition State
+let _startupGeoInFlight = false;
+let _startupGpsCompleted = false;
+let _userMovedMapBeforeStartupGps = false;
+
+// Automatic startup GPS updater & cache warmer (High accuracy first, fast network fallback)
 function proactivelyWarmUserLocation() {
   try {
     const saved = localStorage.getItem('rotam_verified_user_location');
     if (saved) {
       const s = JSON.parse(saved);
-      if (s && s.lat && s.lon) {
+      if (s && s.lat && s.lon && s.isManual === true) {
         state.userLocation = {
           lat: s.lat,
           lon: s.lon,
@@ -820,37 +839,139 @@ function proactivelyWarmUserLocation() {
           name: s.name || 'Doğrulanmış Konumum',
           timestamp: Date.now()
         };
+        _startupGpsCompleted = true;
         return;
       }
     }
   } catch (e) {}
 
+  if (_startupGeoInFlight || _startupGpsCompleted) return;
   if (typeof navigator === 'undefined' || !navigator.geolocation) return;
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      if (state.userLocation && state.userLocation.isManual) return;
-      const lat = pos.coords.latitude;
-      const lon = pos.coords.longitude;
-      const acc = Math.round(pos.coords.accuracy || 10);
-      state.userLocation = {
-        lat,
-        lon,
-        accuracy: acc,
-        isFallback: false,
-        timestamp: Date.now()
-      };
-      if (map && !state.routeData) {
-        const center = map.getCenter();
-        if (center && Math.abs(center.lat - 39.0) < 1.0 && Math.abs(center.lng - 35.2) < 1.0) {
-          showUserLocationPulseMarker(lat, lon, acc);
-          map.setView([lat, lon], 15);
+
+  _startupGeoInFlight = true;
+
+  const applyStartupPosition = (pos) => {
+    _startupGeoInFlight = false;
+    _startupGpsCompleted = true;
+
+    if (state.userLocation && state.userLocation.isManual === true) return;
+
+    const lat = pos.coords.latitude;
+    const lon = pos.coords.longitude;
+    const acc = Math.round(pos.coords.accuracy || 10);
+    const prevLat = state.userLocation?.lat;
+    const prevLon = state.userLocation?.lon;
+
+    state.userLocation = {
+      lat,
+      lon,
+      accuracy: acc,
+      isManual: false,
+      isFallback: false,
+      name: state.userLocation?.name || '',
+      timestamp: Date.now()
+    };
+
+    if (map) {
+      showUserLocationPulseMarker(lat, lon, acc);
+      if (!state.routeData && !_userMovedMapBeforeStartupGps) {
+        const currentZoom = map.getZoom ? map.getZoom() : 6;
+        const movedFar = !prevLat || !prevLon || (typeof haversineMeters === 'function' ? haversineMeters(prevLat, prevLon, lat, lon) > 35 : true);
+        if (currentZoom < 13 || movedFar) {
+          const splash = document.getElementById('splash-screen');
+          if (splash) {
+            map.setView([lat, lon], Math.max(currentZoom, 15), { animate: false });
+          } else {
+            map.flyTo([lat, lon], Math.max(currentZoom, 15), { duration: 1.0, easeLinearity: 0.25 });
+          }
         }
       }
+    }
+
+    // Reverse-geocode in background and persist latest auto-GPS cache (isManual: false)
+    if (typeof reverseGeocodeCoordinate === 'function') {
+      reverseGeocodeCoordinate(lat, lon, (geo) => {
+        const isEn = (window.state && window.state.lang === 'en');
+        const fullLocName = geo && geo.name
+          ? (geo.region ? `${geo.name}, ${geo.region}` : geo.name)
+          : (isEn ? 'Current Location' : 'Mevcut Konumum');
+        if (state.userLocation && Math.abs(state.userLocation.lat - lat) < 0.0005) {
+          state.userLocation.name = fullLocName;
+        }
+        try {
+          localStorage.setItem('rotam_verified_user_location', JSON.stringify({
+            lat,
+            lon,
+            name: fullLocName,
+            accuracy: acc,
+            isManual: false,
+            timestamp: Date.now()
+          }));
+        } catch (e) {}
+
+        // Refresh start waypoint only if it was already bound to auto-location
+        if (state.waypoints && state.waypoints[0] && state.waypoints[0].name &&
+            (state.waypoints[0].name.includes('Konum') || state.waypoints[0].name.includes('Location'))) {
+          state.waypoints[0].lat = lat;
+          state.waypoints[0].lon = lon;
+          state.waypoints[0].name = fullLocName;
+          if (typeof updateWaypointsListUI === 'function') updateWaypointsListUI();
+          if (typeof updateWaypointMarkers === 'function') updateWaypointMarkers();
+        }
+      });
+    } else {
+      try {
+        localStorage.setItem('rotam_verified_user_location', JSON.stringify({
+          lat,
+          lon,
+          name: 'Mevcut Konumum',
+          accuracy: acc,
+          isManual: false,
+          timestamp: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    // Show subtle confirmation toast once splash is gone (or shortly after)
+    const notifyStartupLocation = () => {
+      const isEn = (window.state && window.state.lang === 'en');
+      if (typeof showToast === 'function') {
+        showToast(
+          isEn
+            ? `📍 Location updated automatically (±${acc}m)`
+            : `📍 Konumunuz açılışta otomatik güncellendi (±${acc}m)`,
+          'success'
+        );
+      }
+    };
+    if (document.getElementById('splash-screen')) {
+      setTimeout(notifyStartupLocation, 700);
+    } else {
+      notifyStartupLocation();
+    }
+  };
+
+  // Tier 1: High accuracy hardware GPS
+  navigator.geolocation.getCurrentPosition(
+    applyStartupPosition,
+    (err) => {
+      // Permission denied (code 1): stop retrying silently
+      if (err && err.code === 1) {
+        _startupGeoInFlight = false;
+        _startupGpsCompleted = true;
+        return;
+      }
+      // Tier 2: Fast Wi-Fi / network accuracy fallback if hardware GPS timed out
+      navigator.geolocation.getCurrentPosition(
+        applyStartupPosition,
+        () => {
+          _startupGeoInFlight = false;
+          _startupGpsCompleted = true;
+        },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+      );
     },
-    () => {
-      // Ignore silently if permission prompt not yet accepted
-    },
-    { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+    { enableHighAccuracy: true, timeout: 9000, maximumAge: 10000 }
   );
 }
 
@@ -919,7 +1040,7 @@ function flyToCurrentLocation() {
       const lat = pos.coords.latitude;
       const lon = pos.coords.longitude;
       const acc = Math.round(pos.coords.accuracy || 10);
-      state.userLocation = { lat, lon, accuracy: acc, isFallback: false, timestamp: Date.now() };
+      state.userLocation = { lat, lon, accuracy: acc, isManual: false, isFallback: false, timestamp: Date.now() };
 
       if (map) {
         map.flyTo([lat, lon], 18, { duration: 1.2, easeLinearity: 0.25 });
@@ -949,6 +1070,8 @@ function flyToCurrentLocation() {
             lat,
             lon,
             name: fullLocName,
+            accuracy: acc,
+            isManual: false,
             timestamp: Date.now()
           }));
         } catch (e) {}
@@ -2337,7 +2460,7 @@ function useCurrentLocationForStart() {
       const lat = pos.coords.latitude;
       const lon = pos.coords.longitude;
       const acc = Math.round(pos.coords.accuracy || 10);
-      state.userLocation = { lat, lon, accuracy: acc, isFallback: false, timestamp: Date.now() };
+      state.userLocation = { lat, lon, accuracy: acc, isManual: false, isFallback: false, timestamp: Date.now() };
 
       state.waypoints[0].lat = lat;
       state.waypoints[0].lon = lon;
