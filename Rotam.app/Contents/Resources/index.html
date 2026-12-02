@@ -73,7 +73,7 @@
   <!-- Custom Styles -->
   <link rel="stylesheet" href="styles.css?v=5.9">
 </head>
-<body class="h-full flex flex-col overflow-hidden font-sans selection:bg-brand-500 selection:text-white bg-slate-950 auth-locked">
+<body class="h-full flex flex-col overflow-hidden font-sans selection:bg-brand-500 selection:text-white bg-slate-950">
 
   <!-- AÇILIŞ ANİMASYONU (SPLASH SCREEN) -->
   <div id="splash-screen" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center select-none overflow-hidden cursor-pointer" onclick="dismissSplashScreen()" title="Tıkla ve Hemen Başla">
@@ -183,11 +183,12 @@
           <span id="lang-code" class="text-[10px] sm:text-[11px] font-bold tracking-wider">TR</span>
         </button>
 
-        <!-- Kullanıcı Bulut Hesabı -->
-        <button id="btn-user-auth-trigger" onclick="openUserAuthModal()" class="flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 px-2.5 py-1.5 rounded-xl text-xs font-semibold shadow-md active:scale-95 transition-all" title="Bulut Hesabı / Giriş Yap">
+        <!-- Kullanıcı Bulut Hesabı & Deneme Sayacı -->
+        <button id="btn-user-auth-trigger" onclick="openUserAuthModal()" class="flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-semibold shadow-md active:scale-95 transition-all shrink-0" title="Bulut Hesabı / Giriş Yap">
           <span id="user-auth-status-indicator" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <i data-lucide="user" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
           <span id="user-auth-btn-label" class="hidden lg:inline text-[11px]" data-i18n="btn_login_short">Giriş</span>
+          <span id="trial-countdown-badge" class="hidden text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 tabular-nums tracking-tight">01:00</span>
         </button>
 
         <!-- Yönetim & Günlük Ziyaretçi Analitiği Paneli (Admin) -->
@@ -2875,7 +2876,7 @@
   </div>
 
   <!-- MODAL: KULLANICI ÜYELİK KAPISI & BULUT HESABI (MANDATORY AUTH GATE) -->
-  <div id="modal-user-auth" onclick="if(event.target===this && window.RotamCloud?.currentUser) closeUserAuthModal()" class="hidden fixed inset-0 z-[5000] bg-slate-950/92 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-4">
+  <div id="modal-user-auth" onclick="if(event.target===this && window.RotamCloud?.isAccessAllowed?.()) closeUserAuthModal()" class="hidden fixed inset-0 z-[5000] bg-slate-950/92 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-4">
     <div id="user-auth-card" class="bg-slate-900/95 border border-amber-500/30 w-full max-w-md rounded-2xl shadow-2xl shadow-black/80 p-5 sm:p-6 flex flex-col space-y-4 relative animate-fade-in max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       
       <!-- Üst Sağ: Dil Değiştirici (Kapı kilitliyken) & Kapat Butonu (Sadece üye girişi sonrası görünür) -->
@@ -2903,7 +2904,7 @@
       <!-- Zorunlu Üyelik Bilgilendirme Rozeti (Çıkış yapılmışken görünür) -->
       <div id="auth-gate-mandatory-banner" class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-[11px] flex items-center space-x-2">
         <i data-lucide="shield-check" class="w-4 h-4 text-amber-400 shrink-0"></i>
-        <span data-i18n="auth_gate_mandatory_notice">ROTAM yalnızca kayıtlı üyelere açıktır. Giriş yapın veya saniyeler içinde ücretsiz üye olun.</span>
+        <span id="auth-gate-mandatory-notice-text" data-i18n="auth_gate_mandatory_notice">ROTAM yalnızca kayıtlı üyelere açıktır. Giriş yapın veya saniyeler içinde ücretsiz üye olun.</span>
       </div>
 
       <!-- OTURUM KONTROL EDİLİYOR EKRANI (Açılışta Session Çözümlenirken) -->
@@ -4249,14 +4250,14 @@ service cloud.firestore {
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <!-- Rotam Firebase Bulut & Üyelik Servisi -->
-  <script src="firebase-service.js?v=1.6"></script>
+  <script src="firebase-service.js?v=1.7"></script>
 
   <!-- Kapsamlı Mekan Veritabanı (915+ Yer) -->
   <script src="places_data.js?v=3.3"></script>
   <!-- Çoklu Dil ve Çeviri Motoru (TR / EN) -->
-  <script src="translations.js?v=4.0"></script>
+  <script src="translations.js?v=4.1"></script>
   <!-- V4 JavaScript Uygulama Mantığı -->
-  <script src="app.js?v=4.0"></script>
+  <script src="app.js?v=4.1"></script>
 
   <!-- PWA Service Worker Registration & Cache Auto-Update -->
   <script>

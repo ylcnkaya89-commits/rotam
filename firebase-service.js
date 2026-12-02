@@ -12,6 +12,12 @@ const RotamCloud = {
   _postAuthBootDone: false,
   _authSafetyTimer: null,
   _activeAuthTab: 'login',
+  TRIAL_DURATION_MS: 60 * 1000,
+  TRIAL_START_KEY: 'rotam_guest_trial_started_at',
+  TRIAL_EXHAUSTED_KEY: 'rotam_guest_trial_exhausted',
+  _trialInterval: null,
+  _trialWarned10s: false,
+  _trialExpiryAnnounced: false,
 
   // Projenin Varsayılan Firebase Yapılandırması (rotam-motor)
   DEFAULT_CONFIG: {
@@ -48,6 +54,161 @@ const RotamCloud = {
     return Boolean(this.currentUser);
   },
 
+  getTrialRemainingMs() {
+    if (this.currentUser) return Infinity;
+    try {
+      if (localStorage.getItem(this.TRIAL_EXHAUSTED_KEY) === '1') return 0;
+      const raw = localStorage.getItem(this.TRIAL_START_KEY);
+      if (!raw) return this.TRIAL_DURATION_MS;
+      let startedAt = Number(raw);
+      if (!Number.isFinite(startedAt) || startedAt <= 0 || startedAt > Date.now()) {
+        startedAt = Date.now();
+        localStorage.setItem(this.TRIAL_START_KEY, String(startedAt));
+      }
+      const remaining = Math.max(0, this.TRIAL_DURATION_MS - (Date.now() - startedAt));
+      if (remaining <= 0) {
+        localStorage.setItem(this.TRIAL_EXHAUSTED_KEY, '1');
+      }
+      return remaining;
+    } catch (e) {
+      return this.TRIAL_DURATION_MS;
+    }
+  },
+
+  ensureTrialStarted() {
+    if (this.currentUser) return;
+    try {
+      if (localStorage.getItem(this.TRIAL_EXHAUSTED_KEY) === '1') return;
+      if (!localStorage.getItem(this.TRIAL_START_KEY)) {
+        localStorage.setItem(this.TRIAL_START_KEY, String(Date.now()));
+      }
+    } catch (e) {}
+  },
+
+  isAccessAllowed() {
+    if (this.currentUser) return true;
+    return this.getTrialRemainingMs() > 0;
+  },
+
+  stopTrialTimer() {
+    if (this._trialInterval) {
+      clearInterval(this._trialInterval);
+      this._trialInterval = null;
+    }
+    const badge = document.getElementById('trial-countdown-badge');
+    if (badge) badge.classList.add('hidden');
+  },
+
+  updateTrialUI() {
+    const badge = document.getElementById('trial-countdown-badge');
+    if (!badge) return;
+    if (this.currentUser) {
+      badge.classList.add('hidden');
+      return;
+    }
+    const remMs = this.getTrialRemainingMs();
+    if (remMs <= 0) {
+      badge.classList.remove('hidden', 'bg-amber-500/20', 'text-amber-300', 'border-amber-500/40');
+      badge.classList.add('bg-rose-500/25', 'text-rose-300', 'border-rose-500/50');
+      badge.textContent = '00:00';
+      const noticeEl = document.getElementById('auth-gate-mandatory-notice-text');
+      if (noticeEl) {
+        const isEn = (window.state && window.state.lang === 'en');
+        noticeEl.textContent = isEn
+          ? 'Your 1-minute guest preview has ended. Sign in or create a free account to continue using ROTAM.'
+          : '1 dakikalık deneme kullanım süreniz doldu. ROTAM\'ı kullanmaya devam etmek için üye girişi yapın veya ücretsiz üye olun.';
+      }
+      return;
+    }
+    const totalSec = Math.ceil(remMs / 1000);
+    const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+    const secs = String(totalSec % 60).padStart(2, '0');
+    badge.textContent = `${mins}:${secs}`;
+    badge.classList.remove('hidden');
+
+    if (totalSec <= 10) {
+      badge.classList.remove('bg-amber-500/20', 'text-amber-300', 'border-amber-500/40');
+      badge.classList.add('bg-rose-500/25', 'text-rose-300', 'border-rose-500/50', 'animate-pulse');
+    } else {
+      badge.classList.remove('bg-rose-500/25', 'text-rose-300', 'border-rose-500/50', 'animate-pulse');
+      badge.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-500/40');
+    }
+
+    // Modal açıkken içindeki uyarı metnini de canlı güncelle
+    const noticeEl = document.getElementById('auth-gate-mandatory-notice-text');
+    if (noticeEl) {
+      const isEn = (window.state && window.state.lang === 'en');
+      noticeEl.textContent = isEn
+        ? `Free preview: ${mins}:${secs} remaining. Sign in or create a free account anytime.`
+        : `Ücretsiz kullanım süresi: ${mins}:${secs} kaldı. Dilediğiniz an ücretsiz üye olabilirsiniz.`;
+    }
+  },
+
+  startTrialTimer() {
+    if (this.currentUser) {
+      this.stopTrialTimer();
+      return;
+    }
+    this.ensureTrialStarted();
+    this.updateTrialUI();
+
+    if (this._trialInterval) return;
+
+    this._trialInterval = setInterval(() => {
+      if (this.currentUser) {
+        this.stopTrialTimer();
+        return;
+      }
+      const remMs = this.getTrialRemainingMs();
+      this.updateTrialUI();
+
+      if (remMs <= 10000 && remMs > 0 && !this._trialWarned10s) {
+        this._trialWarned10s = true;
+        if (typeof showToast === 'function') {
+          const isEn = (window.state && window.state.lang === 'en');
+          showToast(
+            isEn
+              ? '⏳ 10 seconds left in your free preview. Sign up to continue riding!'
+              : '⏳ Ücretsiz deneme sürenizin dolmasına 10 saniye kaldı. Devam etmek için üye olun!',
+            'warning'
+          );
+        }
+      }
+
+      if (remMs <= 0) {
+        this.stopTrialTimer();
+        this.enforceAuthGate();
+        if (!this._trialExpiryAnnounced && typeof showToast === 'function') {
+          this._trialExpiryAnnounced = true;
+          const isEn = (window.state && window.state.lang === 'en');
+          showToast(
+            isEn
+              ? '1-minute preview ended. Please sign in or sign up to continue.'
+              : '1 dakikalık deneme süreniz doldu. Devam etmek için üye girişi yapın.',
+            'info'
+          );
+        }
+      }
+    }, 500);
+  },
+
+  onSplashDismissed() {
+    if (this.currentUser) {
+      this._onPostAuthUnlock();
+      return;
+    }
+    if (this.getTrialRemainingMs() > 0) {
+      this.ensureTrialStarted();
+      this.startTrialTimer();
+      this.enforceAuthGate();
+      if (typeof proactivelyWarmUserLocation === 'function') {
+        proactivelyWarmUserLocation();
+      }
+    } else {
+      this.enforceAuthGate();
+    }
+  },
+
   init() {
     if (this._authSafetyTimer) {
       clearTimeout(this._authSafetyTimer);
@@ -60,12 +221,16 @@ const RotamCloud = {
       this.authResolved = true;
       this.currentUser = null;
       this.enforceAuthGate();
-      this.showAuthError(
-        (window.state && window.state.lang === 'en')
-          ? 'Membership service could not be loaded. Check your internet connection and tap Retry.'
-          : 'Üyelik servisi yüklenemedi. Lütfen internet bağlantınızı kontrol edip Yeniden Dene butonuna basın.',
-        true
-      );
+      if (this.getTrialRemainingMs() > 0) {
+        this.startTrialTimer();
+      } else {
+        this.showAuthError(
+          (window.state && window.state.lang === 'en')
+            ? 'Membership service could not be loaded. Check your internet connection and tap Retry.'
+            : 'Üyelik servisi yüklenemedi. Lütfen internet bağlantınızı kontrol edip Yeniden Dene butonuna basın.',
+          true
+        );
+      }
       return;
     }
 
@@ -75,18 +240,24 @@ const RotamCloud = {
       this.authResolved = true;
       this.currentUser = null;
       this.enforceAuthGate();
-      this.showAuthError(
-        (window.state && window.state.lang === 'en')
-          ? 'Cloud authentication configuration is missing.'
-          : 'Üyelik sistemi yapılandırması bulunamadı.',
-        true
-      );
+      if (this.getTrialRemainingMs() <= 0) {
+        this.showAuthError(
+          (window.state && window.state.lang === 'en')
+            ? 'Cloud authentication configuration is missing.'
+            : 'Üyelik sistemi yapılandırması bulunamadı.',
+          true
+        );
+      }
       return;
     }
 
-    // Açılışta oturum çözülene kadar uygulamayı kilitle ve yükleniyor ekranını göster
+    // Deneme süresi daha önce dolmuşsa açılışta oturum çözülene kadar kilitli tut
     this.authResolved = false;
-    this.enforceAuthGate();
+    if (this.getTrialRemainingMs() <= 0) {
+      this.enforceAuthGate();
+    } else {
+      this.updateHeaderUI();
+    }
 
     this._authSafetyTimer = setTimeout(() => {
       if (!this.authResolved) {
@@ -114,9 +285,14 @@ const RotamCloud = {
         this.enforceAuthGate();
         if (user) {
           console.log('RotamCloud: Kullanıcı aktif:', user.email);
+          this.stopTrialTimer();
           this.syncUserProfile(user);
           this.syncCloudRoutesToLocal();
           this._onPostAuthUnlock();
+        } else if (!document.getElementById('splash-screen')) {
+          if (this.getTrialRemainingMs() > 0) {
+            this.startTrialTimer();
+          }
         }
       });
     } catch (err) {
@@ -125,7 +301,9 @@ const RotamCloud = {
       this.authResolved = true;
       this.currentUser = null;
       this.enforceAuthGate();
-      this.showAuthError(this.formatError(err), true);
+      if (this.getTrialRemainingMs() <= 0) {
+        this.showAuthError(this.formatError(err), true);
+      }
     }
   },
 
@@ -142,11 +320,14 @@ const RotamCloud = {
     const shellIds = ['app-header', 'main-app-shell', 'mobile-bottom-nav'];
     const closeBtn = document.getElementById('btn-close-user-auth');
     const mandatoryBanner = document.getElementById('auth-gate-mandatory-banner');
+    const noticeEl = document.getElementById('auth-gate-mandatory-notice-text');
     const loadingPane = document.getElementById('auth-pane-loading');
     const tabsContainer = document.getElementById('auth-tabs-container');
     const modal = document.getElementById('modal-user-auth');
+    const isEn = (window.state && window.state.lang === 'en');
 
-    if (this.currentUser) {
+    // Üye girişi yapılmış VEYA 1 dakikalık ilk kullanım süresi henüz dolmamışsa uygulama açık kalır
+    if (this.currentUser || (this.getTrialRemainingMs() > 0 && (this.authResolved || !document.getElementById('splash-screen')))) {
       document.body.classList.remove('auth-locked');
       shellIds.forEach(id => {
         const el = document.getElementById(id);
@@ -157,22 +338,29 @@ const RotamCloud = {
       });
 
       if (closeBtn) closeBtn.classList.remove('hidden');
-      if (mandatoryBanner) mandatoryBanner.classList.add('hidden');
       if (loadingPane) loadingPane.classList.add('hidden');
 
-      // Giriş/kayıt veya bekleme ekranı açıksa otomatik kapat (profil sekmesindeysek açık kalabilir)
-      if (modal && !modal.classList.contains('hidden')) {
-        const paneProfile = document.getElementById('auth-pane-profile');
-        if (!paneProfile || paneProfile.classList.contains('hidden')) {
-          this.closeModal(true);
+      if (this.currentUser) {
+        this.stopTrialTimer();
+        if (mandatoryBanner) mandatoryBanner.classList.add('hidden');
+        if (modal && !modal.classList.contains('hidden')) {
+          const paneProfile = document.getElementById('auth-pane-profile');
+          if (!paneProfile || paneProfile.classList.contains('hidden')) {
+            this.closeModal(true);
+          }
         }
+      } else {
+        // Aktif deneme modunda, modal yalnızca kullanıcı tıkladığında açık kalır
+        if (mandatoryBanner) mandatoryBanner.classList.remove('hidden');
+        this.updateTrialUI();
       }
       this.updateHeaderUI();
       return;
     }
 
-    // Üye oturumu yok -> Tüm uygulama kilitli
+    // Süre doldu ve üye oturumu yok -> Tüm uygulama kilitli
     this._postAuthBootDone = false;
+    this.stopTrialTimer();
     document.body.classList.add('auth-locked');
     shellIds.forEach(id => {
       const el = document.getElementById(id);
@@ -201,6 +389,11 @@ const RotamCloud = {
 
     if (closeBtn) closeBtn.classList.add('hidden');
     if (mandatoryBanner) mandatoryBanner.classList.remove('hidden');
+    if (noticeEl) {
+      noticeEl.textContent = isEn
+        ? 'Your 1-minute guest preview has ended. Sign in or create a free account to continue using ROTAM.'
+        : '1 dakikalık deneme kullanım süreniz doldu. ROTAM\'ı kullanmaya devam etmek için üye girişi yapın veya ücretsiz üye olun.';
+    }
     if (modal) modal.classList.remove('hidden');
 
     if (!this.authResolved) {
@@ -276,6 +469,7 @@ const RotamCloud = {
       if (userBadge) {
         userBadge.classList.add('hidden');
       }
+      this.updateTrialUI();
     }
     if (typeof initIcons === 'function') initIcons();
   },
@@ -367,6 +561,7 @@ const RotamCloud = {
       this.currentUser = null;
       this.authResolved = true;
       this._activeAuthTab = 'login';
+      try { localStorage.setItem(this.TRIAL_EXHAUSTED_KEY, '1'); } catch (e) {}
       this.enforceAuthGate();
       showToast(
         (window.state && window.state.lang === 'en')
@@ -527,7 +722,7 @@ const RotamCloud = {
   },
 
   closeModal(force = false) {
-    if (!this.currentUser && !force) {
+    if (!this.isAccessAllowed() && !force) {
       const card = document.getElementById('user-auth-card');
       if (card) {
         card.classList.remove('auth-gate-shake');
@@ -536,8 +731,8 @@ const RotamCloud = {
       }
       this.showAuthError(
         (window.state && window.state.lang === 'en')
-          ? 'Membership is required to use ROTAM. Please sign in or create an account.'
-          : 'ROTAM uygulamasını kullanabilmek için üye girişi yapmanız zorunludur.'
+          ? 'Your 1-minute preview has ended. Please sign in or create an account to continue.'
+          : '1 dakikalık deneme süreniz doldu. ROTAM uygulamasını kullanabilmek için üye girişi yapmanız zorunludur.'
       );
       return false;
     }
@@ -569,8 +764,10 @@ function openUserAuthModal(forceGate = false) {
     if (mandatoryBanner) mandatoryBanner.classList.add('hidden');
     switchUserAuthTab('profile');
   } else {
-    if (closeBtn) closeBtn.classList.add('hidden');
+    const canDismissDuringTrial = RotamCloud.isAccessAllowed() && !forceGate;
+    if (closeBtn) closeBtn.classList.toggle('hidden', !canDismissDuringTrial);
     if (mandatoryBanner) mandatoryBanner.classList.remove('hidden');
+    RotamCloud.updateTrialUI();
     switchUserAuthTab(RotamCloud._activeAuthTab === 'register' ? 'register' : 'login');
   }
 

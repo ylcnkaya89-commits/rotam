@@ -163,7 +163,10 @@ const CATEGORY_GROUPS = {
 
 function ensureAuthenticatedMember() {
   if (typeof RotamCloud === 'undefined') return true;
-  if (RotamCloud.currentUser) return true;
+  const allowed = (typeof RotamCloud.isAccessAllowed === 'function')
+    ? RotamCloud.isAccessAllowed()
+    : Boolean(RotamCloud.currentUser);
+  if (allowed) return true;
   if (typeof RotamCloud.enforceAuthGate === 'function') {
     RotamCloud.enforceAuthGate();
   } else if (typeof openUserAuthModal === 'function') {
@@ -848,7 +851,7 @@ function proactivelyWarmUserLocation() {
     }
   } catch (e) {}
 
-  if (typeof RotamCloud !== 'undefined' && !RotamCloud.currentUser) return;
+  if (typeof RotamCloud !== 'undefined' && !(typeof RotamCloud.isAccessAllowed === 'function' ? RotamCloud.isAccessAllowed() : RotamCloud.currentUser)) return;
   if (_startupGeoInFlight || _startupGpsCompleted) return;
   if (typeof navigator === 'undefined' || !navigator.geolocation) return;
 
@@ -1034,7 +1037,7 @@ const RotamMotionFocus = {
   },
 
   start() {
-    if (typeof RotamCloud !== 'undefined' && !RotamCloud.currentUser) return;
+    if (typeof RotamCloud !== 'undefined' && !(typeof RotamCloud.isAccessAllowed === 'function' ? RotamCloud.isAccessAllowed() : RotamCloud.currentUser)) return;
     if (this.watchId !== null) return;
     if (typeof navigator === 'undefined' || !navigator.geolocation) return;
 
@@ -1516,7 +1519,9 @@ function dismissSplashScreen() {
       if (typeof selectVehicle === 'function' && window.state) {
         selectVehicle(window.state.currentVehicle || 'motorcycle');
       }
-      if (typeof RotamCloud === 'undefined' || RotamCloud.currentUser) {
+      if (typeof RotamCloud !== 'undefined' && typeof RotamCloud.onSplashDismissed === 'function') {
+        RotamCloud.onSplashDismissed();
+      } else if (typeof RotamCloud === 'undefined' || RotamCloud.currentUser) {
         if (typeof proactivelyWarmUserLocation === 'function') {
           proactivelyWarmUserLocation();
         }
@@ -7866,7 +7871,7 @@ function switchRightTab(tab) {
 // ESC tuşu ile en üstteki açık modal, alt çekmece veya panelleri hiyerarşik kapatma
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (typeof RotamCloud !== 'undefined' && !RotamCloud.currentUser) {
+    if (typeof RotamCloud !== 'undefined' && !(typeof RotamCloud.isAccessAllowed === 'function' ? RotamCloud.isAccessAllowed() : RotamCloud.currentUser)) {
       if (typeof closeUserAuthModal === 'function') closeUserAuthModal();
       return;
     }

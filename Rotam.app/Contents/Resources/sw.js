@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v120 (ROTAM V4 Milestone Release)
-const CACHE_NAME = 'rotam-cache-v120';
+// Rotam PWA Service Worker - v121 (ROTAM V4 - 1-Minute Guest Preview + Mandatory Auth Gate)
+const CACHE_NAME = 'rotam-cache-v121';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 
