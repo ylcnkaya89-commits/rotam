@@ -7127,7 +7127,7 @@ async function fetchLiveViewportEvStations() {
 
   const latSpan = Math.abs(bounds.getNorth() - bounds.getSouth());
   const lonSpan = Math.abs(bounds.getEast() - bounds.getWest());
-  const useBounds = zoom >= 9 && latSpan <= 2.2 && lonSpan <= 3.0;
+  const useBounds = zoom >= 8 && latSpan <= 2.6 && lonSpan <= 3.5;
 
   let cacheKey;
   let overpassFilter;
@@ -7140,23 +7140,26 @@ async function fetchLiveViewportEvStations() {
     overpassFilter = `
       node["amenity"="charging_station"](${s},${w},${n},${e});
       way["amenity"="charging_station"](${s},${w},${n},${e});
+      relation["amenity"="charging_station"](${s},${w},${n},${e});
     `;
   } else {
     const targetLat = (state.userLocation && state.userLocation.lat) ? state.userLocation.lat : map.getCenter().lat;
     const targetLon = (state.userLocation && state.userLocation.lon) ? state.userLocation.lon : map.getCenter().lng;
     cacheKey = `around:${targetLat.toFixed(1)},${targetLon.toFixed(1)}`;
     overpassFilter = `
-      node["amenity"="charging_station"](around:35000,${targetLat.toFixed(4)},${targetLon.toFixed(4)});
-      way["amenity"="charging_station"](around:35000,${targetLat.toFixed(4)},${targetLon.toFixed(4)});
+      node["amenity"="charging_station"](around:60000,${targetLat.toFixed(4)},${targetLon.toFixed(4)});
+      way["amenity"="charging_station"](around:60000,${targetLat.toFixed(4)},${targetLon.toFixed(4)});
+      relation["amenity"="charging_station"](around:60000,${targetLat.toFixed(4)},${targetLon.toFixed(4)});
     `;
   }
 
   if (_evViewportCache.has(cacheKey)) return;
 
   _evViewportInFlight = true;
-  const query = `[out:json][timeout:10];(${overpassFilter});out center 120;`;
+  const query = `[out:json][timeout:12];(${overpassFilter});out center 300;`;
   const endpoints = [
     'https://overpass-api.de/api/interpreter',
+    'https://z.overpass-api.de/api/interpreter',
     'https://overpass.kumi.systems/api/interpreter'
   ];
 

@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v122 (EV Charging Stations Map Layer & Live Overpass Discovery)
-const CACHE_NAME = 'rotam-cache-v122';
+// Rotam PWA Service Worker - v123 (Expanded 193 Built-in EV Stations + 300-Station Live Overpass Scan)
+const CACHE_NAME = 'rotam-cache-v123';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 
