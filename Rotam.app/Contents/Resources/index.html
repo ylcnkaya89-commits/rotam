@@ -71,9 +71,9 @@
   <meta name="theme-color" content="#090d16">
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="styles.css?v=5.8">
+  <link rel="stylesheet" href="styles.css?v=5.9">
 </head>
-<body class="h-full flex flex-col overflow-hidden font-sans selection:bg-brand-500 selection:text-white bg-slate-950">
+<body class="h-full flex flex-col overflow-hidden font-sans selection:bg-brand-500 selection:text-white bg-slate-950 auth-locked">
 
   <!-- AÇILIŞ ANİMASYONU (SPLASH SCREEN) -->
   <div id="splash-screen" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center select-none overflow-hidden cursor-pointer" onclick="dismissSplashScreen()" title="Tıkla ve Hemen Başla">
@@ -207,7 +207,7 @@
   </header>
 
   <!-- MAIN APP CONTAINER -->
-  <div class="flex-1 flex overflow-hidden relative min-h-0 min-w-0 w-full">
+  <div id="main-app-shell" class="flex-1 flex overflow-hidden relative min-h-0 min-w-0 w-full">
 
     <!-- Mobil & Masaüstü Çekmece Karartma Katmanı (Backdrop) -->
     <div id="sidebar-backdrop" onclick="closeMobileSidebar()" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[1290] transition-opacity"></div>
@@ -2874,60 +2874,79 @@
     </div>
   </div>
 
-  <!-- MODAL: KULLANICI BULUT HESABI & FIREBASE ENTEGRASYONU -->
-  <div id="modal-user-auth" onclick="if(event.target===this) closeUserAuthModal()" class="hidden fixed inset-0 z-[3000] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl p-5 sm:p-6 flex flex-col space-y-4 relative animate-fade-in max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
+  <!-- MODAL: KULLANICI ÜYELİK KAPISI & BULUT HESABI (MANDATORY AUTH GATE) -->
+  <div id="modal-user-auth" onclick="if(event.target===this && window.RotamCloud?.currentUser) closeUserAuthModal()" class="hidden fixed inset-0 z-[5000] bg-slate-950/92 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-4">
+    <div id="user-auth-card" class="bg-slate-900/95 border border-amber-500/30 w-full max-w-md rounded-2xl shadow-2xl shadow-black/80 p-5 sm:p-6 flex flex-col space-y-4 relative animate-fade-in max-h-[calc(100dvh-2rem)] overflow-y-auto custom-scrollbar">
       
-      <!-- Kapat Butonu -->
-      <button onclick="closeUserAuthModal()" class="modal-close-btn absolute top-4 right-4" title="Kapat">
-        <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
-      </button>
+      <!-- Üst Sağ: Dil Değiştirici (Kapı kilitliyken) & Kapat Butonu (Sadece üye girişi sonrası görünür) -->
+      <div class="absolute top-4 right-4 flex items-center space-x-2">
+        <button id="auth-gate-lang-btn" type="button" onclick="if(typeof toggleLanguage==='function') toggleLanguage()" class="px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-[10px] font-bold text-slate-300 flex items-center space-x-1 transition-all active:scale-95" title="Dili Değiştir / Change Language">
+          <span id="auth-gate-lang-flag">🇹🇷</span>
+          <span id="auth-gate-lang-code">TR</span>
+        </button>
+        <button id="btn-close-user-auth" onclick="closeUserAuthModal()" class="hidden modal-close-btn" title="Kapat">
+          <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
+        </button>
+      </div>
 
       <!-- Üst Başlık & İkon -->
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-          <i data-lucide="cloud" class="w-5 h-5"></i>
+      <div class="flex items-center space-x-3 pr-16">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500/25 to-orange-600/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 overflow-hidden p-0.5 shadow-lg shadow-amber-500/10">
+          <img src="rotam_logo.png" alt="Rotam" class="w-full h-full object-cover rounded-[10px]">
         </div>
         <div>
-          <h3 class="text-sm font-bold text-white">Rotam Bulut Hesabı</h3>
-          <p class="text-[11px] text-slate-400">Rotalarınızı cihazlar arası eşitleyin & yedekleyin</p>
+          <h3 class="text-sm font-black text-white tracking-wide" data-i18n="auth_gate_title">Rotam Üye Girişi</h3>
+          <p class="text-[11px] text-slate-400" data-i18n="auth_gate_subtitle">Rota planlamak ve sürüşe başlamak için üye hesabı gereklidir</p>
         </div>
+      </div>
+
+      <!-- Zorunlu Üyelik Bilgilendirme Rozeti (Çıkış yapılmışken görünür) -->
+      <div id="auth-gate-mandatory-banner" class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-[11px] flex items-center space-x-2">
+        <i data-lucide="shield-check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span data-i18n="auth_gate_mandatory_notice">ROTAM yalnızca kayıtlı üyelere açıktır. Giriş yapın veya saniyeler içinde ücretsiz üye olun.</span>
+      </div>
+
+      <!-- OTURUM KONTROL EDİLİYOR EKRANI (Açılışta Session Çözümlenirken) -->
+      <div id="auth-pane-loading" class="hidden py-8 flex flex-col items-center justify-center space-y-3 text-center">
+        <div class="w-10 h-10 rounded-full border-2 border-amber-500/30 border-t-amber-400 animate-spin"></div>
+        <p class="text-xs font-semibold text-slate-300" data-i18n="auth_loading_session">Üyelik oturumu kontrol ediliyor...</p>
       </div>
 
       <!-- Sekme Seçici (Giriş Yap / Kayıt Ol) -->
       <div id="auth-tabs-container" class="flex items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-xs">
-        <button id="auth-tab-login" onclick="switchUserAuthTab('login')" class="flex-1 py-1.5 rounded-lg font-bold text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 transition-all text-center">Giriş Yap</button>
-        <button id="auth-tab-register" onclick="switchUserAuthTab('register')" class="flex-1 py-1.5 rounded-lg font-semibold text-xs text-slate-400 hover:text-white transition-all text-center">Kayıt Ol</button>
+        <button id="auth-tab-login" onclick="switchUserAuthTab('login')" class="flex-1 py-1.5 rounded-lg font-bold text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40 transition-all text-center" data-i18n="auth_tab_login">Giriş Yap</button>
+        <button id="auth-tab-register" onclick="switchUserAuthTab('register')" class="flex-1 py-1.5 rounded-lg font-semibold text-xs text-slate-400 hover:text-white transition-all text-center" data-i18n="auth_tab_register">Üye Ol</button>
       </div>
 
       <!-- Hata Bildirim Kutusu -->
       <div id="user-auth-error-box" class="hidden p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs flex items-center space-x-2">
         <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-rose-400"></i>
         <span id="user-auth-error-text" class="flex-1 text-[11px]">Hata mesajı</span>
+        <button id="auth-retry-init-btn" type="button" onclick="RotamCloud.retryInit()" class="hidden px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-[10px] font-bold shrink-0" data-i18n="auth_btn_retry">Yeniden Dene</button>
       </div>
 
       <!-- PANE 1: GİRİŞ YAP -->
       <div id="auth-pane-login" class="space-y-3">
         <form onsubmit="handleUserLoginSubmit(event)" class="space-y-3">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-300 mb-1">E-Posta</label>
-            <input type="email" id="auth-login-email" placeholder="ornek@rotam.com" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1" data-i18n="auth_label_email">E-Posta</label>
+            <input type="email" id="auth-login-email" placeholder="ornek@rotam.com" required autocomplete="email" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
           </div>
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label class="text-[11px] font-semibold text-slate-300">Şifre</label>
-              <button type="button" onclick="handleUserPasswordReset()" class="text-[10px] text-amber-400 hover:underline">Şifremi Unuttum?</button>
+              <label class="text-[11px] font-semibold text-slate-300" data-i18n="auth_label_password">Şifre</label>
+              <button type="button" onclick="handleUserPasswordReset()" class="text-[10px] text-amber-400 hover:underline" data-i18n="auth_btn_forgot">Şifremi Unuttum?</button>
             </div>
-            <input type="password" id="auth-login-pass" placeholder="••••••••" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+            <input type="password" id="auth-login-pass" placeholder="••••••••" required autocomplete="current-password" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
           </div>
-          <button type="submit" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs font-bold shadow-lg shadow-amber-500/20 active:scale-95 transition-all">
+          <button id="auth-login-submit-btn" type="submit" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs font-bold shadow-lg shadow-amber-500/20 active:scale-95 transition-all" data-i18n="auth_btn_login">
             Giriş Yap
           </button>
         </form>
 
         <div class="relative flex items-center justify-center py-1">
           <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-800"></div></div>
-          <span class="relative px-2 bg-slate-900 text-[10px] text-slate-500 uppercase tracking-wider font-semibold">veya</span>
+          <span class="relative px-2 bg-slate-900 text-[10px] text-slate-500 uppercase tracking-wider font-semibold" data-i18n="auth_or">veya</span>
         </div>
 
         <!-- Google ile Giriş -->
@@ -2938,7 +2957,7 @@
             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
             <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
           </svg>
-          <span>Google ile Devam Et</span>
+          <span data-i18n="auth_btn_google">Google ile Devam Et</span>
         </button>
       </div>
 
@@ -2946,19 +2965,19 @@
       <div id="auth-pane-register" class="hidden space-y-3">
         <form onsubmit="handleUserRegisterSubmit(event)" class="space-y-3">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Adınız / Takma Adınız</label>
-            <input type="text" id="auth-reg-name" placeholder="Örn: Yalçın Sürücü" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1" data-i18n="auth_label_name">Adınız / Takma Adınız</label>
+            <input type="text" id="auth-reg-name" placeholder="Örn: Yalçın Sürücü" required autocomplete="name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-300 mb-1">E-Posta</label>
-            <input type="email" id="auth-reg-email" placeholder="ornek@rotam.com" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1" data-i18n="auth_label_email">E-Posta</label>
+            <input type="email" id="auth-reg-email" placeholder="ornek@rotam.com" required autocomplete="email" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Şifre (En az 6 karakter)</label>
-            <input type="password" id="auth-reg-pass" placeholder="••••••••" minlength="6" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1" data-i18n="auth_label_password_min">Şifre (En az 6 karakter)</label>
+            <input type="password" id="auth-reg-pass" placeholder="••••••••" minlength="6" required autocomplete="new-password" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
           </div>
-          <button type="submit" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 active:scale-95 transition-all">
-            Hesap Oluştur & Kayıt Ol
+          <button id="auth-reg-submit-btn" type="submit" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 active:scale-95 transition-all" data-i18n="auth_btn_register">
+            Hesap Oluştur &amp; Üye Ol
           </button>
         </form>
       </div>
@@ -2974,19 +2993,19 @@
             <p id="user-profile-email" class="text-[11px] text-slate-400 truncate">user@email.com</p>
             <div class="flex items-center space-x-1.5 mt-1 text-[10px] text-emerald-400 font-semibold">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Bulut Senkronizasyonu Aktif</span>
+              <span data-i18n="auth_profile_sync_active">Aktif Üyelik &amp; Bulut Senkronizasyonu</span>
             </div>
           </div>
         </div>
 
         <button onclick="closeUserAuthModal(); openSavedRoutesModal(); switchSavedModalTab('saved');" class="w-full p-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold flex items-center justify-center space-x-2 transition-all">
           <i data-lucide="folder-heart" class="w-4 h-4 text-rose-400"></i>
-          <span>Kayıtlı Rotalarım & Bulut Arşivi</span>
+          <span data-i18n="auth_profile_saved_routes">Kayıtlı Rotalarım &amp; Bulut Arşivi</span>
         </button>
 
         <button onclick="RotamCloud.logout()" class="w-full py-2 px-3 rounded-xl bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 border border-rose-500/40 text-xs font-bold transition-all active:scale-95 flex items-center justify-center space-x-1.5">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-          <span>Oturumu Kapat</span>
+          <span data-i18n="auth_btn_logout">Oturumu Kapat</span>
         </button>
       </div>
 
@@ -4230,14 +4249,14 @@ service cloud.firestore {
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <!-- Rotam Firebase Bulut & Üyelik Servisi -->
-  <script src="firebase-service.js?v=1.5"></script>
+  <script src="firebase-service.js?v=1.6"></script>
 
   <!-- Kapsamlı Mekan Veritabanı (915+ Yer) -->
   <script src="places_data.js?v=3.3"></script>
   <!-- Çoklu Dil ve Çeviri Motoru (TR / EN) -->
-  <script src="translations.js?v=3.2"></script>
+  <script src="translations.js?v=3.3"></script>
   <!-- V3 JavaScript Uygulama Mantığı -->
-  <script src="app.js?v=6.4"></script>
+  <script src="app.js?v=6.5"></script>
 
   <!-- PWA Service Worker Registration & Cache Auto-Update -->
   <script>

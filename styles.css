@@ -2277,3 +2277,26 @@ body.sunlight-mode #floating-map-controls .glass-panel {
   transform: translateY(-2px);
 }
 
+/* ===================================================
+   MANDATORY AUTH GATE (ÜYELİK KAPISI KİLİDİ)
+   =================================================== */
+body.auth-locked #app-header,
+body.auth-locked #main-app-shell,
+body.auth-locked #mobile-bottom-nav {
+  filter: blur(10px) saturate(0.6) brightness(0.45);
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+@keyframes authGateShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.auth-gate-shake {
+  animation: authGateShake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+

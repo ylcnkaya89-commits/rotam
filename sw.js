@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v118 (Motion-Triggered Road Focus & Forward Look-Ahead Camera)
-const CACHE_NAME = 'rotam-cache-v118';
+// Rotam PWA Service Worker - v119 (Mandatory Member Authentication Gate)
+const CACHE_NAME = 'rotam-cache-v119';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 
@@ -78,8 +78,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. STATIC CDN ASSETS (Leaflet, Tailwind, Lucide, Yandex Maps API - Cache First)
-  if (url.hostname.includes('unpkg.com') || url.hostname.includes('cdn.tailwindcss.com') || url.hostname.includes('api-maps.yandex.ru')) {
+  // 2. STATIC CDN ASSETS (Leaflet, Tailwind, Lucide, Yandex Maps API, Firebase SDK - Cache First)
+  if (url.hostname.includes('unpkg.com') || url.hostname.includes('cdn.tailwindcss.com') || url.hostname.includes('api-maps.yandex.ru') || url.hostname.includes('gstatic.com')) {
     event.respondWith(
       caches.open(CDN_CACHE_NAME).then(async (cdnCache) => {
         const cached = await cdnCache.match(event.request);

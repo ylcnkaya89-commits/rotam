@@ -161,6 +161,17 @@ const CATEGORY_GROUPS = {
   service: ['service', 'repair']
 };
 
+function ensureAuthenticatedMember() {
+  if (typeof RotamCloud === 'undefined') return true;
+  if (RotamCloud.currentUser) return true;
+  if (typeof RotamCloud.enforceAuthGate === 'function') {
+    RotamCloud.enforceAuthGate();
+  } else if (typeof openUserAuthModal === 'function') {
+    openUserAuthModal(true);
+  }
+  return false;
+}
+
 // Modern Glassmorphic Non-Blocking Toast Notification System
 function showToast(message, type = 'info') {
   let container = document.getElementById('toast-container');
@@ -837,6 +848,7 @@ function proactivelyWarmUserLocation() {
     }
   } catch (e) {}
 
+  if (typeof RotamCloud !== 'undefined' && !RotamCloud.currentUser) return;
   if (_startupGeoInFlight || _startupGpsCompleted) return;
   if (typeof navigator === 'undefined' || !navigator.geolocation) return;
 
@@ -1022,6 +1034,7 @@ const RotamMotionFocus = {
   },
 
   start() {
+    if (typeof RotamCloud !== 'undefined' && !RotamCloud.currentUser) return;
     if (this.watchId !== null) return;
     if (typeof navigator === 'undefined' || !navigator.geolocation) return;
 
@@ -1039,6 +1052,17 @@ const RotamMotionFocus = {
       () => {},
       { enableHighAccuracy: true, maximumAge: 3000, timeout: 12000 }
     );
+  },
+
+  stop() {
+    if (this.watchId !== null && typeof navigator !== 'undefined' && navigator.geolocation) {
+      try { navigator.geolocation.clearWatch(this.watchId); } catch (e) {}
+    }
+    this.watchId = null;
+    this.isRoadFocused = false;
+    this.movingPings = 0;
+    this.stationaryAnchor = null;
+    this.lastCoord = null;
   },
 
   onPosition(pos) {
@@ -1492,8 +1516,12 @@ function dismissSplashScreen() {
       if (typeof selectVehicle === 'function' && window.state) {
         selectVehicle(window.state.currentVehicle || 'motorcycle');
       }
-      if (typeof proactivelyWarmUserLocation === 'function') {
-        proactivelyWarmUserLocation();
+      if (typeof RotamCloud === 'undefined' || RotamCloud.currentUser) {
+        if (typeof proactivelyWarmUserLocation === 'function') {
+          proactivelyWarmUserLocation();
+        }
+      } else if (typeof RotamCloud.enforceAuthGate === 'function') {
+        RotamCloud.enforceAuthGate();
       }
       if (map) map.invalidateSize();
     }, 600);
@@ -1543,6 +1571,7 @@ function toggleSidebar() {
 // SÜRÜCÜ & KEŞİF MERKEZİ (UNIFIED DRIVER HUB MODAL)
 // ==========================================
 function openDriverHubModal(tab = 'presets') {
+  if (!ensureAuthenticatedMember()) return;
   const modal = document.getElementById('modal-driver-hub');
   if (modal) {
     modal.classList.remove('hidden');
@@ -5710,6 +5739,7 @@ function showLoadingBanner(show, text) {
 }
 
 async function calculateRouteMain() {
+  if (!ensureAuthenticatedMember()) return;
   showLoadingBanner(true, '1. Rota durakları kontrol ediliyor...');
 
   // Auto geocode any waypoint with a name but missing coordinates
@@ -7836,6 +7866,10 @@ function switchRightTab(tab) {
 // ESC tuşu ile en üstteki açık modal, alt çekmece veya panelleri hiyerarşik kapatma
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if (typeof RotamCloud !== 'undefined' && !RotamCloud.currentUser) {
+      if (typeof closeUserAuthModal === 'function') closeUserAuthModal();
+      return;
+    }
     const isVisible = (id) => {
       const el = document.getElementById(id);
       return el && !el.classList.contains('hidden') && el.style.display !== 'none';
@@ -9119,6 +9153,7 @@ function switchSavedModalTab(tab = 'saved') {
 }
 
 function openSavedRoutesModal() {
+  if (!ensureAuthenticatedMember()) return;
   const modal = document.getElementById('modal-saved-routes');
   if (!modal) return;
   modal.classList.remove('hidden');
@@ -11361,10 +11396,10 @@ document.addEventListener('DOMContentLoaded', () => {
     dismissSplashScreen();
   }, 150);
 
-  // Auto-open Admin Analytics modal if requested via URL param (e.g. ?admin=1)
+  // Auto-open Admin Analytics modal if requested via URL param (e.g. ?admin=1) and authenticated
   try {
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.has('admin')) {
+    if (urlParams.has('admin') && (typeof RotamCloud === 'undefined' || RotamCloud.currentUser)) {
       setTimeout(() => {
         if (typeof openAdminModal === 'function') openAdminModal(false, 'analytics');
       }, 350);
@@ -13675,6 +13710,7 @@ const LiveNavigation = {
   },
 
   startFreeRide() {
+    if (!ensureAuthenticatedMember()) return;
     this.isActive = true;
     this.isFreeRide = true;
     this.wasFreeRide = true;
@@ -13763,6 +13799,7 @@ const LiveNavigation = {
   },
 
   start(forceSimulation = false) {
+    if (!ensureAuthenticatedMember()) return;
     const valid = (state.waypoints || []).filter(w => w.lat !== null && w.lon !== null);
     if (valid.length < 2) {
       const msg = (typeof t === 'function')

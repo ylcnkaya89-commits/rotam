@@ -8,6 +8,10 @@ const RotamCloud = {
   db: null,
   currentUser: null,
   isConfigured: false,
+  authResolved: false,
+  _postAuthBootDone: false,
+  _authSafetyTimer: null,
+  _activeAuthTab: 'login',
 
   // Projenin Varsayılan Firebase Yapılandırması (rotam-motor)
   DEFAULT_CONFIG: {
@@ -40,18 +44,56 @@ const RotamCloud = {
     return true;
   },
 
+  isAuthenticated() {
+    return Boolean(this.currentUser);
+  },
+
   init() {
+    if (this._authSafetyTimer) {
+      clearTimeout(this._authSafetyTimer);
+      this._authSafetyTimer = null;
+    }
+
     if (typeof firebase === 'undefined') {
       console.warn('Firebase SDK henüz yüklenmedi.');
+      this.isConfigured = false;
+      this.authResolved = true;
+      this.currentUser = null;
+      this.enforceAuthGate();
+      this.showAuthError(
+        (window.state && window.state.lang === 'en')
+          ? 'Membership service could not be loaded. Check your internet connection and tap Retry.'
+          : 'Üyelik servisi yüklenemedi. Lütfen internet bağlantınızı kontrol edip Yeniden Dene butonuna basın.',
+        true
+      );
       return;
     }
 
     const config = this.getConfig();
     if (!config || !config.apiKey) {
       this.isConfigured = false;
-      this.updateHeaderUI();
+      this.authResolved = true;
+      this.currentUser = null;
+      this.enforceAuthGate();
+      this.showAuthError(
+        (window.state && window.state.lang === 'en')
+          ? 'Cloud authentication configuration is missing.'
+          : 'Üyelik sistemi yapılandırması bulunamadı.',
+        true
+      );
       return;
     }
+
+    // Açılışta oturum çözülene kadar uygulamayı kilitle ve yükleniyor ekranını göster
+    this.authResolved = false;
+    this.enforceAuthGate();
+
+    this._authSafetyTimer = setTimeout(() => {
+      if (!this.authResolved) {
+        this.authResolved = true;
+        this.enforceAuthGate();
+      }
+    }, 4500);
 
     try {
       if (!firebase.apps.length) {
@@ -63,18 +105,147 @@ const RotamCloud = {
 
       // Listen for authentication changes
       this.auth.onAuthStateChanged((user) => {
+        if (this._authSafetyTimer) {
+          clearTimeout(this._authSafetyTimer);
+          this._authSafetyTimer = null;
+        }
+        this.authResolved = true;
         this.currentUser = user;
-        this.updateHeaderUI();
+        this.enforceAuthGate();
         if (user) {
           console.log('RotamCloud: Kullanıcı aktif:', user.email);
           this.syncUserProfile(user);
           this.syncCloudRoutesToLocal();
+          this._onPostAuthUnlock();
         }
       });
     } catch (err) {
       console.error('RotamCloud başlatma hatası:', err);
       this.isConfigured = false;
+      this.authResolved = true;
+      this.currentUser = null;
+      this.enforceAuthGate();
+      this.showAuthError(this.formatError(err), true);
     }
+  },
+
+  retryInit() {
+    this.clearAuthError();
+    if (typeof firebase === 'undefined') {
+      window.location.reload();
+      return;
+    }
+    this.init();
+  },
+
+  enforceAuthGate() {
+    const shellIds = ['app-header', 'main-app-shell', 'mobile-bottom-nav'];
+    const closeBtn = document.getElementById('btn-close-user-auth');
+    const mandatoryBanner = document.getElementById('auth-gate-mandatory-banner');
+    const loadingPane = document.getElementById('auth-pane-loading');
+    const tabsContainer = document.getElementById('auth-tabs-container');
+    const modal = document.getElementById('modal-user-auth');
+
+    if (this.currentUser) {
+      document.body.classList.remove('auth-locked');
+      shellIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.inert = false;
+          el.removeAttribute('aria-hidden');
+        }
+      });
+
+      if (closeBtn) closeBtn.classList.remove('hidden');
+      if (mandatoryBanner) mandatoryBanner.classList.add('hidden');
+      if (loadingPane) loadingPane.classList.add('hidden');
+
+      // Giriş/kayıt veya bekleme ekranı açıksa otomatik kapat (profil sekmesindeysek açık kalabilir)
+      if (modal && !modal.classList.contains('hidden')) {
+        const paneProfile = document.getElementById('auth-pane-profile');
+        if (!paneProfile || paneProfile.classList.contains('hidden')) {
+          this.closeModal(true);
+        }
+      }
+      this.updateHeaderUI();
+      return;
+    }
+
+    // Üye oturumu yok -> Tüm uygulama kilitli
+    this._postAuthBootDone = false;
+    document.body.classList.add('auth-locked');
+    shellIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.inert = true;
+        el.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    if (typeof LiveNavigation !== 'undefined' && LiveNavigation.isActive && typeof LiveNavigation.stop === 'function') {
+      LiveNavigation.stop(false);
+    }
+    if (typeof RotamMotionFocus !== 'undefined' && typeof RotamMotionFocus.stop === 'function') {
+      RotamMotionFocus.stop();
+    }
+
+    // Kilit arkasındaki açık modalları/çekmeceleri kapat
+    [
+      'modal-driver-hub', 'modal-discover', 'modal-saved-routes', 'modal-save-route',
+      'modal-convoy', 'modal-admin', 'modal-admin-auth', 'modal-admin-change-pass',
+      'modal-place-detail', 'modal-ride-summary', 'modal-start-ride-choice',
+      'modal-location-picker', 'modal-gpx-import', 'rotam-manual-waypoint-modal',
+      'rotam-set-special-modal'
+    ].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+    if (typeof closeRightPanel === 'function') closeRightPanel();
+
+    if (closeBtn) closeBtn.classList.add('hidden');
+    if (mandatoryBanner) mandatoryBanner.classList.remove('hidden');
+    if (modal) modal.classList.remove('hidden');
+
+    if (!this.authResolved) {
+      if (loadingPane) loadingPane.classList.remove('hidden');
+      if (tabsContainer) tabsContainer.classList.add('hidden');
+      ['auth-pane-login', 'auth-pane-register', 'auth-pane-profile'].forEach(id => {
+        document.getElementById(id)?.classList.add('hidden');
+      });
+    } else {
+      if (loadingPane) loadingPane.classList.add('hidden');
+      switchUserAuthTab(this._activeAuthTab === 'register' ? 'register' : 'login');
+    }
+
+    this.updateHeaderUI();
+    if (typeof initIcons === 'function') initIcons();
+  },
+
+  _onPostAuthUnlock() {
+    if (this._postAuthBootDone || !this.currentUser) return;
+    this._postAuthBootDone = true;
+
+    // Konvoy sürücü adını üye adıyla güncelle
+    if (typeof RotamConvoy !== 'undefined' && RotamConvoy.currentUser) {
+      const savedName = localStorage.getItem('rotam_convoy_name');
+      if (!savedName && (this.currentUser.displayName || this.currentUser.email)) {
+        RotamConvoy.currentUser.name = this.currentUser.displayName || this.currentUser.email.split('@')[0];
+      }
+    }
+
+    if (typeof map !== 'undefined' && map) {
+      setTimeout(() => map.invalidateSize(), 120);
+    }
+
+    // Splash kalktıktan sonra GPS konum ısınmasını başlat
+    if (!document.getElementById('splash-screen') && typeof proactivelyWarmUserLocation === 'function') {
+      proactivelyWarmUserLocation();
+    }
+
+    // URL parametresi ile ?admin istenmişse giriş sonrası aç
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('admin') && typeof openAdminModal === 'function') {
+        setTimeout(() => openAdminModal(false, 'analytics'), 350);
+      }
+    } catch (e) {}
   },
 
   // Update Top Header User Button UI
@@ -96,7 +267,8 @@ const RotamCloud = {
         userBadge.classList.remove('hidden');
       }
     } else {
-      btnLabel.textContent = 'Giriş Yap';
+      const isEn = (window.state && window.state.lang === 'en');
+      btnLabel.textContent = isEn ? 'Login' : 'Giriş Yap';
       if (btnTrigger) {
         btnTrigger.classList.remove('text-emerald-300', 'border-emerald-500/40', 'bg-emerald-950/40');
         btnTrigger.classList.add('text-amber-300', 'border-amber-500/30');
@@ -111,31 +283,47 @@ const RotamCloud = {
   // E-Posta & Şifre ile Giriş
   async loginWithEmail(email, password) {
     if (!this.checkConfig()) return false;
+    const btn = document.getElementById('auth-login-submit-btn');
+    if (btn) btn.disabled = true;
     try {
       const cred = await this.auth.signInWithEmailAndPassword(email, password);
+      this.currentUser = cred.user;
+      this.authResolved = true;
       showToast(`Hoş geldiniz, ${cred.user.displayName || cred.user.email} 👋`, 'success');
-      this.closeModal();
+      this.enforceAuthGate();
+      this.closeModal(true);
+      this._onPostAuthUnlock();
       return true;
     } catch (err) {
       this.showAuthError(this.formatError(err));
       return false;
+    } finally {
+      if (btn) btn.disabled = false;
     }
   },
 
   // E-Posta & Şifre ile Yeni Kayıt
   async registerWithEmail(name, email, password) {
     if (!this.checkConfig()) return false;
+    const btn = document.getElementById('auth-reg-submit-btn');
+    if (btn) btn.disabled = true;
     try {
       const cred = await this.auth.createUserWithEmailAndPassword(email, password);
       if (name && cred.user) {
         await cred.user.updateProfile({ displayName: name });
       }
+      this.currentUser = cred.user;
+      this.authResolved = true;
       showToast(`Hesabınız başarıyla oluşturuldu! Hoş geldiniz 🎉`, 'success');
-      this.closeModal();
+      this.enforceAuthGate();
+      this.closeModal(true);
+      this._onPostAuthUnlock();
       return true;
     } catch (err) {
       this.showAuthError(this.formatError(err));
       return false;
+    } finally {
+      if (btn) btn.disabled = false;
     }
   },
 
@@ -145,8 +333,12 @@ const RotamCloud = {
     try {
       const provider = new firebase.auth.GoogleAuthProvider();
       const result = await this.auth.signInWithPopup(provider);
+      this.currentUser = result.user;
+      this.authResolved = true;
       showToast(`Google ile giriş yapıldı: ${result.user.displayName || result.user.email} 🚀`, 'success');
-      this.closeModal();
+      this.enforceAuthGate();
+      this.closeModal(true);
+      this._onPostAuthUnlock();
       return true;
     } catch (err) {
       this.showAuthError(this.formatError(err));
@@ -167,15 +359,21 @@ const RotamCloud = {
     }
   },
 
-  // Oturumu Kapat
+  // Oturumu Kapat -> Uygulamayı tekrar kilitle
   async logout() {
     if (!this.auth) return;
     try {
       await this.auth.signOut();
       this.currentUser = null;
-      this.updateHeaderUI();
-      showToast('Bulut oturumu kapatıldı. Yerel moddasınız.', 'info');
-      this.closeModal();
+      this.authResolved = true;
+      this._activeAuthTab = 'login';
+      this.enforceAuthGate();
+      showToast(
+        (window.state && window.state.lang === 'en')
+          ? 'Signed out. Please sign in to continue using ROTAM.'
+          : 'Oturum kapatıldı. Devam etmek için lütfen üye girişi yapın.',
+        'info'
+      );
     } catch (err) {
       showToast('Çıkış yapılırken hata oluştu.', 'error');
     }
@@ -277,9 +475,11 @@ const RotamCloud = {
     return true;
   },
 
-  showAuthError(msg) {
+  showAuthError(msg, allowRetry = false) {
     const errEl = document.getElementById('user-auth-error-text');
     const errBox = document.getElementById('user-auth-error-box');
+    const retryBtn = document.getElementById('auth-retry-init-btn');
+    if (retryBtn) retryBtn.classList.toggle('hidden', !allowRetry);
     if (errEl && errBox) {
       errEl.textContent = msg;
       errBox.classList.remove('hidden');
@@ -290,7 +490,9 @@ const RotamCloud = {
 
   clearAuthError() {
     const errBox = document.getElementById('user-auth-error-box');
+    const retryBtn = document.getElementById('auth-retry-init-btn');
     if (errBox) errBox.classList.add('hidden');
+    if (retryBtn) retryBtn.classList.add('hidden');
   },
 
   formatError(err) {
@@ -308,6 +510,13 @@ const RotamCloud = {
         return 'Geçerli bir e-posta adresi yazın.';
       case 'auth/popup-closed-by-user':
         return 'Google giriş penceresi kapatıldı.';
+      case 'auth/popup-blocked':
+      case 'auth/operation-not-supported-in-this-environment':
+        return 'Bu ortamda Google açılır penceresi desteklenmiyor. Lütfen E-Posta & Şifre ile giriş yapın veya üye olun.';
+      case 'auth/network-request-failed':
+        return 'Ağ bağlantısı hatası. İnternet bağlantınızı kontrol edin.';
+      case 'auth/too-many-requests':
+        return 'Çok fazla başarısız deneme yapıldı. Lütfen biraz bekleyip tekrar deneyin.';
       case 'auth/unauthorized-domain':
         return 'Bu alan adı Firebase konsolunda yetkilendirilmemiş. Firebase Console > Authentication > Settings > Authorized domains bölümüne ylcnkaya89-commits.github.io alan adını ekleyin.';
       case 'auth/operation-not-allowed':
@@ -317,10 +526,25 @@ const RotamCloud = {
     }
   },
 
-  closeModal() {
+  closeModal(force = false) {
+    if (!this.currentUser && !force) {
+      const card = document.getElementById('user-auth-card');
+      if (card) {
+        card.classList.remove('auth-gate-shake');
+        void card.offsetWidth;
+        card.classList.add('auth-gate-shake');
+      }
+      this.showAuthError(
+        (window.state && window.state.lang === 'en')
+          ? 'Membership is required to use ROTAM. Please sign in or create an account.'
+          : 'ROTAM uygulamasını kullanabilmek için üye girişi yapmanız zorunludur.'
+      );
+      return false;
+    }
     const modal = document.getElementById('modal-user-auth');
     if (modal) modal.classList.add('hidden');
     this.clearAuthError();
+    return true;
   },
 
   openConfigTab() {
@@ -331,27 +555,37 @@ const RotamCloud = {
 window.RotamCloud = RotamCloud;
 
 // UI Modal Controller Functions
-function openUserAuthModal() {
+function openUserAuthModal(forceGate = false) {
   const modal = document.getElementById('modal-user-auth');
   if (!modal) return;
   modal.classList.remove('hidden');
   RotamCloud.clearAuthError();
 
-  if (RotamCloud.currentUser) {
+  const closeBtn = document.getElementById('btn-close-user-auth');
+  const mandatoryBanner = document.getElementById('auth-gate-mandatory-banner');
+
+  if (RotamCloud.currentUser && !forceGate) {
+    if (closeBtn) closeBtn.classList.remove('hidden');
+    if (mandatoryBanner) mandatoryBanner.classList.add('hidden');
     switchUserAuthTab('profile');
   } else {
-    switchUserAuthTab('login');
+    if (closeBtn) closeBtn.classList.add('hidden');
+    if (mandatoryBanner) mandatoryBanner.classList.remove('hidden');
+    switchUserAuthTab(RotamCloud._activeAuthTab === 'register' ? 'register' : 'login');
   }
 
   if (typeof initIcons === 'function') initIcons();
 }
 
-function closeUserAuthModal() {
-  RotamCloud.closeModal();
+function closeUserAuthModal(force = false) {
+  return RotamCloud.closeModal(force);
 }
 
 function switchUserAuthTab(tab) {
   RotamCloud.clearAuthError();
+  if (tab === 'login' || tab === 'register') {
+    RotamCloud._activeAuthTab = tab;
+  }
   const tabsContainer = document.getElementById('auth-tabs-container');
   const tabLogin = document.getElementById('auth-tab-login');
   const tabRegister = document.getElementById('auth-tab-register');
@@ -359,9 +593,10 @@ function switchUserAuthTab(tab) {
   const paneLogin = document.getElementById('auth-pane-login');
   const paneRegister = document.getElementById('auth-pane-register');
   const paneProfile = document.getElementById('auth-pane-profile');
+  const paneLoading = document.getElementById('auth-pane-loading');
 
   // Hide all panes
-  [paneLogin, paneRegister, paneProfile].forEach(p => p?.classList.add('hidden'));
+  [paneLogin, paneRegister, paneProfile, paneLoading].forEach(p => p?.classList.add('hidden'));
 
   // Tab button classes
   const btnClassInactive = 'flex-1 py-1.5 rounded-lg font-semibold text-xs text-slate-400 hover:text-white transition-all text-center';

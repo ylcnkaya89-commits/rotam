@@ -529,7 +529,26 @@ window.TRANSLATIONS = {
     hub_language_title: "Uygulama Dili / Language",
     hub_language_sub: "Türkçe ve İngilizce arasında geçiş yapın",
     mobile_layer_lang: "Dil / Language",
-    btn_close: "Kapat"
+    btn_close: "Kapat",
+    auth_gate_title: "Rotam Üye Girişi",
+    auth_gate_subtitle: "Rota planlamak ve sürüşe başlamak için üye hesabı gereklidir",
+    auth_gate_mandatory_notice: "ROTAM yalnızca kayıtlı üyelere açıktır. Giriş yapın veya saniyeler içinde ücretsiz üye olun.",
+    auth_loading_session: "Üyelik oturumu kontrol ediliyor...",
+    auth_tab_login: "Giriş Yap",
+    auth_tab_register: "Üye Ol",
+    auth_btn_retry: "Yeniden Dene",
+    auth_label_email: "E-Posta",
+    auth_label_password: "Şifre",
+    auth_label_password_min: "Şifre (En az 6 karakter)",
+    auth_label_name: "Adınız / Takma Adınız",
+    auth_btn_forgot: "Şifremi Unuttum?",
+    auth_btn_login: "Giriş Yap",
+    auth_btn_register: "Hesap Oluştur & Üye Ol",
+    auth_or: "veya",
+    auth_btn_google: "Google ile Devam Et",
+    auth_profile_sync_active: "Aktif Üyelik & Bulut Senkronizasyonu",
+    auth_profile_saved_routes: "Kayıtlı Rotalarım & Bulut Arşivi",
+    auth_btn_logout: "Oturumu Kapat"
   },
 
   en: {
@@ -1058,7 +1077,26 @@ window.TRANSLATIONS = {
     hub_language_title: "App Language / Dil",
     hub_language_sub: "Switch between Turkish and English",
     mobile_layer_lang: "Language / Dil",
-    btn_close: "Close"
+    btn_close: "Close",
+    auth_gate_title: "Rotam Member Sign In",
+    auth_gate_subtitle: "A member account is required to plan routes and start riding",
+    auth_gate_mandatory_notice: "ROTAM is exclusive to registered members. Sign in or create a free account in seconds.",
+    auth_loading_session: "Verifying membership session...",
+    auth_tab_login: "Sign In",
+    auth_tab_register: "Sign Up",
+    auth_btn_retry: "Retry",
+    auth_label_email: "Email",
+    auth_label_password: "Password",
+    auth_label_password_min: "Password (Min. 6 characters)",
+    auth_label_name: "Name / Nickname",
+    auth_btn_forgot: "Forgot Password?",
+    auth_btn_login: "Sign In",
+    auth_btn_register: "Create Account & Join",
+    auth_or: "or",
+    auth_btn_google: "Continue with Google",
+    auth_profile_sync_active: "Active Membership & Cloud Sync",
+    auth_profile_saved_routes: "My Saved Routes & Cloud Archive",
+    auth_btn_logout: "Sign Out"
   }
 };
 
@@ -1157,6 +1195,11 @@ function applyTranslations() {
   const popoverLang = document.getElementById('popover-lang-code');
   if (popoverLang) popoverLang.textContent = lang === 'en' ? '🇬🇧 EN' : '🇹🇷 TR';
 
+  const authGateFlag = document.getElementById('auth-gate-lang-flag');
+  const authGateCode = document.getElementById('auth-gate-lang-code');
+  if (authGateFlag) authGateFlag.textContent = lang === 'en' ? '🇬🇧' : '🇹🇷';
+  if (authGateCode) authGateCode.textContent = lang === 'en' ? 'EN' : 'TR';
+
   const hubBtnTr = document.getElementById('hub-lang-btn-tr');
   const hubBtnEn = document.getElementById('hub-lang-btn-en');
   if (hubBtnTr && hubBtnEn) {
@@ -1185,6 +1228,7 @@ function applyTranslations() {
   if (typeof filterDiscoverPlaces === 'function') filterDiscoverPlaces();
   if (typeof initIcons === 'function') initIcons();
   if (window.RotamAutoTheme && typeof window.RotamAutoTheme.updateUI === 'function') window.RotamAutoTheme.updateUI();
+  if (window.RotamCloud && typeof window.RotamCloud.updateHeaderUI === 'function') window.RotamCloud.updateHeaderUI();
 }
 
 /**
