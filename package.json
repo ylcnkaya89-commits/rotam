@@ -1,6 +1,6 @@
 {
   "name": "rotam",
-  "version": "1.0.0",
+  "version": "4.0.0",
   "description": "Rotam Moto Route Planner",
   "scripts": {
     "build": "echo 'No build step required for static HTML'",

@@ -1,12 +1,12 @@
 /**
- * ROTAM V3 - Internationalization (i18n) Engine & Translations
+ * ROTAM V4 - Internationalization (i18n) Engine & Translations
  * Supported Languages: Türkçe (tr), English (en)
  */
 
 window.TRANSLATIONS = {
   tr: {
     // Brand & Slogan
-    app_title: "Rotam V3 | Profesyonel Seyahat, Rota ve Keşif Platformu",
+    app_title: "Rotam V4 | Profesyonel Seyahat, Rota ve Keşif Platformu",
     app_subtitle: "Seyahat, Rota & Keşif Platformu",
     slogan_title: "Yolculuğun sadece bir varış noktası değil.",
     slogan_desc: "Rotanı oluştur, keşfedilecek yerleri bul ve yolculuğunu unutulmaz hale getir.",
@@ -493,7 +493,7 @@ window.TRANSLATIONS = {
     btn_open_in_gmaps: "Google Maps'te Aç",
     staging_stops_details: "Duraklar & Detay",
     hub_title: "Sürücü & Keşif Merkezi",
-    hub_badge: "V3 HUB",
+    hub_badge: "V4 HUB",
     hub_subtitle: "Rotanızı zenginleştirin, ikonik güzergahları keşfedin ve sürüş araçlarını yönetin.",
     hub_tab_presets: "Efsane Rotalar",
     hub_tab_discover: "Türkiye'yi Keşfet",
@@ -553,7 +553,7 @@ window.TRANSLATIONS = {
 
   en: {
     // Brand & Slogan
-    app_title: "Rotam V3 | Professional Travel, Route & Discovery Platform",
+    app_title: "Rotam V4 | Professional Travel, Route & Discovery Platform",
     app_subtitle: "Travel, Route & Discovery Platform",
     slogan_title: "The journey is more than just a destination.",
     slogan_desc: "Create your route, discover hidden spots, and make your trip unforgettable.",
@@ -1041,7 +1041,7 @@ window.TRANSLATIONS = {
     btn_open_in_gmaps: "Open in Google Maps",
     staging_stops_details: "Stops & Details",
     hub_title: "Driver & Discovery Hub",
-    hub_badge: "V3 HUB",
+    hub_badge: "V4 HUB",
     hub_subtitle: "Enrich your route, discover iconic paths, and manage driving tools.",
     hub_tab_presets: "Epic Routes",
     hub_tab_discover: "Explore Turkey",

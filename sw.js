@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v119 (Mandatory Member Authentication Gate)
-const CACHE_NAME = 'rotam-cache-v119';
+// Rotam PWA Service Worker - v120 (ROTAM V4 Milestone Release)
+const CACHE_NAME = 'rotam-cache-v120';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 

@@ -6,8 +6,10 @@
     <string>Rotam</string>
     <key>CFBundleIdentifier</key>
     <string>com.rotam.desktop</string>
+    <key>CFBundleShortVersionString</key>
+    <string>4.0.0</string>
     <key>CFBundleVersion</key>
-    <string>1.0</string>
+    <string>4.0.0</string>
     <key>CFBundleExecutable</key>
     <string>Rotam</string>
     <key>NSLocationWhenInUseUsageDescription</key>
