@@ -12220,7 +12220,7 @@ window.DEFAULT_HISTORIC_PLACES = [
     "name": "Delphi Antik Kenti & Apollon Tapınağı",
     "category": "historic",
     "lat": 38.4824,
-    "lon": 22.5010,
+    "lon": 22.501,
     "description": "Parnassos Dağı, Yunanistan; Antik kehanet merkezi, dağ yamacı tiyatrosu ve Korint Körfezi panoraması.",
     "rating": 5,
     "city": "Yunanistan",
@@ -12244,7 +12244,7 @@ window.DEFAULT_HISTORIC_PLACES = [
     "name": "Kavala Kalesi & Su Kemerleri",
     "category": "historic",
     "lat": 40.9328,
-    "lon": 24.4140,
+    "lon": 24.414,
     "description": "Kavala, Yunanistan; Osmanlı dönemi kale yarımadası, Mehmet Ali Paşa Külliyesi ve deniz manzaralı virajlar.",
     "rating": 5,
     "city": "Yunanistan",
@@ -12268,7 +12268,7 @@ window.DEFAULT_HISTORIC_PLACES = [
     "name": "Monemvasia Orta Çağ Ada Kalesi",
     "category": "historic",
     "lat": 36.6875,
-    "lon": 23.0560,
+    "lon": 23.056,
     "description": "Peloponez, Yunanistan; Denizden yükselen dev kaya üzerindeki Bizans kale kenti ve taş sokaklar.",
     "rating": 5,
     "city": "Yunanistan",
@@ -12568,7 +12568,7 @@ window.DEFAULT_HISTORIC_PLACES = [
     "name": "Duomo di Firenze (Floransa Katedrali)",
     "category": "historic",
     "lat": 43.7731,
-    "lon": 11.2560,
+    "lon": 11.256,
     "description": "Floransa, İtalya; Brunelleschi kubbesi, Rönesans sanatı ve Toskana'nın virajlı selvi ağaçlı tepeleri.",
     "rating": 5,
     "city": "İtalya",
@@ -12616,7 +12616,7 @@ window.DEFAULT_HISTORIC_PLACES = [
     "name": "Furka Geçidi & Rhone Buzulu (2429m)",
     "category": "mountain_pass",
     "lat": 46.5728,
-    "lon": 8.4150,
+    "lon": 8.415,
     "description": "İsviçre Alpleri; James Bond Goldfinger filminin çekildiği Hotel Belvédère ve buzul mağarası rotası.",
     "rating": 5,
     "city": "İsviçre",
@@ -12652,7 +12652,7 @@ window.DEFAULT_HISTORIC_PLACES = [
     "name": "Gergeti Teslis Kilisesi & Kazbek Dağı (2170m)",
     "category": "historic",
     "lat": 42.6625,
-    "lon": 44.6150,
+    "lon": 44.615,
     "description": "Kafkas Dağları, Gürcistan; 5054 metrelik karlı Kazbek zirvesi önünde 14. yüzyıl taş kilisesi ve Askeri Yol rotası.",
     "rating": 5,
     "city": "Gürcistan",
@@ -12724,7 +12724,7 @@ window.DEFAULT_HISTORIC_PLACES = [
     "name": "Mostar Köprüsü (Stari Most, UNESCO)",
     "category": "historic",
     "lat": 43.3372,
-    "lon": 17.8150,
+    "lon": 17.815,
     "description": "Mostar, Bosna-Hersek; Mimar Hayreddin'in 1566 şaheseri, zümrüt yeşili Neretva Nehri ve tarihi taş çarşı.",
     "rating": 5,
     "city": "Bosna-Hersek",
@@ -12779,7 +12779,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "45 dk",
-    "tags": ["tekirdağ köftesi", "ızgara", "geleneksel", "mola"],
+    "tags": [
+      "tekirdağ köftesi",
+      "ızgara",
+      "geleneksel",
+      "mola"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12794,7 +12799,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & Gün Batımı",
     "recommended_duration": "1 saat",
-    "tags": ["tekirdağ köfte", "hayrabolu tatlısı", "sahil", "mola"],
+    "tags": [
+      "tekirdağ köfte",
+      "hayrabolu tatlısı",
+      "sahil",
+      "mola"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12809,7 +12819,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşamüstü",
     "recommended_duration": "45 dk",
-    "tags": ["edirne ciğeri", "yaprak ciğer", "karaağaç biberi"],
+    "tags": [
+      "edirne ciğeri",
+      "yaprak ciğer",
+      "karaağaç biberi"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12824,7 +12838,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.7,
     "best_time": "Tüm Gün",
     "recommended_duration": "40 dk",
-    "tags": ["satır köfte", "piyaz", "tarihi lokanta"],
+    "tags": [
+      "satır köfte",
+      "piyaz",
+      "tarihi lokanta"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12839,7 +12857,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "45 dk",
-    "tags": ["kırklareli köftesi", "hardaliye", "manda yoğurdu"],
+    "tags": [
+      "kırklareli köftesi",
+      "hardaliye",
+      "manda yoğurdu"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12854,7 +12876,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Akşam & Gün Batımı",
     "recommended_duration": "1.5 saat",
-    "tags": ["deniz ürünleri", "boğaz balıkçısı", "tarihi", "manzara"],
+    "tags": [
+      "deniz ürünleri",
+      "boğaz balıkçısı",
+      "tarihi",
+      "manzara"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12869,7 +12896,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["balıkçı", "otopark", "motorcu dostu", "boğaz"],
+    "tags": [
+      "balıkçı",
+      "otopark",
+      "motorcu dostu",
+      "boğaz"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12884,7 +12916,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["asma yaprağında sardalya", "feribot yanı", "mola"],
+    "tags": [
+      "asma yaprağında sardalya",
+      "feribot yanı",
+      "mola"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12899,7 +12935,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Gün Batımı",
     "recommended_duration": "1.5 saat",
-    "tags": ["assos liman", "ege mezeleri", "ahtapot", "romantik"],
+    "tags": [
+      "assos liman",
+      "ege mezeleri",
+      "ahtapot",
+      "romantik"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12914,7 +12955,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["orijinal iskender", "bursa kebabı", "efsane"],
+    "tags": [
+      "orijinal iskender",
+      "bursa kebabı",
+      "efsane"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12929,7 +12974,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["bursa döner", "cemal usta", "tarihi lezzet"],
+    "tags": [
+      "bursa döner",
+      "cemal usta",
+      "tarihi lezzet"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12944,7 +12993,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Tüm Gün",
     "recommended_duration": "45 dk",
-    "tags": ["köfteci orhan", "karayolu", "motorcu dostu", "hızlı servis"],
+    "tags": [
+      "köfteci orhan",
+      "karayolu",
+      "motorcu dostu",
+      "hızlı servis"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12959,7 +13013,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Sabah & İkindi",
     "recommended_duration": "1.5 saat",
-    "tags": ["tirilye", "çamlı kahve", "manzara", "viraj rotası"],
+    "tags": [
+      "tirilye",
+      "çamlı kahve",
+      "manzara",
+      "viraj rotası"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12974,7 +13033,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "45 dk",
-    "tags": ["ıslama köfte", "sakarya", "tarihi 1912"],
+    "tags": [
+      "ıslama köfte",
+      "sakarya",
+      "tarihi 1912"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -12989,7 +13052,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "45 dk",
-    "tags": ["ıslama köfte", "kabak tatlısı", "esnaf lokantası"],
+    "tags": [
+      "ıslama köfte",
+      "kabak tatlısı",
+      "esnaf lokantası"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13004,7 +13071,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "24 Saat Açık",
     "recommended_duration": "30 dk",
-    "tags": ["susurluk tostu", "köpüklü ayran", "efsane mola", "24 saat"],
+    "tags": [
+      "susurluk tostu",
+      "köpüklü ayran",
+      "efsane mola",
+      "24 saat"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13019,7 +13091,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Sabah & Öğle",
     "recommended_duration": "30 dk",
-    "tags": ["gurme tost", "mihaliç peyniri", "sanayi tostu"],
+    "tags": [
+      "gurme tost",
+      "mihaliç peyniri",
+      "sanayi tostu"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13034,7 +13110,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Akşam & Gün Batımı",
     "recommended_duration": "2 saat",
-    "tags": ["cunda adası", "ege otları", "gurme balık", "deniz kıyısı"],
+    "tags": [
+      "cunda adası",
+      "ege otları",
+      "gurme balık",
+      "deniz kıyısı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13049,7 +13130,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["unesco", "anadolu mutfağı", "kadıköy", "gurme"],
+    "tags": [
+      "unesco",
+      "anadolu mutfağı",
+      "kadıköy",
+      "gurme"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13064,7 +13150,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1.5 saat",
-    "tags": ["karaköy", "çinili lokanta", "esnaf lokantası", "tarihi"],
+    "tags": [
+      "karaköy",
+      "çinili lokanta",
+      "esnaf lokantası",
+      "tarihi"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13079,7 +13170,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Tüm Gün",
     "recommended_duration": "45 dk",
-    "tags": ["sultanahmet köftecisi", "tarihi 1920", "turistik"],
+    "tags": [
+      "sultanahmet köftecisi",
+      "tarihi 1920",
+      "turistik"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13094,7 +13189,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Sabah & Öğle",
     "recommended_duration": "40 dk",
-    "tags": ["sarıyer böreği", "boğaz sahili", "motorcu kahvaltı"],
+    "tags": [
+      "sarıyer böreği",
+      "boğaz sahili",
+      "motorcu kahvaltı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13109,7 +13208,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Akşam & Gün Batımı",
     "recommended_duration": "2 saat",
-    "tags": ["kordon", "deniz restoranı", "ege balığı", "prestij"],
+    "tags": [
+      "kordon",
+      "deniz restoranı",
+      "ege balığı",
+      "prestij"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13124,7 +13228,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle (11:30-15:00)",
     "recommended_duration": "1 saat",
-    "tags": ["esnaf lokantası", "elbasan tava", "enginar", "tarihi 1955"],
+    "tags": [
+      "esnaf lokantası",
+      "elbasan tava",
+      "enginar",
+      "tarihi 1955"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13139,7 +13248,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Akşam",
     "recommended_duration": "1.5 saat",
-    "tags": ["alaçatı", "asma yaprağı", "ege ev yemekleri", "gurme"],
+    "tags": [
+      "alaçatı",
+      "asma yaprağı",
+      "ege ev yemekleri",
+      "gurme"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13154,7 +13268,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle",
     "recommended_duration": "1 saat",
-    "tags": ["urla gastronomi", "şevketi bostan", "malgaca pazarı"],
+    "tags": [
+      "urla gastronomi",
+      "şevketi bostan",
+      "malgaca pazarı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13169,7 +13287,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle",
     "recommended_duration": "45 dk",
-    "tags": ["tire şiş köfte", "tereyağlı köfte", "tarihi pazar"],
+    "tags": [
+      "tire şiş köfte",
+      "tereyağlı köfte",
+      "tarihi pazar"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13184,7 +13306,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle",
     "recommended_duration": "45 dk",
-    "tags": ["ödemiş köftesi", "tereyağlı", "ege lezzeti"],
+    "tags": [
+      "ödemiş köftesi",
+      "tereyağlı",
+      "ege lezzeti"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13199,7 +13325,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["manisa kebabı", "yoğurtlu kebap", "1920"],
+    "tags": [
+      "manisa kebabı",
+      "yoğurtlu kebap",
+      "1920"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13214,7 +13344,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Tüm Gün",
     "recommended_duration": "45 dk",
-    "tags": ["akhisar köftesi", "köfteci ramiz", "karayolu klasiği"],
+    "tags": [
+      "akhisar köftesi",
+      "köfteci ramiz",
+      "karayolu klasiği"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13229,7 +13363,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Tüm Gün",
     "recommended_duration": "45 dk",
-    "tags": ["çine çöp şiş", "yayık ayran", "motorcu molası", "otoyol"],
+    "tags": [
+      "çine çöp şiş",
+      "yayık ayran",
+      "motorcu molası",
+      "otoyol"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13244,7 +13383,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Tüm Gün",
     "recommended_duration": "40 dk",
-    "tags": ["ortaklar çöp şiş", "otoyol mola", "hızlı lezzet"],
+    "tags": [
+      "ortaklar çöp şiş",
+      "otoyol mola",
+      "hızlı lezzet"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13259,7 +13402,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Gün Batımı",
     "recommended_duration": "1.5 saat",
-    "tags": ["azmak nehri", "halilin yeri", "akyaka balık", "motorcu cenneti"],
+    "tags": [
+      "azmak nehri",
+      "halilin yeri",
+      "akyaka balık",
+      "motorcu cenneti"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13274,7 +13422,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Akşam",
     "recommended_duration": "1.5 saat",
-    "tags": ["balık pazarı", "fethiye", "canlı pişirme", "meze"],
+    "tags": [
+      "balık pazarı",
+      "fethiye",
+      "canlı pişirme",
+      "meze"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13289,7 +13442,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Akşam",
     "recommended_duration": "2 saat",
-    "tags": ["bodrum balık", "memedof", "marina", "meze"],
+    "tags": [
+      "bodrum balık",
+      "memedof",
+      "marina",
+      "meze"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13304,7 +13462,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle (11:00-14:30)",
     "recommended_duration": "1 saat",
-    "tags": ["denizli fırın kebabı", "kuzu tandır", "elle yenen kebap", "1928"],
+    "tags": [
+      "denizli fırın kebabı",
+      "kuzu tandır",
+      "elle yenen kebap",
+      "1928"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13319,7 +13482,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Sabah & Öğle",
     "recommended_duration": "45 dk",
-    "tags": ["uşak tarhanası", "yöresel çorba", "döndürme börek"],
+    "tags": [
+      "uşak tarhanası",
+      "yöresel çorba",
+      "döndürme börek"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13334,7 +13501,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "2 saat",
-    "tags": ["7 mehmet", "fine dining", "türk mutfağı", "falez manzarası"],
+    "tags": [
+      "7 mehmet",
+      "fine dining",
+      "türk mutfağı",
+      "falez manzarası"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13349,7 +13521,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "45 dk",
-    "tags": ["şiş köfte", "tahinli piyaz", "antalya klasiği"],
+    "tags": [
+      "şiş köfte",
+      "tahinli piyaz",
+      "antalya klasiği"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13364,7 +13540,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & İkindi",
     "recommended_duration": "1 saat",
-    "tags": ["fırın kebabı", "kuzu pöç", "tarihi 1851", "isparta"],
+    "tags": [
+      "fırın kebabı",
+      "kuzu pöç",
+      "tarihi 1851",
+      "isparta"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13379,7 +13560,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "45 dk",
-    "tags": ["burdur şiş", "kıymalı şiş", "ceviz ezmesi"],
+    "tags": [
+      "burdur şiş",
+      "kıymalı şiş",
+      "ceviz ezmesi"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13394,7 +13579,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["ciğerci bahattin", "sınırsız meze", "mersin ciğeri", "künefe"],
+    "tags": [
+      "ciğerci bahattin",
+      "sınırsız meze",
+      "mersin ciğeri",
+      "künefe"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13409,7 +13599,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "24 Saat Açık",
     "recommended_duration": "30 dk",
-    "tags": ["mersin tantuni", "biftek tantuni", "şalgam", "hızlı mola"],
+    "tags": [
+      "mersin tantuni",
+      "biftek tantuni",
+      "şalgam",
+      "hızlı mola"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13424,7 +13619,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşamüstü",
     "recommended_duration": "1.5 saat",
-    "tags": ["narlıkuyu", "lagos balığı", "cennet cehennem", "deniz kıyısı"],
+    "tags": [
+      "narlıkuyu",
+      "lagos balığı",
+      "cennet cehennem",
+      "deniz kıyısı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13439,7 +13639,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["zırh kıyması", "hakiki adana kebabı", "büyüksaat", "1921"],
+    "tags": [
+      "zırh kıyması",
+      "hakiki adana kebabı",
+      "büyüksaat",
+      "1921"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13454,7 +13659,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Akşam",
     "recommended_duration": "1.5 saat",
-    "tags": ["adana kebap", "kaburga", "fındık lahmacun"],
+    "tags": [
+      "adana kebap",
+      "kaburga",
+      "fındık lahmacun"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13469,7 +13678,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "Öğle & İkindi",
     "recommended_duration": "1 saat",
-    "tags": ["tepsi kebabı", "kağıt kebabı", "uzun çarşı", "unesco gastronomi"],
+    "tags": [
+      "tepsi kebabı",
+      "kağıt kebabı",
+      "uzun çarşı",
+      "unesco gastronomi"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13484,7 +13698,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Sabah & Öğle",
     "recommended_duration": "45 dk",
-    "tags": ["tereyağlı humus", "pastırmalı humus", "antakya kahvaltısı"],
+    "tags": [
+      "tereyağlı humus",
+      "pastırmalı humus",
+      "antakya kahvaltısı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13499,7 +13717,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle",
     "recommended_duration": "1 saat",
-    "tags": ["ankara tavası", "osmanlı mutfağı", "cumhuriyet tarihi", "ulus"],
+    "tags": [
+      "ankara tavası",
+      "osmanlı mutfağı",
+      "cumhuriyet tarihi",
+      "ulus"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13514,7 +13737,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Akşam",
     "recommended_duration": "1.5 saat",
-    "tags": ["tavacı recep", "kaburga dolması", "sac tava", "çankaya"],
+    "tags": [
+      "tavacı recep",
+      "kaburga dolması",
+      "sac tava",
+      "çankaya"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13529,7 +13757,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & İkindi",
     "recommended_duration": "40 dk",
-    "tags": ["çiğbörek", "eskişehir", "porsuk çayı", "tatar lezzeti"],
+    "tags": [
+      "çiğbörek",
+      "eskişehir",
+      "porsuk çayı",
+      "tatar lezzeti"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13544,7 +13777,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["balaban kebabı", "odunpazarı", "tarihi 1938"],
+    "tags": [
+      "balaban kebabı",
+      "odunpazarı",
+      "tarihi 1938"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13559,7 +13796,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "Öğle (Erken bitiyor)",
     "recommended_duration": "1 saat",
-    "tags": ["fırın kebabı", "konya tandır", "tarihi 1907", "meşe odunu"],
+    "tags": [
+      "fırın kebabı",
+      "konya tandır",
+      "tarihi 1907",
+      "meşe odunu"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13574,7 +13816,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["etliekmek", "bıçakarası", "konya böreği", "cemo"],
+    "tags": [
+      "etliekmek",
+      "bıçakarası",
+      "konya böreği",
+      "cemo"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13589,7 +13836,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["kayseri mantısı", "yağlama", "nevzine", "gurme"],
+    "tags": [
+      "kayseri mantısı",
+      "yağlama",
+      "nevzine",
+      "gurme"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13604,7 +13856,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["tepsi mantısı", "erciyes manzaralı", "iskender"],
+    "tags": [
+      "tepsi mantısı",
+      "erciyes manzaralı",
+      "iskender"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13619,7 +13875,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "45 dk",
-    "tags": ["sivas köftesi", "sanayi köftecisi", "gurme durak"],
+    "tags": [
+      "sivas köftesi",
+      "sanayi köftecisi",
+      "gurme durak"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13634,7 +13894,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Akşam",
     "recommended_duration": "1.5 saat",
-    "tags": ["testi kebabı", "göreme", "kapadokya", "taş konak"],
+    "tags": [
+      "testi kebabı",
+      "göreme",
+      "kapadokya",
+      "taş konak"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13649,7 +13914,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "24 Saat Açık",
     "recommended_duration": "45 dk",
-    "tags": ["ağaçlı tesisleri", "e90 otoyolu", "24 saat", "motorcu molası"],
+    "tags": [
+      "ağaçlı tesisleri",
+      "e90 otoyolu",
+      "24 saat",
+      "motorcu molası"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13664,7 +13934,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["bolu dağı", "ismailin yeri", "kuzu pirzola", "efsane yol durağı"],
+    "tags": [
+      "bolu dağı",
+      "ismailin yeri",
+      "kuzu pirzola",
+      "efsane yol durağı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13679,7 +13954,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["mengen aşçıları", "osmanlı saray mutfağı", "yöresel"],
+    "tags": [
+      "mengen aşçıları",
+      "osmanlı saray mutfağı",
+      "yöresel"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13694,7 +13973,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1.5 saat",
-    "tags": ["kuyu kebabı", "safranlı zerde", "safranbolu çarşı"],
+    "tags": [
+      "kuyu kebabı",
+      "safranlı zerde",
+      "safranbolu çarşı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13709,7 +13992,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Sabah & Öğle",
     "recommended_duration": "45 dk",
-    "tags": ["ecevit çorbası", "sacda etli ekmek", "küre dağları", "mola"],
+    "tags": [
+      "ecevit çorbası",
+      "sacda etli ekmek",
+      "küre dağları",
+      "mola"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13724,7 +14012,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "45 dk",
-    "tags": ["sinop mantısı", "cevizli mantı", "liman içi"],
+    "tags": [
+      "sinop mantısı",
+      "cevizli mantı",
+      "liman içi"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13739,7 +14031,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "24 Saat Açık",
     "recommended_duration": "35 dk",
-    "tags": ["çakallı menemeni", "samsun yolu", "efsane kahvaltı", "motorcu durağı"],
+    "tags": [
+      "çakallı menemeni",
+      "samsun yolu",
+      "efsane kahvaltı",
+      "motorcu durağı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13754,7 +14051,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Tüm Gün",
     "recommended_duration": "45 dk",
-    "tags": ["terme pidesi", "sahil yolu", "taş fırın pide"],
+    "tags": [
+      "terme pidesi",
+      "sahil yolu",
+      "taş fırın pide"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13769,7 +14070,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & İkindi",
     "recommended_duration": "45 dk",
-    "tags": ["bafra pidesi", "kapalı kıymalı", "gevreklik"],
+    "tags": [
+      "bafra pidesi",
+      "kapalı kıymalı",
+      "gevreklik"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13784,7 +14089,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["ordu pidesi", "sahil kordonu", "karadeniz mutfağı"],
+    "tags": [
+      "ordu pidesi",
+      "sahil kordonu",
+      "karadeniz mutfağı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13799,7 +14108,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Tüm Gün",
     "recommended_duration": "1 saat",
-    "tags": ["akçaabat köftesi", "nihat usta", "sütlaç", "karadeniz sahili"],
+    "tags": [
+      "akçaabat köftesi",
+      "nihat usta",
+      "sütlaç",
+      "karadeniz sahili"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13814,7 +14128,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["çayeli kuru fasulye", "lale lokantası", "efsane lezzet", "rize kavurma"],
+    "tags": [
+      "çayeli kuru fasulye",
+      "lale lokantası",
+      "efsane lezzet",
+      "rize kavurma"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13829,7 +14148,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["hopa balık", "laz böreği", "hamsi tava", "sarp sınır yolu"],
+    "tags": [
+      "hopa balık",
+      "laz böreği",
+      "hamsi tava",
+      "sarp sınır yolu"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13844,7 +14168,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["tokat kebabı", "sebzeli kebap", "patlıcanlı kuzu"],
+    "tags": [
+      "tokat kebabı",
+      "sebzeli kebap",
+      "patlıcanlı kuzu"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13859,7 +14187,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Akşam & Gün Batımı",
     "recommended_duration": "1.5 saat",
-    "tags": ["kale manzaralı", "ali kaya", "amasya mutfağı", "panoramik"],
+    "tags": [
+      "kale manzaralı",
+      "ali kaya",
+      "amasya mutfağı",
+      "panoramik"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13874,7 +14207,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "Öğle (Erken gidin)",
     "recommended_duration": "1 saat",
-    "tags": ["küşleme", "halil usta", "zeugma", "unesco gastronomi"],
+    "tags": [
+      "küşleme",
+      "halil usta",
+      "zeugma",
+      "unesco gastronomi"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13889,7 +14227,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["küşleme", "mehmet usta", "gaziantep lezzeti"],
+    "tags": [
+      "küşleme",
+      "mehmet usta",
+      "gaziantep lezzeti"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13904,7 +14246,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1.5 saat",
-    "tags": ["alinazik", "fıstıklı baklava", "çulcuoğlu"],
+    "tags": [
+      "alinazik",
+      "fıstıklı baklava",
+      "çulcuoğlu"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13919,7 +14265,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["haşhaş kebabı", "urfa kebabı", "patlıcan kebabı"],
+    "tags": [
+      "haşhaş kebabı",
+      "urfa kebabı",
+      "patlıcan kebabı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13934,7 +14284,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "Sabah (06:00-11:00)",
     "recommended_duration": "40 dk",
-    "tags": ["sabah ciğeri", "aziz usta", "gümrük hanı", "isot"],
+    "tags": [
+      "sabah ciğeri",
+      "aziz usta",
+      "gümrük hanı",
+      "isot"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13949,7 +14304,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "45 dk",
-    "tags": ["diyarbakır ciğeri", "sur içi", "hasan paşa hanı"],
+    "tags": [
+      "diyarbakır ciğeri",
+      "sur içi",
+      "hasan paşa hanı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13964,7 +14323,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["kaburga dolması", "selim amca", "efsane"],
+    "tags": [
+      "kaburga dolması",
+      "selim amca",
+      "efsane"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13979,7 +14342,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Akşam & Gün Batımı",
     "recommended_duration": "2 saat",
-    "tags": ["bağdadi", "mardin taş konak", "süryani mutfağı", "mezopotamya"],
+    "tags": [
+      "bağdadi",
+      "mardin taş konak",
+      "süryani mutfağı",
+      "mezopotamya"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -13994,7 +14362,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "2 saat",
-    "tags": ["cercis murat", "gurme gastronomi", "tarihi konak"],
+    "tags": [
+      "cercis murat",
+      "gurme gastronomi",
+      "tarihi konak"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -14009,7 +14381,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["kağıt kebabı", "geleli kebabı", "tarihi 1942", "malatya"],
+    "tags": [
+      "kağıt kebabı",
+      "geleli kebabı",
+      "tarihi 1942",
+      "malatya"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -14024,7 +14401,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1 saat",
-    "tags": ["çağ kebabı", "koç çağ kebap", "kadayıf dolması", "efsane"],
+    "tags": [
+      "çağ kebabı",
+      "koç çağ kebap",
+      "kadayıf dolması",
+      "efsane"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -14039,7 +14421,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Tüm Gün",
     "recommended_duration": "45 dk",
-    "tags": ["çağ kebabı", "gel gör", "erzurum mutfağı"],
+    "tags": [
+      "çağ kebabı",
+      "gel gör",
+      "erzurum mutfağı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -14054,7 +14440,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Öğle & Akşam",
     "recommended_duration": "1.5 saat",
-    "tags": ["kars kazı", "nuran abla", "hangel", "kars gravyeri"],
+    "tags": [
+      "kars kazı",
+      "nuran abla",
+      "hangel",
+      "kars gravyeri"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -14069,7 +14460,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Sabah & Öğle",
     "recommended_duration": "1.5 saat",
-    "tags": ["van kahvaltısı", "otlu peynir", "murtuğa", "bak hele bak"],
+    "tags": [
+      "van kahvaltısı",
+      "otlu peynir",
+      "murtuğa",
+      "bak hele bak"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -14084,7 +14480,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "Sabahın Erken Saatleri",
     "recommended_duration": "45 dk",
-    "tags": ["siirt büryanı", "kuyu kebabı", "1892", "sabah kebabı"],
+    "tags": [
+      "siirt büryanı",
+      "kuyu kebabı",
+      "1892",
+      "sabah kebabı"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -14099,7 +14500,11 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "Sabah & Öğle",
     "recommended_duration": "45 dk",
-    "tags": ["bitlis büryanı", "kuyu tandır", "tarihi lezzet"],
+    "tags": [
+      "bitlis büryanı",
+      "kuyu tandır",
+      "tarihi lezzet"
+    ],
     "created_at": "2026-10-30 21:30:00"
   },
   {
@@ -14114,7 +14519,14 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30 (Cumartesi Açık)",
     "recommended_duration": "45 dk",
-    "tags": ["yamaha", "yetkili servis", "maslak", "lastik değişimi", "periyodik bakım", "motosiklet servisi"],
+    "tags": [
+      "yamaha",
+      "yetkili servis",
+      "maslak",
+      "lastik değişimi",
+      "periyodik bakım",
+      "motosiklet servisi"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14129,7 +14541,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "09:00 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["yamaha", "yetkili servis", "tem otoyolu", "seyrantepe", "hızlı bakım"],
+    "tags": [
+      "yamaha",
+      "yetkili servis",
+      "tem otoyolu",
+      "seyrantepe",
+      "hızlı bakım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14144,7 +14562,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "09:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["yamaha", "yetkili servis", "anadolu yakası", "bostancı", "yedek parça"],
+    "tags": [
+      "yamaha",
+      "yetkili servis",
+      "anadolu yakası",
+      "bostancı",
+      "yedek parça"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14159,7 +14583,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["honda", "yetkili servis", "maslak", "lastik balans", "ekspertiz"],
+    "tags": [
+      "honda",
+      "yetkili servis",
+      "maslak",
+      "lastik balans",
+      "ekspertiz"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14174,7 +14604,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 18:00",
     "recommended_duration": "40 dk",
-    "tags": ["honda", "yetkili servis", "e-5 üzeri", "topkapı", "hızlı servis"],
+    "tags": [
+      "honda",
+      "yetkili servis",
+      "e-5 üzeri",
+      "topkapı",
+      "hızlı servis"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14189,7 +14625,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "09:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["honda", "yetkili servis", "ataşehir", "tem", "akü lastik"],
+    "tags": [
+      "honda",
+      "yetkili servis",
+      "ataşehir",
+      "tem",
+      "akü lastik"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14204,7 +14646,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "08:30 - 18:00",
     "recommended_duration": "1 saat",
-    "tags": ["bmw motorrad", "borusan", "yetkili servis", "istinye", "gs servis"],
+    "tags": [
+      "bmw motorrad",
+      "borusan",
+      "yetkili servis",
+      "istinye",
+      "gs servis"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14219,7 +14667,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:00",
     "recommended_duration": "1 saat",
-    "tags": ["bmw motorrad", "avcılar", "e-5", "yetkili servis", "yol yardım"],
+    "tags": [
+      "bmw motorrad",
+      "avcılar",
+      "e-5",
+      "yetkili servis",
+      "yol yardım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14234,7 +14688,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:00",
     "recommended_duration": "1 saat",
-    "tags": ["bmw motorrad", "samandıra", "tem gişeler", "yetkili servis"],
+    "tags": [
+      "bmw motorrad",
+      "samandıra",
+      "tem gişeler",
+      "yetkili servis"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14249,7 +14708,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "09:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["ktm", "husqvarna", "hasanpaşa", "wp süspansiyon", "spormoto"],
+    "tags": [
+      "ktm",
+      "husqvarna",
+      "hasanpaşa",
+      "wp süspansiyon",
+      "spormoto"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14264,7 +14729,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "09:00 - 18:30",
     "recommended_duration": "1 saat",
-    "tags": ["ducati", "triumph", "korlas", "kızıltoprak", "desmo servis"],
+    "tags": [
+      "ducati",
+      "triumph",
+      "korlas",
+      "kızıltoprak",
+      "desmo servis"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14279,7 +14750,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "1 saat",
-    "tags": ["oto sanayi", "maslak", "jant düzeltme", "özel motor servisi", "torna kaynak"],
+    "tags": [
+      "oto sanayi",
+      "maslak",
+      "jant düzeltme",
+      "özel motor servisi",
+      "torna kaynak"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14294,7 +14771,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "45 dk",
-    "tags": ["bostancı sanayi", "motosiklet elektrik", "lastik tamiri", "özel servis"],
+    "tags": [
+      "bostancı sanayi",
+      "motosiklet elektrik",
+      "lastik tamiri",
+      "özel servis"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14309,7 +14791,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "7/24 Açık (Gece Nöbetçi)",
     "recommended_duration": "30 dk",
-    "tags": ["7/24 lastik", "kurtköy", "kuzey marmara otoyolu", "çekici", "yol yardım"],
+    "tags": [
+      "7/24 lastik",
+      "kurtköy",
+      "kuzey marmara otoyolu",
+      "çekici",
+      "yol yardım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14324,7 +14812,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "7/24 Açık",
     "recommended_duration": "30 dk",
-    "tags": ["7/24 lastik", "silivri", "kınalı kavşağı", "trakya yolu", "yol yardım"],
+    "tags": [
+      "7/24 lastik",
+      "silivri",
+      "kınalı kavşağı",
+      "trakya yolu",
+      "yol yardım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14339,7 +14833,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["çorlu", "oto sanayi", "lastik tamiri", "motosiklet ustası", "trakya"],
+    "tags": [
+      "çorlu",
+      "oto sanayi",
+      "lastik tamiri",
+      "motosiklet ustası",
+      "trakya"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14354,7 +14854,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.7,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["tekirdağ sanayi", "lastik fitil", "d-110", "yol yardım"],
+    "tags": [
+      "tekirdağ sanayi",
+      "lastik fitil",
+      "d-110",
+      "yol yardım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14369,7 +14874,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:00 - 19:00",
     "recommended_duration": "45 dk",
-    "tags": ["edirne sanayi", "kapıkule yolu", "sınır öncesi", "lastik tamiri", "yol yardım"],
+    "tags": [
+      "edirne sanayi",
+      "kapıkule yolu",
+      "sınır öncesi",
+      "lastik tamiri",
+      "yol yardım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14384,7 +14895,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "07:30 - 20:00 (Acil 7/24)",
     "recommended_duration": "30 dk",
-    "tags": ["gelibolu", "1915 çanakkale köprüsü", "lastik tamiri", "şehitlik yolu"],
+    "tags": [
+      "gelibolu",
+      "1915 çanakkale köprüsü",
+      "lastik tamiri",
+      "şehitlik yolu"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14399,7 +14915,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["çanakkale sanayi", "motor garaj", "ege yolu", "fren balata"],
+    "tags": [
+      "çanakkale sanayi",
+      "motor garaj",
+      "ege yolu",
+      "fren balata"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14414,7 +14935,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "1 saat",
-    "tags": ["bursa nilüfer", "küçük sanayi", "motosiklet ustaları", "yedek parça", "jant pres"],
+    "tags": [
+      "bursa nilüfer",
+      "küçük sanayi",
+      "motosiklet ustaları",
+      "yedek parça",
+      "jant pres"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14429,7 +14956,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["yamaha", "yetkili servis", "bursa", "izmir yolu", "garantili bakım"],
+    "tags": [
+      "yamaha",
+      "yetkili servis",
+      "bursa",
+      "izmir yolu",
+      "garantili bakım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14444,7 +14977,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["honda", "yetkili servis", "bursa", "yalova yolu", "diagnostik"],
+    "tags": [
+      "honda",
+      "yetkili servis",
+      "bursa",
+      "yalova yolu",
+      "diagnostik"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14459,7 +14998,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 19:00",
     "recommended_duration": "30 dk",
-    "tags": ["yalova", "feribot iskelesi", "acil lastik", "sanayi sitesi"],
+    "tags": [
+      "yalova",
+      "feribot iskelesi",
+      "acil lastik",
+      "sanayi sitesi"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14474,7 +15018,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "7/24 Açık (Gece Nöbetçi)",
     "recommended_duration": "30 dk",
-    "tags": ["7/24 lastik", "susurluk", "o-5 otoyolu", "yol yardım", "çekici"],
+    "tags": [
+      "7/24 lastik",
+      "susurluk",
+      "o-5 otoyolu",
+      "yol yardım",
+      "çekici"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14489,7 +15039,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["balıkesir", "yeni sanayi", "motosiklet tamiri", "lastik değişimi"],
+    "tags": [
+      "balıkesir",
+      "yeni sanayi",
+      "motosiklet tamiri",
+      "lastik değişimi"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14504,7 +15059,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.7,
     "best_time": "08:00 - 19:00",
     "recommended_duration": "40 dk",
-    "tags": ["bandırma", "feribot yolu", "sanayi", "lastik tamiri"],
+    "tags": [
+      "bandırma",
+      "feribot yolu",
+      "sanayi",
+      "lastik tamiri"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14519,7 +15079,14 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "7/24 Açık (Kesintisiz Nöbetçi)",
     "recommended_duration": "30 dk",
-    "tags": ["7/24 yol yardım", "bolu dağı", "d-100", "tünel", "lastik kurtarma", "acil"],
+    "tags": [
+      "7/24 yol yardım",
+      "bolu dağı",
+      "d-100",
+      "tünel",
+      "lastik kurtarma",
+      "acil"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14534,7 +15101,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["bolu sanayi", "motor ustaları", "dağ geçişi öncesi", "fren buji"],
+    "tags": [
+      "bolu sanayi",
+      "motor ustaları",
+      "dağ geçişi öncesi",
+      "fren buji"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14549,7 +15121,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["düzce sanayi", "d-100", "arıza tespit", "lastik değişimi"],
+    "tags": [
+      "düzce sanayi",
+      "d-100",
+      "arıza tespit",
+      "lastik değişimi"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14564,7 +15141,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["sakarya", "dörtyol sanayi", "yedek parça", "lastik servisi"],
+    "tags": [
+      "sakarya",
+      "dörtyol sanayi",
+      "yedek parça",
+      "lastik servisi"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14579,7 +15161,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "7/24 Açık",
     "recommended_duration": "30 dk",
-    "tags": ["7/24 lastik", "tosya", "d-100", "transit yol", "yol yardım"],
+    "tags": [
+      "7/24 lastik",
+      "tosya",
+      "d-100",
+      "transit yol",
+      "yol yardım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14594,7 +15182,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["samsun", "gülsan sanayi", "karadeniz sahil yolu", "lastik tamiri", "yedek parça"],
+    "tags": [
+      "samsun",
+      "gülsan sanayi",
+      "karadeniz sahil yolu",
+      "lastik tamiri",
+      "yedek parça"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14609,7 +15203,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:00",
     "recommended_duration": "45 dk",
-    "tags": ["yamaha", "yetkili servis", "samsun", "orijinal parça"],
+    "tags": [
+      "yamaha",
+      "yetkili servis",
+      "samsun",
+      "orijinal parça"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14624,7 +15223,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["ordu sanayi", "sahil yolu", "yağ değişimi", "lastik tamiri"],
+    "tags": [
+      "ordu sanayi",
+      "sahil yolu",
+      "yağ değişimi",
+      "lastik tamiri"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14639,7 +15243,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["trabzon", "değirmendere sanayi", "zigana öncesi", "lastik tamiri", "yayla motor"],
+    "tags": [
+      "trabzon",
+      "değirmendere sanayi",
+      "zigana öncesi",
+      "lastik tamiri",
+      "yayla motor"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14654,7 +15264,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["rize sanayi", "fırtına vadisi öncesi", "lastik tamiri", "buji fren"],
+    "tags": [
+      "rize sanayi",
+      "fırtına vadisi öncesi",
+      "lastik tamiri",
+      "buji fren"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14669,7 +15284,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "07:30 - 20:00 (Nöbetçi)",
     "recommended_duration": "30 dk",
-    "tags": ["hopa", "sarp sınır kapısı", "sınır öncesi", "acil lastik", "artvin"],
+    "tags": [
+      "hopa",
+      "sarp sınır kapısı",
+      "sınır öncesi",
+      "acil lastik",
+      "artvin"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14684,7 +15305,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "1 saat",
-    "tags": ["izmir 1. sanayi", "bornova", "motosiklet ustaları", "amortisör", "elektrik"],
+    "tags": [
+      "izmir 1. sanayi",
+      "bornova",
+      "motosiklet ustaları",
+      "amortisör",
+      "elektrik"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14699,7 +15326,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "1 saat",
-    "tags": ["izmir 2. sanayi", "3. sanayi", "beyin yazılımı", "jant pres", "yarış garajı"],
+    "tags": [
+      "izmir 2. sanayi",
+      "3. sanayi",
+      "beyin yazılımı",
+      "jant pres",
+      "yarış garajı"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14714,7 +15347,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["yamaha", "yetkili servis", "gaziemir", "izmir", "yedek parça"],
+    "tags": [
+      "yamaha",
+      "yetkili servis",
+      "gaziemir",
+      "izmir",
+      "yedek parça"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14729,7 +15368,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["honda", "yetkili servis", "bornova", "izmir", "kaza onarım"],
+    "tags": [
+      "honda",
+      "yetkili servis",
+      "bornova",
+      "izmir",
+      "kaza onarım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14744,7 +15389,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "08:30 - 18:00",
     "recommended_duration": "1 saat",
-    "tags": ["bmw motorrad", "özgörkey", "bornova", "yetkili servis", "gs servis"],
+    "tags": [
+      "bmw motorrad",
+      "özgörkey",
+      "bornova",
+      "yetkili servis",
+      "gs servis"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14759,7 +15410,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "09:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["ktm", "husqvarna", "bayraklı", "motoperest", "yetkili servis"],
+    "tags": [
+      "ktm",
+      "husqvarna",
+      "bayraklı",
+      "motoperest",
+      "yetkili servis"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14774,7 +15431,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 19:00 (Yazın 7/24)",
     "recommended_duration": "30 dk",
-    "tags": ["çeşme", "alaçatı", "lastik tamiri", "sanayi sitesi", "akü"],
+    "tags": [
+      "çeşme",
+      "alaçatı",
+      "lastik tamiri",
+      "sanayi sitesi",
+      "akü"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14789,7 +15452,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["bergama", "d-550", "kuzey ege", "lastik tamiri", "zincir"],
+    "tags": [
+      "bergama",
+      "d-550",
+      "kuzey ege",
+      "lastik tamiri",
+      "zincir"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14804,7 +15473,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "40 dk",
-    "tags": ["kuşadası", "sanayi sitesi", "lastik tamiri", "fren balatası"],
+    "tags": [
+      "kuşadası",
+      "sanayi sitesi",
+      "lastik tamiri",
+      "fren balatası"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14819,7 +15493,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["aydın", "astim sanayi", "lastik balans", "özel motor servisi"],
+    "tags": [
+      "aydın",
+      "astim sanayi",
+      "lastik balans",
+      "özel motor servisi"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14834,7 +15513,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "7/24 Açık (Gece Nöbetçi)",
     "recommended_duration": "30 dk",
-    "tags": ["7/24 lastik", "çine geçidi", "kanyon", "viraj öncesi", "yol yardım"],
+    "tags": [
+      "7/24 lastik",
+      "çine geçidi",
+      "kanyon",
+      "viraj öncesi",
+      "yol yardım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14849,7 +15534,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 19:00",
     "recommended_duration": "35 dk",
-    "tags": ["yatağan", "kavşak", "bodrum marmaris ayrımı", "lastik fitil"],
+    "tags": [
+      "yatağan",
+      "kavşak",
+      "bodrum marmaris ayrımı",
+      "lastik fitil"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14864,7 +15554,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "45 dk",
-    "tags": ["bodrum konacık", "sanayi sitesi", "jant düzeltme", "lastik tamiri", "özel garaj"],
+    "tags": [
+      "bodrum konacık",
+      "sanayi sitesi",
+      "jant düzeltme",
+      "lastik tamiri",
+      "özel garaj"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14879,7 +15575,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "09:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["yamaha", "yetkili servis", "bodrum", "konacık", "yedek parça"],
+    "tags": [
+      "yamaha",
+      "yetkili servis",
+      "bodrum",
+      "konacık",
+      "yedek parça"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14894,7 +15596,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "40 dk",
-    "tags": ["marmaris sanayi", "datça öncesi", "lastik tamiri", "zincir balata"],
+    "tags": [
+      "marmaris sanayi",
+      "datça öncesi",
+      "lastik tamiri",
+      "zincir balata"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14909,7 +15616,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:00 - 19:00",
     "recommended_duration": "45 dk",
-    "tags": ["fethiye sanayi", "babadağ", "lastik yarılması", "mekanik tamir"],
+    "tags": [
+      "fethiye sanayi",
+      "babadağ",
+      "lastik yarılması",
+      "mekanik tamir"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14924,7 +15636,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["honda", "yetkili servis", "fethiye", "orijinal parça"],
+    "tags": [
+      "honda",
+      "yetkili servis",
+      "fethiye",
+      "orijinal parça"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14939,7 +15656,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "1 saat",
-    "tags": ["antalya", "akdeniz sanayi", "kepez", "motosiklet ustaları", "torna kaynak"],
+    "tags": [
+      "antalya",
+      "akdeniz sanayi",
+      "kepez",
+      "motosiklet ustaları",
+      "torna kaynak"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14954,7 +15677,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["yamaha", "yetkili servis", "antalya", "aspendos bulvarı", "lastik montajı"],
+    "tags": [
+      "yamaha",
+      "yetkili servis",
+      "antalya",
+      "aspendos bulvarı",
+      "lastik montajı"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14969,7 +15698,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["honda", "yetkili servis", "antalya", "hızlı bakım", "diagnostik"],
+    "tags": [
+      "honda",
+      "yetkili servis",
+      "antalya",
+      "hızlı bakım",
+      "diagnostik"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14984,7 +15719,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "09:00 - 18:00",
     "recommended_duration": "1 saat",
-    "tags": ["bmw motorrad", "triumph", "antalya", "touring bakım", "yetkili servis"],
+    "tags": [
+      "bmw motorrad",
+      "triumph",
+      "antalya",
+      "touring bakım",
+      "yetkili servis"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -14999,7 +15740,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "35 dk",
-    "tags": ["kemer", "d-400", "sahil yolu", "lastik tamiri", "fren balata"],
+    "tags": [
+      "kemer",
+      "d-400",
+      "sahil yolu",
+      "lastik tamiri",
+      "fren balata"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15014,7 +15761,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "7/24 Açık",
     "recommended_duration": "30 dk",
-    "tags": ["kaş", "kalkan", "virajlı sahil yolu", "7/24 lastik", "çekici"],
+    "tags": [
+      "kaş",
+      "kalkan",
+      "virajlı sahil yolu",
+      "7/24 lastik",
+      "çekici"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15029,7 +15782,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 19:00",
     "recommended_duration": "40 dk",
-    "tags": ["alanya sanayi", "zincir gerdirme", "lastik servisi", "d-400"],
+    "tags": [
+      "alanya sanayi",
+      "zincir gerdirme",
+      "lastik servisi",
+      "d-400"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15044,7 +15802,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "07:30 - 20:30",
     "recommended_duration": "25 dk",
-    "tags": ["gazipaşa", "anamur öncesi", "d-400", "uçurum etabı", "lastik kontrol"],
+    "tags": [
+      "gazipaşa",
+      "anamur öncesi",
+      "d-400",
+      "uçurum etabı",
+      "lastik kontrol"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15059,7 +15823,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 19:00",
     "recommended_duration": "40 dk",
-    "tags": ["anamur sanayi", "toros geçişi", "virajlı etap", "lastik yarık tamiri"],
+    "tags": [
+      "anamur sanayi",
+      "toros geçişi",
+      "virajlı etap",
+      "lastik yarık tamiri"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15074,7 +15843,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["silifke", "taşucu", "feribot yolu", "sertavul öncesi", "lastik tamiri"],
+    "tags": [
+      "silifke",
+      "taşucu",
+      "feribot yolu",
+      "sertavul öncesi",
+      "lastik tamiri"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15089,7 +15864,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["mersin sanayi", "d-400", "motor rektifiye", "jant pres"],
+    "tags": [
+      "mersin sanayi",
+      "d-400",
+      "motor rektifiye",
+      "jant pres"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15104,7 +15884,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["adana", "metal sanayi", "çukurova", "motosiklet ustaları", "yedek parça"],
+    "tags": [
+      "adana",
+      "metal sanayi",
+      "çukurova",
+      "motosiklet ustaları",
+      "yedek parça"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15119,7 +15905,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:00",
     "recommended_duration": "45 dk",
-    "tags": ["yamaha", "yetkili servis", "adana", "d-400", "orijinal parça"],
+    "tags": [
+      "yamaha",
+      "yetkili servis",
+      "adana",
+      "d-400",
+      "orijinal parça"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15134,7 +15926,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:00",
     "recommended_duration": "45 dk",
-    "tags": ["honda", "yetkili servis", "adana", "diagnostik", "kaza onarım"],
+    "tags": [
+      "honda",
+      "yetkili servis",
+      "adana",
+      "diagnostik",
+      "kaza onarım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15149,7 +15947,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["iskenderun sanayi", "hatay", "amanos dağları", "lastik tamiri"],
+    "tags": [
+      "iskenderun sanayi",
+      "hatay",
+      "amanos dağları",
+      "lastik tamiri"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15164,7 +15967,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 19:00",
     "recommended_duration": "1 saat",
-    "tags": ["ankara şaşmaz", "motosikletçiler sokağı", "garaj", "jant pres", "yarış hazırlık"],
+    "tags": [
+      "ankara şaşmaz",
+      "motosikletçiler sokağı",
+      "garaj",
+      "jant pres",
+      "yarış hazırlık"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15179,7 +15988,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "1 saat",
-    "tags": ["ankara ivedik", "torna kaynak", "silindir rektifiye", "ağır mekanik"],
+    "tags": [
+      "ankara ivedik",
+      "torna kaynak",
+      "silindir rektifiye",
+      "ağır mekanik"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15194,7 +16008,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 5.0,
     "best_time": "08:30 - 18:00",
     "recommended_duration": "1 saat",
-    "tags": ["bmw motorrad", "borusan çayyolu", "ankara", "eskişehir yolu", "yetkili servis"],
+    "tags": [
+      "bmw motorrad",
+      "borusan çayyolu",
+      "ankara",
+      "eskişehir yolu",
+      "yetkili servis"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15209,7 +16029,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["yamaha", "yetkili servis", "ankara", "balgat", "periyodik bakım"],
+    "tags": [
+      "yamaha",
+      "yetkili servis",
+      "ankara",
+      "balgat",
+      "periyodik bakım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15224,7 +16050,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["honda", "yetkili servis", "ankara", "konya yolu", "diagnostik"],
+    "tags": [
+      "honda",
+      "yetkili servis",
+      "ankara",
+      "konya yolu",
+      "diagnostik"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15239,7 +16071,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:30 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["eskişehir sanayi", "tornacılar", "jant pres", "lastik tamiri"],
+    "tags": [
+      "eskişehir sanayi",
+      "tornacılar",
+      "jant pres",
+      "lastik tamiri"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15254,7 +16091,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["konya", "motorlu sanayi", "toros geçişi öncesi", "lastik tamiri", "yedek parça"],
+    "tags": [
+      "konya",
+      "motorlu sanayi",
+      "toros geçişi öncesi",
+      "lastik tamiri",
+      "yedek parça"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15269,7 +16112,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["kayseri sanayi", "erciyes öncesi", "kapadokya yolu", "lastik servisi"],
+    "tags": [
+      "kayseri sanayi",
+      "erciyes öncesi",
+      "kapadokya yolu",
+      "lastik servisi"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15284,7 +16132,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "7/24 Açık",
     "recommended_duration": "30 dk",
-    "tags": ["kapadokya", "ürgüp", "göreme", "7/24 lastik", "yol yardım"],
+    "tags": [
+      "kapadokya",
+      "ürgüp",
+      "göreme",
+      "7/24 lastik",
+      "yol yardım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15299,7 +16153,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:00 - 19:00 (Nöbetçi 7/24)",
     "recommended_duration": "35 dk",
-    "tags": ["afyon sanayi", "kavşak noktası", "7/24 lastik", "acil servis", "yol yardım"],
+    "tags": [
+      "afyon sanayi",
+      "kavşak noktası",
+      "7/24 lastik",
+      "acil servis",
+      "yol yardım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15314,7 +16174,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["sivas sanayi", "dağ geçişi öncesi", "zincir dişli", "fren balatası"],
+    "tags": [
+      "sivas sanayi",
+      "dağ geçişi öncesi",
+      "zincir dişli",
+      "fren balatası"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15329,7 +16194,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["gaziantep", "küsget sanayi", "yedek parça", "jant pres", "motosiklet ustaları"],
+    "tags": [
+      "gaziantep",
+      "küsget sanayi",
+      "yedek parça",
+      "jant pres",
+      "motosiklet ustaları"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15344,7 +16215,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["şanlıurfa", "evren sanayi", "ipekyolu", "d-400", "lastik onarımı"],
+    "tags": [
+      "şanlıurfa",
+      "evren sanayi",
+      "ipekyolu",
+      "d-400",
+      "lastik onarımı"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15359,7 +16236,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["diyarbakır", "1. sanayi", "buji akü", "lastik tamiri"],
+    "tags": [
+      "diyarbakır",
+      "1. sanayi",
+      "buji akü",
+      "lastik tamiri"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15374,7 +16256,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "35 dk",
-    "tags": ["mardin sanayi", "ipekyolu", "zincir yağlama", "lastik fitili"],
+    "tags": [
+      "mardin sanayi",
+      "ipekyolu",
+      "zincir yağlama",
+      "lastik fitili"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15389,7 +16276,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["malatya sanayi", "mekanik tamir", "lastik balans", "akü"],
+    "tags": [
+      "malatya sanayi",
+      "mekanik tamir",
+      "lastik balans",
+      "akü"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15404,7 +16296,12 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.7,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["elazığ sanayi", "keban yolu", "zincir gerdirme", "lastik onarımı"],
+    "tags": [
+      "elazığ sanayi",
+      "keban yolu",
+      "zincir gerdirme",
+      "lastik onarımı"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15419,7 +16316,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.9,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["erzurum sanayi", "kop dağı öncesi", "palandöken", "antifriz akü", "kışlık bakım"],
+    "tags": [
+      "erzurum sanayi",
+      "kop dağı öncesi",
+      "palandöken",
+      "antifriz akü",
+      "kışlık bakım"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15434,7 +16337,13 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "45 dk",
-    "tags": ["van sanayi", "tuşba", "van gölü rotası", "lastik tamiri", "yedek parça"],
+    "tags": [
+      "van sanayi",
+      "tuşba",
+      "van gölü rotası",
+      "lastik tamiri",
+      "yedek parça"
+    ],
     "created_at": "2026-10-30 22:00:00"
   },
   {
@@ -15449,8 +16358,735 @@ window.DEFAULT_HISTORIC_PLACES = [
     "rating": 4.8,
     "best_time": "08:00 - 18:30",
     "recommended_duration": "40 dk",
-    "tags": ["kars sanayi", "çıldır rotası", "zincir lastik", "elektrik arıza"],
+    "tags": [
+      "kars sanayi",
+      "çıldır rotası",
+      "zincir lastik",
+      "elektrik arıza"
+    ],
     "created_at": "2026-10-30 22:00:00"
+  },
+  {
+    "id": 1332,
+    "name": "Tesla Supercharger Emaar Square (250 kW)",
+    "category": "ev_charge",
+    "lat": 41.0029,
+    "lon": 29.0706,
+    "description": "İstanbul Üsküdar Emaar Square; Tesla V3 250 kW ultra hızlı Supercharger, CCS2 açık ağ ve 7/24 AVM otoparkı.",
+    "city": "İstanbul",
+    "region": "Marmara",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "tesla",
+      "supercharger",
+      "250kw",
+      "ccs2"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1333,
+    "name": "Tesla Supercharger İstinyePark (250 kW)",
+    "category": "ev_charge",
+    "lat": 41.1105,
+    "lon": 29.0329,
+    "description": "İstanbul Sarıyer İstinyePark; Tesla V3 250 kW yüksek hızlı DC şarj noktası ve kafe alanı.",
+    "city": "İstanbul",
+    "region": "Marmara",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "tesla",
+      "supercharger",
+      "250kw",
+      "avrupa yakası"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1334,
+    "name": "ZES O-5 Osmangazi Köprüsü Oksijen O-5 Kuzey (300 kW)",
+    "category": "ev_charge",
+    "lat": 40.7082,
+    "lon": 29.5174,
+    "description": "Dilovası Osmangazi Köprüsü çıkışı; 300 kW liquid-cooled ZES & Trugo ultra hızlı DC şarj kompleksi.",
+    "city": "Kocaeli",
+    "region": "Marmara",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "trugo",
+      "300kw",
+      "oksijen"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1335,
+    "name": "Trugo Bursa Sur Yapı Marka AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 40.2072,
+    "lon": 28.9979,
+    "description": "Bursa Nilüfer; 180 kW çift soketli Trugo DC hızlı şarj üniteleri, yemek ve dinlenme imkanı.",
+    "city": "Bursa",
+    "region": "Marmara",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "180kw",
+      "bursa",
+      "nilüfer"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1336,
+    "name": "ZES Bursa O-5 Gemlik Oksijen Tesisleri (180 kW)",
+    "category": "ev_charge",
+    "lat": 40.4228,
+    "lon": 29.1526,
+    "description": "Bursa Gemlik O-5 Otoyolu; 180 kW ZES hızlı şarj üniteleri, yakıt ve dinlenme alanı.",
+    "city": "Bursa",
+    "region": "Marmara",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "gemlik",
+      "otoyol"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1337,
+    "name": "Eşarj 41 Burda AVM Kocaeli (180 kW)",
+    "category": "ev_charge",
+    "lat": 40.7579,
+    "lon": 29.9395,
+    "description": "İzmit Sanayi Mahallesi 41 Burda; 180 kW Eşarj CCS2 hızlı şarj üniteleri.",
+    "city": "Kocaeli",
+    "region": "Marmara",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "eşarj",
+      "180kw",
+      "kocaeli",
+      "izmit"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1338,
+    "name": "Trugo Yalova Vega AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 40.6542,
+    "lon": 29.2611,
+    "description": "Yalova Merkez Vega AVM; 180 kW Trugo DC hızlı elektrikli araç şarj istasyonu.",
+    "city": "Yalova",
+    "region": "Marmara",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "180kw",
+      "yalova"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1339,
+    "name": "ZES Edirne Erasta AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 41.6691,
+    "lon": 26.5824,
+    "description": "Edirne Merkez sınır kapısı koridoru; ZES 180 kW DC hızlı şarj ve AVM dinlenme alanı.",
+    "city": "Edirne",
+    "region": "Marmara",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "edirne",
+      "kapıkule"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1340,
+    "name": "Trugo Tekirdağ Tekira AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 40.9768,
+    "lon": 27.5152,
+    "description": "Tekirdağ Süleymanpaşa; Trugo 180 kW DC yüksek hızlı şarj üniteleri.",
+    "city": "Tekirdağ",
+    "region": "Marmara",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "180kw",
+      "tekirdağ"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1341,
+    "name": "ZES Çanakkale 17 Burda AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 40.1257,
+    "lon": 26.4162,
+    "description": "1915 Çanakkale Köprüsü & Ege geçişi; ZES 180 kW DC hızlı şarj istasyonu.",
+    "city": "Çanakkale",
+    "region": "Marmara",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "çanakkale"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1342,
+    "name": "Trugo İzmir İstinyePark (180 kW)",
+    "category": "ev_charge",
+    "lat": 38.3958,
+    "lon": 27.0548,
+    "description": "İzmir Balçova; Trugo 180 kW ultra hızlı DC şarj merkezi, Çeşme ve Güzelbahçe otoyolu bağlantısı.",
+    "city": "İzmir",
+    "region": "Ege",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "180kw",
+      "izmir",
+      "balçova"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1343,
+    "name": "ZES İzmir MaviBahçe AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 38.4727,
+    "lon": 27.0748,
+    "description": "İzmir Karşıyaka Mavişehir; ZES 180 kW DC hızlı şarj üniteleri.",
+    "city": "İzmir",
+    "region": "Ege",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "izmir",
+      "karşıyaka"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1344,
+    "name": "Eşarj Çeşme Alaçatı Port & Marina Şarj (120 kW)",
+    "category": "ev_charge",
+    "lat": 38.2571,
+    "lon": 26.3827,
+    "description": "Çeşme Alaçatı yarımada çıkışı; 120 kW Eşarj CCS2 hızlı şarj ünitesi.",
+    "city": "İzmir",
+    "region": "Ege",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "eşarj",
+      "120kw",
+      "çeşme",
+      "alaçatı"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1345,
+    "name": "Trugo Manisa 45 Park & O-5 Bağlantısı (180 kW)",
+    "category": "ev_charge",
+    "lat": 38.6135,
+    "lon": 27.3888,
+    "description": "Manisa Yunusemre İzmir yolu üzeri; Trugo 180 kW DC hızlı şarj istasyonu.",
+    "city": "Manisa",
+    "region": "Ege",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "180kw",
+      "manisa"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1346,
+    "name": "ZES Aydın Forum Aydın (180 kW)",
+    "category": "ev_charge",
+    "lat": 37.8444,
+    "lon": 27.8529,
+    "description": "Aydın Efeler İzmir-Denizli kavşağı; ZES 180 kW yüksek hızlı DC şarj ünitesi.",
+    "city": "Aydın",
+    "region": "Ege",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "aydın"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1347,
+    "name": "Trugo Kuşadası AVM & Sahil Hattı (180 kW)",
+    "category": "ev_charge",
+    "lat": 37.8136,
+    "lon": 27.2747,
+    "description": "Kuşadası Güvercinada güney çıkışı; 180 kW Trugo DC hızlı elektrikli araç şarj istasyonu.",
+    "city": "Aydın",
+    "region": "Ege",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "180kw",
+      "kuşadası"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1348,
+    "name": "ZES Bodrum Midtown AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 37.0581,
+    "lon": 27.3489,
+    "description": "Bodrum Ortakent Midtown; ZES 180 kW yüksek hızlı DC şarj merkezi.",
+    "city": "Muğla",
+    "region": "Ege",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "bodrum",
+      "muğla"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1349,
+    "name": "Trugo Marmaris Netsel Marina & Merkez (180 kW)",
+    "category": "ev_charge",
+    "lat": 36.8519,
+    "lon": 28.2784,
+    "description": "Marmaris yat limanı yakınında 180 kW Trugo DC hızlı şarj noktası.",
+    "city": "Muğla",
+    "region": "Ege",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "180kw",
+      "marmaris",
+      "muğla"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1350,
+    "name": "ZES Denizli Forum Çamlık (180 kW)",
+    "category": "ev_charge",
+    "lat": 37.7611,
+    "lon": 29.0919,
+    "description": "Denizli Pamukkale geçişi; ZES 180 kW DC hızlı şarj istasyonu.",
+    "city": "Denizli",
+    "region": "Ege",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "denizli",
+      "pamukkale"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1351,
+    "name": "Trugo Kaş Marina & Sahil Yolu (120 kW)",
+    "category": "ev_charge",
+    "lat": 36.2016,
+    "lon": 29.6311,
+    "description": "Antalya-Muğla D400 sahil rotası; 120 kW Trugo DC hızlı şarj noktası.",
+    "city": "Antalya",
+    "region": "Akdeniz",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "120kw",
+      "kaş",
+      "d400"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1352,
+    "name": "Trugo Adana M1 AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 37.0155,
+    "lon": 35.2496,
+    "description": "Adana Seyhan TAG Otoyolu bağlantısı; Trugo 180 kW ultra hızlı DC şarj merkezi.",
+    "city": "Adana",
+    "region": "Akdeniz",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "180kw",
+      "adana"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1353,
+    "name": "ZES İskenderun PrimeMall AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 36.5786,
+    "lon": 36.1558,
+    "description": "İskenderun sahil girişi; ZES 180 kW DC hızlı şarj ünitesi.",
+    "city": "Hatay",
+    "region": "Akdeniz",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "iskenderun",
+      "hatay"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1354,
+    "name": "Trugo Konya Kentplaza AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 37.8781,
+    "lon": 32.4959,
+    "description": "Konya Selçuklu merkez; Trugo 180 kW yüksek hızlı DC şarj istasyonu.",
+    "city": "Konya",
+    "region": "İç Anadolu",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "180kw",
+      "konya"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1355,
+    "name": "ZES Kayseri Forum Kayseri (180 kW)",
+    "category": "ev_charge",
+    "lat": 38.7244,
+    "lon": 35.4955,
+    "description": "Kayseri Melikgazi Erciyes yolu çıkışı; ZES 180 kW DC hızlı şarj üniteleri.",
+    "city": "Kayseri",
+    "region": "İç Anadolu",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "kayseri",
+      "erciyes"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1356,
+    "name": "Eşarj Ankara Armada AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 39.9136,
+    "lon": 32.8112,
+    "description": "Ankara Söğütözü Eskişehir yolu üzeri; Eşarj 180 kW CCS2 DC hızlı şarj merkezi.",
+    "city": "Ankara",
+    "region": "İç Anadolu",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "eşarj",
+      "180kw",
+      "ankara"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1357,
+    "name": "ZES Kırıkkale Podium AVM (120 kW)",
+    "category": "ev_charge",
+    "lat": 39.8427,
+    "lon": 33.4958,
+    "description": "Ankara-Doğu Karadeniz / İç Anadolu kavşağı; ZES 120 kW DC hızlı şarj noktası.",
+    "city": "Kırıkkale",
+    "region": "İç Anadolu",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "120kw",
+      "kırıkkale"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1358,
+    "name": "Trugo Kastamonu Barutçuoğlu AVM (120 kW)",
+    "category": "ev_charge",
+    "lat": 41.3765,
+    "lon": 33.7767,
+    "description": "Batı Karadeniz Ilgaz geçişi; Trugo 120 kW DC hızlı şarj istasyonu.",
+    "city": "Kastamonu",
+    "region": "Karadeniz",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "120kw",
+      "kastamonu",
+      "karadeniz"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1359,
+    "name": "ZES Sinop Sahil & Akliman Kavşağı (120 kW)",
+    "category": "ev_charge",
+    "lat": 42.0268,
+    "lon": 35.1494,
+    "description": "Kuzey ucu Karadeniz sahil rotası; ZES 120 kW DC hızlı şarj ünitesi.",
+    "city": "Sinop",
+    "region": "Karadeniz",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "120kw",
+      "sinop",
+      "karadeniz"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1360,
+    "name": "ZES Elazığ Elysium Park AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 38.6743,
+    "lon": 39.2059,
+    "description": "Doğu Anadolu geçiş güzergahı; ZES 180 kW DC hızlı elektrikli araç şarj noktası.",
+    "city": "Elazığ",
+    "region": "Doğu Anadolu",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "elazığ"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1361,
+    "name": "Trugo Erzincan Park AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 39.7484,
+    "lon": 39.4906,
+    "description": "E-80 Doğu koridoru Erzincan merkez; Trugo 180 kW DC hızlı şarj üniteleri.",
+    "city": "Erzincan",
+    "region": "Doğu Anadolu",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "trugo",
+      "180kw",
+      "erzincan"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1362,
+    "name": "ZES Mardin Mardian Mall AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 37.3397,
+    "lon": 40.7131,
+    "description": "Güneydoğu Mezopotamya rotası; ZES 180 kW yüksek hızlı DC şarj istasyonu.",
+    "city": "Mardin",
+    "region": "Güneydoğu Anadolu",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "zes",
+      "180kw",
+      "mardin"
+    ],
+    "created_at": "2026-12-02 20:00:00"
+  },
+  {
+    "id": 1363,
+    "name": "Voltrun Isparta Iyaşpark AVM (180 kW)",
+    "category": "ev_charge",
+    "lat": 37.7815,
+    "lon": 30.5446,
+    "description": "Göller Yöresi Eğirdir-Antalya bağlantısı; Voltrun 180 kW DC hızlı şarj ünitesi.",
+    "city": "Isparta",
+    "region": "Akdeniz",
+    "rating": 4.8,
+    "best_time": "7/24 Açık",
+    "recommended_duration": "25-35 dk",
+    "tags": [
+      "dc şarj",
+      "ev",
+      "elektrikli araç",
+      "voltrun",
+      "180kw",
+      "isparta"
+    ],
+    "created_at": "2026-12-02 20:00:00"
   }
 ];
 

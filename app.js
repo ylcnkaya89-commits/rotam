@@ -157,7 +157,8 @@ const CATEGORY_GROUPS = {
   photography: ['photography', 'viewpoint', 'mountain_pass'],
   beach: ['beach'],
   gastronomy: ['gastronomy', 'cafe'],
-  fuel: ['fuel', 'ev_charge'],
+  fuel: ['fuel'],
+  ev_charge: ['ev_charge'],
   service: ['service', 'repair']
 };
 
@@ -445,6 +446,9 @@ function initMap() {
   map.on('moveend', () => {
     const filterBar = document.getElementById('map-category-filter-bar');
     if (filterBar) filterBar.classList.remove('map-moving-dim');
+    if (state.activePoiCategories && state.activePoiCategories.has('ev_charge')) {
+      scheduleLiveViewportEvScan();
+    }
   });
 
   setupElevationCanvas();
@@ -5608,13 +5612,25 @@ function quickFilterCategory(cat) {
   }
 
   updateCategoryChipsUI();
+  if (typeof updatePoiCategoryFilterUI === 'function') updatePoiCategoryFilterUI();
   renderCorridorPoiMarkers();
+  if (typeof renderCorridorPoiList === 'function') renderCorridorPoiList();
 
-  // If user location is known and category turned ON, notify user
+  // If user turned EV charging ON, fetch live charging stations in viewport too
   const isEn = (window.state && window.state.lang === 'en');
   if (state.activePoiCategories.has(cat)) {
-    const title = getCategoryTitle(cat);
-    showToast(isEn ? `Showing ${title} spots on map 📍` : `${title} noktaları haritada gösteriliyor 📍`, 'info');
+    if (cat === 'ev_charge') {
+      fetchLiveViewportEvStations();
+      showToast(
+        isEn
+          ? '⚡ Showing EV charging stations & scanning nearby chargers...'
+          : '⚡ E-Şarj istasyonları gösteriliyor (bölgedeki canlı istasyonlar taranıyor...)',
+        'info'
+      );
+    } else {
+      const title = getCategoryTitle(cat);
+      showToast(isEn ? `Showing ${title} spots on map 📍` : `${title} noktaları haritada gösteriliyor 📍`, 'info');
+    }
   }
 }
 
@@ -6777,6 +6793,7 @@ function analyzeRouteCorridor(route, radiusMeters = 50000) {
     beach: 0,
     gastronomy: 0,
     fuel: 0,
+    ev_charge: 0,
     service: 0
   };
 
@@ -6794,8 +6811,10 @@ function analyzeRouteCorridor(route, radiusMeters = 50000) {
         counts.photography++;
       } else if (cat === 'gastronomy' || cat === 'cafe') {
         counts.gastronomy++;
-      } else if (cat === 'fuel' || cat === 'ev_charge') {
+      } else if (cat === 'fuel') {
         counts.fuel++;
+      } else if (cat === 'ev_charge') {
+        counts.ev_charge++;
       } else if (cat === 'service' || cat === 'repair') {
         counts.service++;
       } else if (cat === 'beach') {
@@ -6851,6 +6870,7 @@ function analyzeRouteCorridor(route, radiusMeters = 50000) {
     beach: document.getElementById('count-pill-beach'),
     gastronomy: document.getElementById('count-pill-gastronomy'),
     fuel: document.getElementById('count-pill-fuel'),
+    ev_charge: document.getElementById('count-pill-ev_charge'),
     service: document.getElementById('count-pill-service')
   };
 
@@ -6861,6 +6881,7 @@ function analyzeRouteCorridor(route, radiusMeters = 50000) {
   if (countPills.beach) countPills.beach.textContent = counts.beach;
   if (countPills.gastronomy) countPills.gastronomy.textContent = counts.gastronomy;
   if (countPills.fuel) countPills.fuel.textContent = counts.fuel;
+  if (countPills.ev_charge) countPills.ev_charge.textContent = counts.ev_charge;
   if (countPills.service) countPills.service.textContent = counts.service;
 
   // Visual filter pill states
@@ -7056,6 +7077,176 @@ async function fetchRouteCorridorLiveStations(route) {
   }
 }
 
+// HARİTA GÖRÜNÜMÜNDE CANLI E-ŞARJ İSTASYONU TARAYICISI (OPENSTREETMAP OVERPASS API)
+const _evViewportCache = new Set();
+let _evViewportDebounceTimer = null;
+let _evViewportInFlight = false;
+
+function scheduleLiveViewportEvScan() {
+  if (_evViewportDebounceTimer) clearTimeout(_evViewportDebounceTimer);
+  _evViewportDebounceTimer = setTimeout(() => {
+    if (state.activePoiCategories && state.activePoiCategories.has('ev_charge')) {
+      fetchLiveViewportEvStations();
+    }
+  }, 550);
+}
+
+function formatOsmEvDetails(tags) {
+  const parts = [];
+  const operatorName = tags.operator || tags.brand || tags.network;
+  if (operatorName) parts.push(operatorName);
+
+  const dcOut = tags['socket:type2_combo:output'] || tags['socket:ccs:output'] || tags.maxpower || tags['charging_station:output'];
+  if (dcOut) parts.push(`Güç: ${dcOut}`);
+
+  const sockets = [];
+  if (tags['socket:type2_combo']) sockets.push(`CCS2 (${tags['socket:type2_combo']})`);
+  if (tags['socket:type2']) sockets.push(`Type 2 (${tags['socket:type2']})`);
+  if (tags['socket:chademo']) sockets.push(`CHAdeMO (${tags['socket:chademo']})`);
+  if (sockets.length > 0) parts.push(sockets.join(', '));
+  else if (tags.socket) parts.push(`Soket: ${tags.socket}`);
+
+  if (tags.capacity) parts.push(`${tags.capacity} Soket`);
+  if (tags.opening_hours === '24/7') parts.push('7/24 Açık');
+  if (tags.fee === 'no') parts.push('Ücretsiz');
+
+  return parts.length > 0
+    ? parts.join(' • ')
+    : 'Elektrikli araç şarj noktası (AC/DC).';
+}
+
+async function fetchLiveViewportEvStations() {
+  if (!map || _evViewportInFlight) return;
+  if (typeof RotamCloud !== 'undefined' && typeof RotamCloud.isAccessAllowed === 'function' && !RotamCloud.isAccessAllowed()) {
+    return;
+  }
+
+  const zoom = map.getZoom ? map.getZoom() : 10;
+  const bounds = map.getBounds ? map.getBounds() : null;
+  if (!bounds) return;
+
+  const latSpan = Math.abs(bounds.getNorth() - bounds.getSouth());
+  const lonSpan = Math.abs(bounds.getEast() - bounds.getWest());
+  const useBounds = zoom >= 9 && latSpan <= 2.2 && lonSpan <= 3.0;
+
+  let cacheKey;
+  let overpassFilter;
+  if (useBounds) {
+    const s = bounds.getSouth().toFixed(2);
+    const w = bounds.getWest().toFixed(2);
+    const n = bounds.getNorth().toFixed(2);
+    const e = bounds.getEast().toFixed(2);
+    cacheKey = `bbox:${s},${w},${n},${e}`;
+    overpassFilter = `
+      node["amenity"="charging_station"](${s},${w},${n},${e});
+      way["amenity"="charging_station"](${s},${w},${n},${e});
+    `;
+  } else {
+    const targetLat = (state.userLocation && state.userLocation.lat) ? state.userLocation.lat : map.getCenter().lat;
+    const targetLon = (state.userLocation && state.userLocation.lon) ? state.userLocation.lon : map.getCenter().lng;
+    cacheKey = `around:${targetLat.toFixed(1)},${targetLon.toFixed(1)}`;
+    overpassFilter = `
+      node["amenity"="charging_station"](around:35000,${targetLat.toFixed(4)},${targetLon.toFixed(4)});
+      way["amenity"="charging_station"](around:35000,${targetLat.toFixed(4)},${targetLon.toFixed(4)});
+    `;
+  }
+
+  if (_evViewportCache.has(cacheKey)) return;
+
+  _evViewportInFlight = true;
+  const query = `[out:json][timeout:10];(${overpassFilter});out center 120;`;
+  const endpoints = [
+    'https://overpass-api.de/api/interpreter',
+    'https://overpass.kumi.systems/api/interpreter'
+  ];
+
+  try {
+    let data = null;
+    for (const url of endpoints) {
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 7500);
+        const res = await fetch(url, {
+          method: 'POST',
+          body: 'data=' + encodeURIComponent(query),
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+        if (res.ok) {
+          const parsed = await res.json();
+          if (parsed && Array.isArray(parsed.elements)) {
+            data = parsed;
+            break;
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (!data || !Array.isArray(data.elements)) return;
+    _evViewportCache.add(cacheKey);
+    if (_evViewportCache.size > 40) _evViewportCache.clear();
+
+    let added = 0;
+    const routeCoords = (state.routeData && state.routeData.geometry && state.routeData.geometry.coordinates) || null;
+
+    data.elements.forEach(el => {
+      const elLat = el.lat || (el.center && el.center.lat);
+      const elLon = el.lon || (el.center && el.center.lon);
+      if (!elLat || !elLon) return;
+
+      const tags = el.tags || {};
+      const syntheticId = 6000000 + Number(el.id || 0);
+      const dup = (state.allPlaces || []).some(p =>
+        p.id === syntheticId || (p.category === 'ev_charge' && haversineMeters(elLat, elLon, p.lat, p.lon) < 120)
+      );
+      if (dup) return;
+
+      const brand = tags.brand || tags.operator || tags.network || '';
+      const cleanName = tags.name || (brand ? `${brand} E-Şarj İstasyonu` : 'EV Şarj İstasyonu');
+      const poi = {
+        id: syntheticId,
+        name: cleanName,
+        category: 'ev_charge',
+        lat: elLat,
+        lon: elLon,
+        description: formatOsmEvDetails(tags),
+        city: tags['addr:city'] || tags['addr:province'] || 'Canlı Harita',
+        region: 'Türkiye',
+        rating: 4.7,
+        best_time: tags.opening_hours === '24/7' ? '7/24 Açık' : 'Açık',
+        recommended_duration: '25-40 dk',
+        tags: ['e-şarj', 'ev', 'canlı', brand.toLowerCase()].filter(Boolean),
+        isDynamic: true
+      };
+
+      state.allPlaces.push(poi);
+      if (routeCoords && typeof minDistanceToRoute === 'function') {
+        const distM = minDistanceToRoute(elLat, elLon, routeCoords);
+        if (distM <= 8000 && !state.corridorPois.some(cp => cp.id === syntheticId)) {
+          state.corridorPois.push({ ...poi, distKm: parseFloat((distM / 1000).toFixed(1)) });
+        }
+      }
+      added++;
+    });
+
+    if (added > 0) {
+      if (routeCoords && state.corridorPois.length > 0) {
+        state.corridorPois.sort((a, b) => (a.distKm || 0) - (b.distKm || 0));
+      }
+      updateCategoryChipsUI();
+      if (typeof updatePoiCategoryFilterUI === 'function') updatePoiCategoryFilterUI();
+      renderCorridorPoiMarkers();
+      if (typeof renderCorridorPoiList === 'function') renderCorridorPoiList();
+      console.log(`Rotam EV: Canlı haritadan ${added} yeni e-şarj noktası eklendi.`);
+    }
+  } catch (err) {
+    console.debug('Canlı EV şarj tarama bildirimi:', err);
+  } finally {
+    _evViewportInFlight = false;
+  }
+}
+
 // Güzergahtaki İstasyonları Filtrele ve Sağ Paneli Aç
 function filterToCorridorStations() {
   if (typeof openRightPanel === 'function') openRightPanel();
@@ -7236,6 +7427,7 @@ function updatePoiCategoryFilterUI() {
     beach: 0,
     gastronomy: 0,
     fuel: 0,
+    ev_charge: 0,
     service: 0
   };
 
@@ -7249,8 +7441,10 @@ function updatePoiCategoryFilterUI() {
       groupCounts.photography++;
     } else if (cat === 'gastronomy' || cat === 'cafe') {
       groupCounts.gastronomy++;
-    } else if (cat === 'fuel' || cat === 'ev_charge') {
+    } else if (cat === 'fuel') {
       groupCounts.fuel++;
+    } else if (cat === 'ev_charge') {
+      groupCounts.ev_charge++;
     } else if (cat === 'service' || cat === 'repair') {
       groupCounts.service++;
     } else if (cat === 'beach') {
@@ -7417,8 +7611,12 @@ function togglePoiCategoryFilter(groupKey) {
   });
 
   updatePoiCategoryFilterUI();
+  updateCategoryChipsUI();
   renderCorridorPoiMarkers();
   renderCorridorPoiList();
+  if (groupKey === 'ev_charge' && state.activePoiCategories.has('ev_charge')) {
+    fetchLiveViewportEvStations();
+  }
 }
 
 // Toggle All Categories On or Off
@@ -7442,8 +7640,12 @@ function toggleAllPoiCategories() {
   }
 
   updatePoiCategoryFilterUI();
+  updateCategoryChipsUI();
   renderCorridorPoiMarkers();
   renderCorridorPoiList();
+  if (groupKey === 'ev_charge' && state.activePoiCategories.has('ev_charge')) {
+    fetchLiveViewportEvStations();
+  }
 }
 
 // Render Corridor POI List in Right Panel

@@ -1,5 +1,5 @@
-// Rotam PWA Service Worker - v121 (ROTAM V4 - 1-Minute Guest Preview + Mandatory Auth Gate)
-const CACHE_NAME = 'rotam-cache-v121';
+// Rotam PWA Service Worker - v122 (EV Charging Stations Map Layer & Live Overpass Discovery)
+const CACHE_NAME = 'rotam-cache-v122';
 const TILE_CACHE_NAME = 'rotam-tiles-v1';
 const CDN_CACHE_NAME = 'rotam-cdn-v1';
 
