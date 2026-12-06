@@ -12,9 +12,9 @@ const RotamCloud = {
   _postAuthBootDone: false,
   _authSafetyTimer: null,
   _activeAuthTab: 'login',
-  TRIAL_DURATION_MS: 60 * 1000,
-  TRIAL_START_KEY: 'rotam_guest_trial_started_at',
-  TRIAL_EXHAUSTED_KEY: 'rotam_guest_trial_exhausted',
+  TRIAL_DURATION_MS: 5 * 60 * 1000,
+  TRIAL_START_KEY: 'rotam_guest_trial_v5m_started_at',
+  TRIAL_EXHAUSTED_KEY: 'rotam_guest_trial_v5m_exhausted',
   _trialInterval: null,
   _trialWarned10s: false,
   _trialExpiryAnnounced: false,
@@ -99,6 +99,13 @@ const RotamCloud = {
     if (badge) badge.classList.add('hidden');
   },
 
+  getTrialExpiredMessage() {
+    const isEn = (window.state && window.state.lang === 'en');
+    return isEn
+      ? 'Your 5-minute guest preview has ended. Sign in or create a free account to continue using ROTAM.'
+      : '5 dakikalık deneme kullanım süreniz doldu. ROTAM\'ı kullanmaya devam etmek için üye girişi yapın veya ücretsiz üye olun.';
+  },
+
   updateTrialUI() {
     const badge = document.getElementById('trial-countdown-badge');
     if (!badge) return;
@@ -113,10 +120,7 @@ const RotamCloud = {
       badge.textContent = '00:00';
       const noticeEl = document.getElementById('auth-gate-mandatory-notice-text');
       if (noticeEl) {
-        const isEn = (window.state && window.state.lang === 'en');
-        noticeEl.textContent = isEn
-          ? 'Your 1-minute guest preview has ended. Sign in or create a free account to continue using ROTAM.'
-          : '1 dakikalık deneme kullanım süreniz doldu. ROTAM\'ı kullanmaya devam etmek için üye girişi yapın veya ücretsiz üye olun.';
+        noticeEl.textContent = this.getTrialExpiredMessage();
       }
       return;
     }
@@ -180,13 +184,7 @@ const RotamCloud = {
         this.enforceAuthGate();
         if (!this._trialExpiryAnnounced && typeof showToast === 'function') {
           this._trialExpiryAnnounced = true;
-          const isEn = (window.state && window.state.lang === 'en');
-          showToast(
-            isEn
-              ? '1-minute preview ended. Please sign in or sign up to continue.'
-              : '1 dakikalık deneme süreniz doldu. Devam etmek için üye girişi yapın.',
-            'info'
-          );
+          showToast(this.getTrialExpiredMessage(), 'info');
         }
       }
     }, 500);
@@ -326,7 +324,7 @@ const RotamCloud = {
     const modal = document.getElementById('modal-user-auth');
     const isEn = (window.state && window.state.lang === 'en');
 
-    // Üye girişi yapılmış VEYA 1 dakikalık ilk kullanım süresi henüz dolmamışsa uygulama açık kalır
+    // Üye girişi yapılmış VEYA 5 dakikalık ilk kullanım süresi henüz dolmamışsa uygulama açık kalır
     if (this.currentUser || (this.getTrialRemainingMs() > 0 && (this.authResolved || !document.getElementById('splash-screen')))) {
       document.body.classList.remove('auth-locked');
       shellIds.forEach(id => {
@@ -390,9 +388,7 @@ const RotamCloud = {
     if (closeBtn) closeBtn.classList.add('hidden');
     if (mandatoryBanner) mandatoryBanner.classList.remove('hidden');
     if (noticeEl) {
-      noticeEl.textContent = isEn
-        ? 'Your 1-minute guest preview has ended. Sign in or create a free account to continue using ROTAM.'
-        : '1 dakikalık deneme kullanım süreniz doldu. ROTAM\'ı kullanmaya devam etmek için üye girişi yapın veya ücretsiz üye olun.';
+      noticeEl.textContent = this.getTrialExpiredMessage();
     }
     if (modal) modal.classList.remove('hidden');
 
@@ -729,11 +725,7 @@ const RotamCloud = {
         void card.offsetWidth;
         card.classList.add('auth-gate-shake');
       }
-      this.showAuthError(
-        (window.state && window.state.lang === 'en')
-          ? 'Your 1-minute preview has ended. Please sign in or create an account to continue.'
-          : '1 dakikalık deneme süreniz doldu. ROTAM uygulamasını kullanabilmek için üye girişi yapmanız zorunludur.'
-      );
+      this.showAuthError(this.getTrialExpiredMessage());
       return false;
     }
     const modal = document.getElementById('modal-user-auth');
